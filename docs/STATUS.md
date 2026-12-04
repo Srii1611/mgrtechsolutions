@@ -1,6 +1,6 @@
 # MGRTECH Site — Current Status
 
-**Updated:** 2026-11-21 (this branch: `deepa/service-pages`, merged with `main`)
+**Updated:** 2026-12-04 (this branch: `deepa/service-pages`, merged with `main`)
 **Live:** https://www.mgrtechsolutionsinc.com (Vercel, deploys from `main`)
 **Spec (authority):** `docs/superpowers/specs/2026-08-25-mgrtech-site-rebuild-design.md`
 
@@ -22,7 +22,8 @@ retired as standalone routes, Services absorbed the pricing content and grew
 to six topics, and Contact grew from two doors to four.
 
 **Routes on this branch:** `/` · `/about` · `/blog` (53 posts, 6 categories) ·
-`/contact` · `/faq` · `/industries` · `/process` · `/services/*` (six pages)
+`/contact` · `/faq` · `/industries` + `/industries/*` (eight trade pages) ·
+`/services/*` (six pages). `/process` was removed 2026-12-03.
 
 **Retired:** `/work` and `/pricing` (+ `/website-cost`, `/seo`, `/social`) no
 longer exist as routes — see "Changed on 2026-09-13" below for where their
@@ -34,6 +35,31 @@ can be built and previewed. Decide what stays gated when this merges to `main`.
 
 **Health:** 112 tests passing (7 files) · `verify:copy` passing · `next build`
 clean, 146 static/SSG pages.
+
+---
+
+## Changed on 2026-12-04 (Industries rebuild)
+
+`/industries` is now a hub plus one page per trade, named the way customers
+search: `/industries/{contractors,roofing,plumbing,hvac,electricians,landscaping,auto-repair,retail}`.
+Approved prototype: https://claude.ai/artifact/FQpnZERiCvMdtZFAJy9P5d
+
+- Copy: `src/data/industries.ts` (every price via `prices.ts`). Roofers and
+  Contractors also have an SEO section.
+- Route: `app/industries/[slug]/page.tsx` (`generateStaticParams`,
+  `dynamicParams = false`, breadcrumb + FAQPage JSON-LD).
+- Components and styles: `src/components/industries/` (`industries.css`, tokens
+  only). Client leaves: search-mock card, cycling hero search, scroll-lit intro
+  (useScroll), count-up stats, draggable work strip, FAQ accordion.
+- Real client work stays a general "Recent work" strip labeled LIVE / BUILT /
+  DEMO. It is never claimed per industry.
+- Navbar dropdown, footer Industries column and sitemap (+8, 79 total) all
+  read from `INDUSTRIES`. Related guides: one key per trade in
+  `related-guides.ts`.
+- Removed: the old AudienceSegments/IndustriesHero/IndustriesClose components
+  and the unused `src/data/trades.ts`.
+- Tests: 226 pass. The 10 failures are the existing ones (service pages
+  still link to retired posts).
 
 ---
 

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { SITE, FOOTER_CATEGORIES } from '@/data/site';
 import FooterCall from '@/components/layout/FooterCall';
 import SocialLinks from '@/components/layout/SocialLinks';
+import { INDUSTRIES } from '@/data/industries';
 
 /** Each service page, linked directly. /services redirects to Website Design, so it is not linked. */
 const SERVICE_LINKS = [
@@ -13,12 +14,8 @@ const SERVICE_LINKS = [
   { href: '/services/ai-automation', label: 'AI Automation' },
 ] as const;
 
-const INDUSTRY_LINKS = [
-  { href: '/industries#trades-contractors', label: 'Trades & Contractors' },
-  { href: '/industries#auto-motorsports', label: 'Auto & Motorsports' },
-  { href: '/industries#retail-ecommerce', label: 'Retail & E-commerce' },
-  { href: '/industries#local-services', label: 'Local Services' },
-] as const;
+/** One link per trade page, in the same order as the /industries hub. */
+const INDUSTRY_LINKS = INDUSTRIES.map((x) => ({ href: `/industries/${x.slug}`, label: x.short }));
 
 const COMPANY_LINKS = [
   { href: '/about', label: 'About' },

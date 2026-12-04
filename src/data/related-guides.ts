@@ -11,9 +11,14 @@ export type GuidePage =
   | 'google-ads'
   | 'ai-automation'
   | 'social-media'
-  | 'industries-trades'
-  | 'industries-auto'
-  | 'industries-local'
+  | 'industries-contractors'
+  | 'industries-roofing'
+  | 'industries-plumbing'
+  | 'industries-hvac'
+  | 'industries-electricians'
+  | 'industries-landscaping'
+  | 'industries-auto-repair'
+  | 'industries-retail'
   | 'faq';
 
 export const RELATED_GUIDES: Record<GuidePage, readonly string[]> = {
@@ -32,13 +37,21 @@ export const RELATED_GUIDES: Record<GuidePage, readonly string[]> = {
   'google-ads': ['local-seo-vs-paid-ads', 'retargeting-ads-explained', 'angi-homeadvisor-alternative'],
   'ai-automation': ['how-to-respond-to-leads-faster', 'how-to-follow-up-with-leads', 'how-to-track-leads'],
   'social-media': ['video-content-for-local-businesses', 'how-to-get-more-google-reviews'],
-  'industries-trades': [
-    'website-design-hvac-companies',
-    'good-website-plumbing-company',
-    'content-marketing-landscapers',
+  'industries-contractors': [
+    'general-contractor-marketing',
     'remodeling-company-marketing',
+    'how-much-does-a-contractor-website-cost',
   ],
-  'industries-auto': ['auto-repair-shop-marketing'],
-  'industries-local': ['cleaning-business-marketing', 'pest-control-marketing'],
+  'industries-roofing': [
+    'content-marketing-roofers',
+    'local-seo-mistakes-contractors-make',
+    'service-area-pages-rank-multiple-cities',
+  ],
+  'industries-plumbing': ['good-website-plumbing-company', 'how-to-respond-to-leads-faster'],
+  'industries-hvac': ['website-design-hvac-companies', 'content-marketing-hvac'],
+  'industries-electricians': ['content-marketing-electricians', 'how-to-get-more-google-reviews'],
+  'industries-landscaping': ['content-marketing-landscapers', 'google-business-profile-optimization'],
+  'industries-auto-repair': ['auto-repair-shop-marketing'],
+  'industries-retail': ['what-should-local-business-website-include'],
   faq: ['choose-digital-marketing-partner'],
 };

@@ -1,6 +1,7 @@
 import { SITE } from '@/data/site';
 import { CATEGORIES } from '@/data/blog-categories';
 import { getAllPosts } from '@/lib/blog';
+import { INDUSTRIES } from '@/data/industries';
 
 export type SitemapRoute = {
   url: string;
@@ -42,6 +43,14 @@ export function buildSitemapRoutes(): SitemapRoute[] {
     routes.push({
       url: `${SITE.url}/blog/${post.slug}`,
       priority: 0.5,
+      changeFrequency: 'monthly',
+    });
+  }
+
+  for (const industry of INDUSTRIES) {
+    routes.push({
+      url: `${SITE.url}/industries/${industry.slug}`,
+      priority: 0.7,
       changeFrequency: 'monthly',
     });
   }

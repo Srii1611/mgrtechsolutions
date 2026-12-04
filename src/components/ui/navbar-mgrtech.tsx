@@ -14,6 +14,7 @@ import {
   useTransform,
 } from 'motion/react';
 import { getLenisInstance } from '@/lib/lenis-instance';
+import { INDUSTRIES } from '@/data/industries';
 
 /**
  * MGRTECH resizable / scroll-aware navbar.
@@ -86,10 +87,7 @@ const NAV_ITEMS: NavItem[] = [
       {
         heading: 'INDUSTRIES WE SERVE',
         items: [
-          { name: 'Trades & Contractors', link: '/industries#trades-contractors' },
-          { name: 'Auto & Motorsports', link: '/industries#auto-motorsports' },
-          { name: 'Retail & E-commerce', link: '/industries#retail-ecommerce' },
-          { name: 'Local Services', link: '/industries#local-services' },
+          ...INDUSTRIES.map((x) => ({ name: x.short, link: `/industries/${x.slug}` })),
         ],
       },
     ],
