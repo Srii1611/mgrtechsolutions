@@ -9,7 +9,7 @@ import StrokeText from '@/components/motion/StrokeText';
  *  radial accent glow, in that paint order. */
 export default function Hero() {
   return (
-    <section className="on-dark relative flex min-h-[calc(100dvh-5rem)] items-center overflow-hidden bg-ink-950">
+    <section data-header-tone="ink" className="on-dark relative flex min-h-[calc(100dvh-5rem)] items-center overflow-hidden bg-ink-950">
       <WireframeBall />
 
       <div

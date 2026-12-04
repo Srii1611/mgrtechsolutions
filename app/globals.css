@@ -511,6 +511,12 @@ html.lenis, html.lenis body { height: auto; }
   }
 }
 
+/* Header bar colour: it blends into the top of the page (dark forest, the
+   colour of most heroes) so only the black link pill stands out. A page whose
+   hero is true black marks it with data-header-tone="ink" (the home hero). */
+.site-header-bg { background-color: var(--color-forest-950); }
+body:has([data-header-tone='ink']) .site-header-bg { background-color: var(--color-ink-950); }
+
 /* Service pages: the navbar steps aside while scrolling down (html[data-nav] is
    set by the section bar) and comes back on scroll up. */
 [data-site-header] {

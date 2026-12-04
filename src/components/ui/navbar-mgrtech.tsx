@@ -239,7 +239,7 @@ export default function NavbarMgrtech() {
         <motion.div
           aria-hidden="true"
           style={reduce ? undefined : { opacity: bgOpacity }}
-          className="absolute inset-0 bg-ink-950 backdrop-blur-md"
+          className="site-header-bg absolute inset-0 backdrop-blur-md"
         />
 
         {/*
@@ -286,7 +286,7 @@ export default function NavbarMgrtech() {
           {/* Desktop nav: every link inside one glass pill. */}
           <nav
             aria-label="Primary"
-            className="hidden items-center gap-0.5 rounded-full border border-white/12 bg-white/[0.06] p-1.5 shadow-lg shadow-black/40 backdrop-blur-md lg:flex"
+            className="hidden items-center gap-0.5 rounded-full border border-white/12 bg-ink-950/85 p-1.5 shadow-lg shadow-black/40 backdrop-blur-md lg:flex"
             onMouseLeave={() => {
               setHovered(null);
               setMenuOpen(null);
@@ -474,7 +474,7 @@ export default function NavbarMgrtech() {
               aria-expanded={open}
               aria-controls="mobile-nav"
               aria-label={open ? 'Close menu' : 'Open menu'}
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/12 bg-white/[0.06] text-cream-50 lg:hidden"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/12 bg-ink-950/85 text-cream-50 lg:hidden"
             >
               {open ? (
                 <X className="h-5 w-5" aria-hidden="true" />
