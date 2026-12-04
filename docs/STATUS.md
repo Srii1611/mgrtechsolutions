@@ -38,6 +38,31 @@ clean, 146 static/SSG pages.
 
 ---
 
+## Changed on 2026-12-04 (mega-menus, project list)
+
+**Header mega-menus** (approved prototype https://claude.ai/artifact/3wDep7QXb9NJC9kx5Agbao):
+Services and Industries open a panel centred under the link pill. Left: the
+list, with one highlight that slides to the hovered or focused item. Right: a
+preview. Services show the page's hero headline, a shortened lede and a small
+looping drawing based on that page's hero art (`MenuArt.tsx`); Industries type
+three of the trade's real searches into a search bar, with the trade's card
+line. No prices. Code: `src/components/ui/MegaMenu.tsx`, `MenuArt.tsx`,
+`mega-menu.css`; copy in `src/data/nav-menu.ts` (headlines are copies, and
+`nav-menu.test.ts` fails if one drifts from its service page).
+Behaviour: hover opens with a 160ms close delay and a bridge under the pill;
+the first click after a hover-open keeps it open; ArrowDown on the trigger
+opens it and focuses the first item; Up/Down move; Escape closes and returns
+focus. Phone drawer: Services and Industries are collapsible groups, each
+item with its one-line description; the drawer scrolls inside itself.
+
+**Projects:** only the five on the live site remain (Emanuel Blueboard, Master
+Tile, L&J Landscaping live; Eurotech Motorsports in production; Forte's Parts
+demo). Chaubandi Boutique and Route 126 Exotic Puppies were removed from
+`work-showcase.ts`, `home.ts` and the industries `WORK` strip, and their
+images deleted.
+
+---
+
 ## Changed on 2026-12-04 (one header colour)
 
 The header bar is forest-950 on every page. The home-only black override

@@ -200,7 +200,7 @@ export const STAGES = {
   cta: 'See where you stand right now: a free 10-minute audit of your map ranking, your website, and how long you actually take to respond.',
 } as const;
 
-/** S3 — Work. Source of truth is spec §8: 3 live, 4 demo. */
+/** S3 — Work. The five projects on the live site (decided 2026-12-04): 3 live, 1 in production, 1 demo. */
 export const WORK = {
   eyebrow: '— PROOF, NOT PROMISES',
   headline: 'Real sites. Real labels.',
@@ -234,25 +234,11 @@ export const WORK = {
       outcome: 'Seasonal services structured so Google understands every one of them.',
     },
     {
-      image: '/work/chaubandi-boutique.webp',
-      live: false,
-      name: 'Chaubandi Boutique',
-      category: 'FASHION RETAIL · ARLINGTON, MA',
-      outcome: "Demo: how a boutique's fabric photography should carry the whole page.",
-    },
-    {
       image: '/work/eurotech-motorsports.webp',
       live: false,
       name: 'Eurotech Motorsports',
       category: 'EUROPEAN AUTO · NATICK, MA',
       outcome: 'Demo: dark, fast, service-menu layout for a performance shop.',
-    },
-    {
-      image: '/work/route126-puppies.webp',
-      live: false,
-      name: 'Route 126 Exotic Puppies',
-      category: 'PUPPY YOGA & PET EVENTS · METROWEST, MA',
-      outcome: 'Demo: trust-first structure for a business where buyers are skeptical.',
     },
     {
       image: '/work/fortes-parts.webp',

@@ -444,5 +444,4 @@ export const WORK: readonly { slug: string; status: WorkStatus; meta: string; na
   { slug: 'lj-landscaping', status: 'LIVE', meta: 'Landscaping', name: 'L&J Landscaping', where: 'landjlandscapingma.com' },
   { slug: 'eurotech-motorsports', status: 'BUILT', meta: 'Motorsports · production build', name: 'Eurotech Motorsports', where: 'not yet live' },
   { slug: 'fortes-parts', status: 'DEMO', meta: 'Auto parts · demo', name: 'Forte’s Parts Connection', where: 'demo build' },
-  { slug: 'chaubandi-boutique', status: 'DEMO', meta: 'Boutique · demo', name: 'Chaubandi Boutique', where: 'demo build' },
 ];
