@@ -85,7 +85,7 @@ export const PROBLEMS = [
         note: '(Google/SOASTA research, 2017)',
       },
     ],
-    read: { slug: 'why-website-speed-matters' },
+    read: { slug: 'image-optimization-guide' },
   },
   {
     tag: 'Google',
@@ -241,7 +241,7 @@ export const WD_INCLUDED = {
     {
       title: 'Lead capture',
       desc: 'The parts of the site that turn a visit into a phone call or a quote request.',
-      read: { slug: 'lead-capture-forms', label: 'Lead capture forms that get filled out' },
+      read: { slug: 'website-not-generating-leads', label: 'Fix a site that gets visits but no calls' },
       icon: 'M10 12h28v20H22l-8 7v-7h-4zM17 20h14M17 26h9',
       items: [
         [1, 'Click-to-call as the main action'],
@@ -256,7 +256,7 @@ export const WD_INCLUDED = {
     {
       title: 'Speed and security',
       desc: 'A fast, safe site keeps visitors on the page and keeps Google happy.',
-      read: { slug: 'core-web-vitals-explained', label: 'Core Web Vitals in plain English' },
+      read: { slug: 'how-to-test-website-speed', label: 'Website speed in plain English' },
       icon: 'M12 21h24v19H12zM17 21v-6a7 7 0 0 1 14 0v6M24 29v5',
       items: [
         [1, 'Lean, hand-written code with no heavy page-builder add-ons'], // CONFIRM

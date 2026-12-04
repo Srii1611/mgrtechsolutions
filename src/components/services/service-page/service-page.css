@@ -25,6 +25,14 @@
 .wd .wd-plan .wd-plead-from + .wd-price{margin-top:4px}
 .wd .wd-plan .wd-price-long{font-size:2rem;letter-spacing:.04em}
 .wd .wd-plan .wd-bul{margin-top:18px}
+.wd .wd-addmore{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;padding:22px 26px;border-radius:20px;background:var(--night);color:var(--on-night);box-shadow:0 24px 50px -30px var(--night)}
+.wd .wd-addmore-h{margin:0;font:600 20px/1.25 var(--sans);letter-spacing:-.015em}
+.wd .wd-addmore-p{margin:4px 0 0;font:400 15px/1.5 var(--sans);color:var(--mist)}
+.wd .wd-addmore-btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:999px;background:var(--accent);color:var(--night);font:600 15px/1.2 var(--sans);text-decoration:none;transition:background-color .15s,transform .15s}
+.wd .wd-addmore-btn:hover{background:var(--accent-strong);transform:translateY(-1px)}
+.wd .wd-addmore-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:639px){.wd .wd-addmore{padding:20px}.wd .wd-addmore-btn{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.wd .wd-addmore-btn{transition:none}.wd .wd-addmore-btn:hover{transform:none}}
 .wd .wd-tier-link{margin-top:auto;padding-top:22px;font:500 14px/1.4 var(--sans);color:var(--accent-ink);text-decoration:underline;text-underline-offset:4px}
 .wd .wd-hl .wd-tier-link{color:var(--accent)}
 .wd .wd-tier-link:hover{text-decoration-thickness:2px}

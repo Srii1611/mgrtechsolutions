@@ -67,7 +67,7 @@ export const GOOGLE_ADS_PAGE: ServicePageData = {
           'The page does not say the service or the town',
           'No clear phone number or quote form at the top',
         ],
-        read: { slug: 'landing-page-best-practices', label: 'Landing page best practices' },
+        read: { slug: 'website-not-generating-leads', label: 'Fix a page that gets clicks but no calls' },
       },
       {
         tag: 'Wasted spend',
@@ -186,7 +186,7 @@ export const GOOGLE_ADS_PAGE: ServicePageData = {
         title: 'Campaign structure',
         desc: 'Built so every keyword, ad and landing page match.',
         icon: ICON.cards,
-        read: { slug: 'landing-page-best-practices', label: 'Landing page best practices' },
+        read: { slug: 'website-not-generating-leads', label: 'Fix a page that gets clicks but no calls' },
         items: [
           [1, 'Separate ad groups for each service'],
           [1, 'Location targeting set to the towns you serve'],
@@ -209,7 +209,7 @@ export const GOOGLE_ADS_PAGE: ServicePageData = {
         title: 'Landing pages',
         desc: 'The page people reach after the click should finish the job.',
         icon: ICON.design,
-        read: { slug: 'lead-capture-forms', label: 'Lead capture forms that get filled out' },
+        read: { slug: 'how-to-respond-to-leads-faster', label: 'Answer ad leads within five minutes' },
         items: [
           [1, 'Landing page review and recommendations'],
           [1, 'Ongoing page recommendations from ad results'],

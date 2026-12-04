@@ -97,11 +97,19 @@ export default function PriceTiers({ service, alsoShow = [] }: { service: Servic
       <p className="wd-note wd-hourly">
         Work outside what we agreed is always quoted first, at {HOURLY_LINE}.
       </p>
-      <p className="wd-note">
-        <Link className="wd-tier-link" href={addOthersHref(service)}>
+      <aside className="wd-addmore" aria-label="Build a package">
+        <div>
+          <p className="wd-addmore-h">{service === 'website' ? 'Need more than a website?' : 'Want to combine services?'}</p>
+          <p className="wd-addmore-p">
+            {service === 'website'
+              ? 'Add SEO, ads, social or automation and see your total, up front and per month.'
+              : 'Add a website or other services and see your total, up front and per month.'}
+          </p>
+        </div>
+        <Link className="wd-addmore-btn" href={addOthersHref(service)}>
           Add other services and see your total <span aria-hidden="true">&rarr;</span>
         </Link>
-      </p>
+      </aside>
     </Reveal>
   );
 }

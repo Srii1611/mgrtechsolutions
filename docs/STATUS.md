@@ -650,3 +650,8 @@ Approved prototype v2: https://claude.ai/artifact/A2Tv4sPkb1DQmfQApTG42L. No bun
 - **Links in:** each service page's price section has "Add other services and see your total →" (website opens with The System + Care). Nav, footer Company column and sitemap include /pricing (sitemap test now 80).
 - **Send me this package** → `/contact?<same query>`; the contact page builds the message server-side (`packageMessage`) and pre-fills the form.
 - **Header:** with 8 links the desktop pill now starts at 1100px (was 1024, matching the service-page nav's WIDE), and Home hides between 1100 and 1279px (the logo links home).
+
+## Broken guide links fixed; "Add other services" highlighted (2026-12-04)
+
+- Five service pages (SEO, Google Ads, Social Media, E-commerce, AI Automation), Website Design and the legacy services.ts linked to 17 guides retired in the Nov 20 prune. Each now points to the closest live guide, with a label that matches it. **Full suite green: 246/246** (the long-standing 10 failures are gone).
+- The "Add other services and see your total" link under every service page's prices is now a dark callout with a green button (`.wd-addmore` in service-page.css). Website Design: "Need more than a website?"; other services: "Want to combine services?".

@@ -85,7 +85,7 @@ export const SOCIAL_PAGE: ServicePageData = {
           'Captions written in a rush, or not at all',
           'No steady rhythm',
         ],
-        read: { slug: 'how-to-repurpose-blog-content', label: 'Turn one job into a month of posts' },
+        read: { slug: 'video-content-for-local-businesses', label: 'Video for local businesses, no crew needed' },
       },
       {
         tag: 'Silent',
@@ -193,7 +193,7 @@ export const SOCIAL_PAGE: ServicePageData = {
         title: 'Photos and videos',
         desc: 'The raw shoot becomes a month of finished posts.',
         icon: ICON.play,
-        read: { slug: 'how-to-repurpose-blog-content', label: 'Turn one job into a month of posts' },
+        read: { slug: 'video-content-for-local-businesses', label: 'Video for local businesses, no crew needed' },
         items: [
           [1, 'Videos each month: 4 on Basic, 8 on Standard, 12 on Growth'],
           [1, 'Images each month: 8 on Basic, 12 on Standard, 16 on Growth'],
@@ -239,7 +239,7 @@ export const SOCIAL_PAGE: ServicePageData = {
         title: 'Community management',
         desc: 'Comments and messages answered, so no one is left hanging.',
         icon: ICON.chat,
-        read: { slug: 'how-to-handle-negative-reviews', label: 'How to handle negative reviews' },
+        read: { slug: 'how-to-get-more-google-reviews', label: 'How to get a steady stream of reviews' },
         items: [
           [1, 'Comments answered'],
           [1, 'Messages answered'],

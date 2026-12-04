@@ -7,7 +7,7 @@ import { useStableHeight } from '@/components/services/service-page/useStableHei
 
 const READ_LABELS: Record<string, string> = {
   'website-not-generating-leads': "A fix-it playbook for sites that don't bring in leads",
-  'why-website-speed-matters': 'Why website speed matters',
+  'image-optimization-guide': 'Heavy photos slow your site down',
   'what-should-local-business-website-include': 'What a local business website needs',
   'diy-website-builders-vs-done-for-you': 'DIY builders vs done-for-you',
 };

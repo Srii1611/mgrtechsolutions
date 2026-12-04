@@ -81,7 +81,7 @@ export const SEO_PAGE: ServicePageData = {
           'Missing page titles and descriptions, or the same one on every page',
           'No link between related pages on your site',
         ],
-        read: { slug: 'local-keyword-research-for-service-businesses', label: 'What do your customers actually type into Google?' },
+        read: { slug: 'service-area-pages-rank-multiple-cities', label: 'Show up in every town you serve' },
       },
       {
         tag: 'AI answers',
@@ -189,7 +189,7 @@ export const SEO_PAGE: ServicePageData = {
         title: 'Keyword research',
         desc: 'Finding the searches that lead to calls, and who is winning them now.',
         icon: ICON.search,
-        read: { slug: 'local-keyword-research-for-service-businesses', label: 'Local keyword research for service businesses' },
+        read: { slug: 'service-area-pages-rank-multiple-cities', label: 'Service area pages done right' },
         items: [
           [1, 'Priority services and towns chosen with you'],
           [1, 'Questions customers ask before they hire'],
@@ -202,7 +202,7 @@ export const SEO_PAGE: ServicePageData = {
         title: 'Service and town pages',
         desc: 'A page for each service and each town, written for the people who search.',
         icon: ICON.doc,
-        read: { slug: 'how-to-write-service-pages', label: 'How to write service pages' },
+        read: { slug: 'writing-faqs-for-service-pages', label: 'How to write service page FAQs' },
         items: [
           [1, 'Website content development for new and existing pages'],
           [1, 'A separate page for each service you offer'],
@@ -216,7 +216,7 @@ export const SEO_PAGE: ServicePageData = {
         title: 'On-page and technical SEO',
         desc: 'The behind-the-scenes work that lets Google read your site properly.',
         icon: ICON.cards,
-        read: { slug: 'on-page-seo-checklist', label: 'On-page SEO checklist' },
+        read: { slug: 'how-to-audit-your-website', label: 'The 60-minute website audit' },
         items: [
           [1, 'Technical SEO audit and fixes'],
           [1, 'Page titles, descriptions and headings written for each page'],
@@ -230,7 +230,7 @@ export const SEO_PAGE: ServicePageData = {
         title: 'Articles and content',
         desc: 'Helpful articles that answer questions and keep bringing in searches.',
         icon: ICON.mail,
-        read: { slug: 'why-every-local-business-needs-blog', label: 'Why every local business needs a blog' },
+        read: { slug: 'blog-content-builds-trust', label: 'How helpful blog content wins customers' },
         items: [
           [1, 'A content plan built from customer questions'],
           [1, 'Blogging: articles written and published for you'],
@@ -242,7 +242,7 @@ export const SEO_PAGE: ServicePageData = {
         title: 'Authority and links',
         desc: 'Building the trust signals Google looks for beyond your own site.',
         icon: ICON.link,
-        read: { slug: 'what-are-local-citations', label: 'What are local citations?' },
+        read: { slug: 'local-seo-101', label: 'Local SEO 101, citations included' },
         items: [
           [1, 'Link-building'],
           [1, 'Citations on trusted directories'],
@@ -254,7 +254,7 @@ export const SEO_PAGE: ServicePageData = {
         title: 'AI search readiness',
         desc: 'Helping AI tools and Google AI answers understand and mention you.',
         icon: ICON.bolt,
-        read: { slug: 'optimize-for-ai-search', label: 'How to optimize for AI search' },
+        read: { slug: 'what-is-aeo', label: 'How to show up in AI answers' },
         items: [
           [1, 'Pages that say plainly what you do, where, and for whom'],
           [1, 'Questions and answers structured for AI to read'],

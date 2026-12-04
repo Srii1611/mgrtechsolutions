@@ -72,7 +72,7 @@ export const AI_AUTOMATION_PAGE: ServicePageData = {
           'No text alert to you',
           'No sign the request arrived',
         ],
-        read: { slug: 'lead-capture-forms', label: 'Lead capture forms that get filled out' },
+        read: { slug: 'how-to-respond-to-leads-faster', label: 'The five-minute rule for answering leads' },
       },
       {
         tag: 'Quotes',
@@ -98,7 +98,7 @@ export const AI_AUTOMATION_PAGE: ServicePageData = {
           'No record of who replied and when',
           'Hard to see which marketing brings jobs',
         ],
-        read: { slug: 'what-is-crm', label: 'A simple way to keep track of every lead' },
+        read: { slug: 'how-to-follow-up-with-leads', label: 'The follow-up system that books jobs' },
       },
     ],
   },
@@ -192,7 +192,7 @@ export const AI_AUTOMATION_PAGE: ServicePageData = {
         title: 'Form to text',
         desc: 'Web form requests reach your phone as a text, not an inbox.',
         icon: ICON.mail,
-        read: { slug: 'lead-capture-forms', label: 'Lead capture forms that get filled out' },
+        read: { slug: 'how-to-respond-to-leads-faster', label: 'The five-minute rule for answering leads' },
         items: [
           [1, 'Form submissions sent to you as a text message'],
           [1, 'Clear details: name, number, job and town'],
@@ -215,7 +215,7 @@ export const AI_AUTOMATION_PAGE: ServicePageData = {
         title: 'AI follow-up',
         desc: 'A helpful assistant that asks a few questions and moves the lead along.',
         icon: ICON.chat,
-        read: { slug: 'how-to-qualify-leads', label: 'How to qualify leads' },
+        read: { slug: 'how-to-track-leads', label: 'Know where every lead came from' },
         items: [
           [1, 'Asks simple qualifying questions about the job'],
           [1, 'Offers to book an estimate'],
@@ -239,7 +239,7 @@ export const AI_AUTOMATION_PAGE: ServicePageData = {
         title: 'One log',
         desc: 'Every call and inquiry in a single place.',
         icon: ICON.cards,
-        read: { slug: 'what-is-crm', label: 'A simple way to keep track of every lead' },
+        read: { slug: 'how-to-follow-up-with-leads', label: 'The follow-up system that books jobs' },
         items: [
           [1, 'A single log for calls, texts and forms'],
           [1, 'What came in, what was answered, what is waiting'],
@@ -351,7 +351,7 @@ export const AI_AUTOMATION_PAGE: ServicePageData = {
     ],
     readLead: 'Want help deciding?',
     reads: [
-      { slug: 'what-is-crm', label: 'what a simple lead system does' },
+      { slug: 'how-to-follow-up-with-leads', label: 'how a follow-up system books jobs' },
       { slug: 'digital-marketing-budget', label: 'how to set a marketing budget' },
     ],
   },
@@ -421,7 +421,7 @@ export const AI_AUTOMATION_PAGE: ServicePageData = {
     note: 'If one of the others fits you better, we will tell you. More reading:',
     reads: [
       { slug: 'how-to-respond-to-leads-faster', label: 'replying faster' },
-      { slug: 'what-is-crm', label: 'what a simple lead system does' },
+      { slug: 'how-to-follow-up-with-leads', label: 'how a follow-up system books jobs' },
     ],
   },
 

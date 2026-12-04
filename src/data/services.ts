@@ -150,7 +150,7 @@ export const PILLAR_WEB_DESIGN = {
       tag: 'Website speed',
       title: 'Why a slow site costs you the call',
       example: "A customer on a phone leaves before the page loads",
-      slug: 'why-website-speed-matters',
+      slug: 'how-to-test-website-speed',
       descriptor: 'Why fast matters',
     },
     {
@@ -201,9 +201,9 @@ export const PILLAR_SEO = {
   fanCards: [
     {
       tag: 'Local search',
-      title: 'What do your customers actually type into Google?',
+      title: 'Show up in every town you serve',
       example: '"best plastering job in Framingham"',
-      slug: 'local-keyword-research-for-service-businesses',
+      slug: 'service-area-pages-rank-multiple-cities',
       descriptor: 'Answers a real search',
     },
     {
@@ -267,9 +267,9 @@ export const PILLAR_ECOMMERCE = {
     },
     {
       tag: 'Product pages',
-      title: 'Help Google find each of your products',
+      title: 'Help search and AI find your products',
       example: "Extra page details that help your products show up in search",
-      slug: 'schema-markup-local-businesses',
+      slug: 'what-is-aeo',
       descriptor: 'Found on its own',
     },
     {
@@ -396,9 +396,9 @@ export const PILLAR_SOCIAL_MEDIA = {
     },
     {
       tag: 'Content',
-      title: 'Turn one job into a month of posts',
+      title: 'Video without a crew',
       example: "One job-site shoot, a month of posts",
-      slug: 'how-to-repurpose-blog-content',
+      slug: 'video-content-for-local-businesses',
       descriptor: 'More from less',
     },
     {
@@ -455,9 +455,9 @@ export const PILLAR_AUTOMATION = {
     },
     {
       tag: 'Organizing leads',
-      title: 'A simple way to keep track of every lead',
+      title: 'Follow up until the job is booked',
       example: "A single place every inquiry lands",
-      slug: 'what-is-crm',
+      slug: 'how-to-follow-up-with-leads',
       descriptor: 'Keep it organized',
     },
   ],

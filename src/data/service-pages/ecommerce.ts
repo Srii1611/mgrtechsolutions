@@ -67,7 +67,7 @@ export const ECOMMERCE_PAGE: ServicePageData = {
           'Missing photos or details',
           'No structured details for each product',
         ],
-        read: { slug: 'schema-markup-local-businesses', label: 'Help Google find each of your products' },
+        read: { slug: 'what-is-aeo', label: 'How structured data helps search find you' },
       },
       {
         tag: 'Costs',
@@ -176,7 +176,7 @@ export const ECOMMERCE_PAGE: ServicePageData = {
         title: 'Checkout and payments',
         desc: 'A safe, quick way to pay, with the money going to you.',
         icon: ICON.card,
-        read: { slug: 'business-needs-https-ssl', label: 'What the little padlock means' },
+        read: { slug: 'how-to-audit-your-website', label: 'The 60-minute website audit, padlock included' },
         items: [
           [1, 'Secure checkout'],
           [1, 'Payment processing set up in your name'],
@@ -210,7 +210,7 @@ export const ECOMMERCE_PAGE: ServicePageData = {
         title: 'Found on Google',
         desc: 'Every product built so it can show up on its own.',
         icon: ICON.search,
-        read: { slug: 'schema-markup-local-businesses', label: 'Help Google find each of your products' },
+        read: { slug: 'what-is-aeo', label: 'How structured data helps search find you' },
         items: [
           [1, 'Product pages written for search'],
           [1, 'Page titles and descriptions for every product'],
@@ -456,8 +456,8 @@ export const ECOMMERCE_PAGE: ServicePageData = {
       blurb: 'Why most shoppers browse and buy on a phone, and what that means for your store.',
     },
     groups: [
-      { title: 'Speed and phones', slugs: ['mobile-first-website-design', 'how-to-test-website-speed', 'why-website-speed-matters', 'core-web-vitals-explained'] },
-      { title: 'Being found', slugs: ['schema-markup-local-businesses', 'image-optimization-guide', 'what-is-schema-markup', 'on-page-seo-checklist'] },
+      { title: 'Speed and phones', slugs: ['mobile-first-website-design', 'how-to-test-website-speed', 'mobile-first-design-explained', 'image-optimization-guide'] },
+      { title: 'Being found', slugs: ['what-is-aeo', 'what-is-geo', 'write-blog-posts-rank-google', 'how-to-audit-your-website'] },
       { title: 'Choosing who builds it', slugs: ['diy-website-builders-vs-done-for-you', 'hiring-a-web-agency-vs-productized-website', 'real-cost-cheap-website', 'what-to-expect-website-build-process'] },
     ],
   },
