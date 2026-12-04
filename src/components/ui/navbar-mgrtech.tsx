@@ -15,6 +15,7 @@ import {
 } from 'motion/react';
 import { getLenisInstance } from '@/lib/lenis-instance';
 import { INDUSTRIES } from '@/data/industries';
+import { SITE } from '@/data/site';
 
 /**
  * MGRTECH resizable / scroll-aware navbar.
@@ -34,7 +35,7 @@ import { INDUSTRIES } from '@/data/industries';
  *     `0 1px 0 rgba(255,255,255,0.1) inset` — a 1px white highlight along the
  *     top edge, which on a dark bar reads as a stray white border. It is not
  *     reproduced here in any form. The shrunk treatment is `shadow-lg
- *     shadow-black/40` plus a `border-white/10` hairline, and the border and
+ *     shadow-black/40` plus a `border-white/12` hairline, and the border and
  *     background fade in over the same scroll range rather than appearing at
  *     a threshold.
  */
@@ -98,8 +99,13 @@ const NAV_ITEMS: NavItem[] = [
   { name: 'Contact', link: '/contact' },
 ];
 
-const PHONE = '774-460-1116';
-const PHONE_HREF = 'tel:+17744601116';
+/*
+  Header look (2026-12-04, approved on the About prototype): official logo
+  lockup, the links inside one glass pill where a highlight slides to the
+  link under the pointer and the current page carries a green dot, and a
+  separate green "Book a call" pill. The phone number stays in the mobile
+  drawer, where a tap-to-call matters most.
+*/
 
 /** Scroll distance the contraction is mapped across. */
 const RANGE = 150;
@@ -233,7 +239,7 @@ export default function NavbarMgrtech() {
         <motion.div
           aria-hidden="true"
           style={reduce ? undefined : { opacity: bgOpacity }}
-          className="absolute inset-0 bg-black backdrop-blur-md"
+          className="absolute inset-0 bg-ink-950 backdrop-blur-md"
         />
 
         {/*
@@ -255,34 +261,32 @@ export default function NavbarMgrtech() {
             className="flex shrink-0 items-center gap-3"
             aria-label="MGRTECH Solutions, home"
           >
-            {/*
-              No chip. A rounded square holding a centred glyph is the app-icon
-              convention, and that is exactly what it read as.
-
-              The mark is drawn dark-on-light — near-black GR, gold traces — so
-              it needs SOMETHING to stay visible on a dark bar. Rather than a
-              container, `brightness(0) invert(1)` flattens the artwork to a
-              solid cream monogram, which is legible on the bar directly.
-
-              This is a stand-in for a real light-on-dark asset. The moment
-              there is an SVG variant, drop the filter and point `src` at it.
-            */}
+            {/* Official compact mark from the logo kit, then the wordmark
+                (Geist Mono, as the kit specifies) with the tagline under it. */}
             <Image
-              src="/brand/logo-mark.png"
+              src="/brand/mgrtech-mark-compact-on-dark.svg"
               alt=""
               aria-hidden="true"
-              width={537}
-              height={512}
+              width={44}
+              height={44}
               priority
-              className="h-9 w-auto [filter:brightness(0)_invert(1)]"
+              unoptimized
+              className="h-10 w-10 md:h-11 md:w-11"
             />
-            <span className="eyebrow text-white">MGRTECH</span>
+            <span aria-hidden="true" className="flex flex-col leading-none">
+              <span className="font-mono text-[0.8125rem] font-medium uppercase tracking-[0.24em] text-cream-50 md:text-sm">
+                MGRTECH Solutions
+              </span>
+              <span className="mt-1.5 text-[0.9375rem] font-semibold tracking-[-0.01em] text-cream-50 md:text-base">
+                Found. Booked. Paid.
+              </span>
+            </span>
           </Link>
 
-          {/* Desktop nav */}
+          {/* Desktop nav: every link inside one glass pill. */}
           <nav
             aria-label="Primary"
-            className="hidden items-center lg:flex"
+            className="hidden items-center gap-0.5 rounded-full border border-white/12 bg-white/[0.06] p-1.5 shadow-lg shadow-black/40 backdrop-blur-md lg:flex"
             onMouseLeave={() => {
               setHovered(null);
               setMenuOpen(null);
@@ -290,22 +294,36 @@ export default function NavbarMgrtech() {
           >
             {NAV_ITEMS.map((item) => {
               const isActive = pathname === item.link || pathname.startsWith(`${item.link}/`);
-              // The underline follows the pointer when there is one, and
+              // The highlight follows the pointer when there is one, and
               // falls back to the current route when there is not.
               const isMarked = hovered ? hovered === item.link : isActive;
 
-              const linkClass = `relative px-3 py-2 text-[0.9375rem] transition-colors ${
-                isMarked ? 'text-white' : 'text-neutral-300 hover:text-white'
+              const linkClass = `relative isolate inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-[0.9375rem] transition-colors ${
+                isMarked || isActive ? 'text-cream-50' : 'text-cream-50/75 hover:text-cream-50'
               }`;
 
+              /*
+                ONE highlight shared across every link: `layoutId` makes it
+                slide from the previous link to the new one instead of
+                cross-fading. It sits behind the label (-z-10 inside an
+                isolated link).
+              */
               const underline = isMarked && (
-                <motion.div
+                <motion.span
                   layoutId="nav-underline"
                   aria-hidden="true"
-                  className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-emerald-400"
+                  className="absolute inset-0 -z-10 rounded-full bg-cream-50/10"
                   transition={
                     reduce ? { duration: 0 } : { type: 'spring', stiffness: 400, damping: 32 }
                   }
+                />
+              );
+
+              // The current page carries a small glowing dot, whatever is hovered.
+              const dot = isActive && (
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_8px_var(--color-accent)]"
                 />
               );
 
@@ -333,8 +351,9 @@ export default function NavbarMgrtech() {
                         aria-haspopup="true"
                         aria-current={isActive ? 'page' : undefined}
                         onClick={() => setMenuOpen(isMenuOpen ? null : item.link)}
-                        className={`${linkClass} inline-flex items-center gap-1.5`}
+                        className={`${linkClass} gap-1.5`}
                       >
+                        {dot}
                         <span className="relative">{item.name}</span>
                         <ChevronDown
                           aria-hidden="true"
@@ -352,6 +371,7 @@ export default function NavbarMgrtech() {
                           aria-current={isActive ? 'page' : undefined}
                           className={linkClass}
                         >
+                          {dot}
                           <span className="relative">{item.name}</span>
                           {underline}
                         </Link>
@@ -361,7 +381,7 @@ export default function NavbarMgrtech() {
                           aria-haspopup="true"
                           aria-label={`${item.name} sections`}
                           onClick={() => setMenuOpen(isMenuOpen ? null : item.link)}
-                          className="py-2 pr-2 text-neutral-300 transition-colors hover:text-white"
+                          className="rounded-full py-2 pl-0.5 pr-2.5 text-cream-50/75 transition-colors hover:text-cream-50"
                         >
                           <ChevronDown
                             aria-hidden="true"
@@ -380,13 +400,13 @@ export default function NavbarMgrtech() {
                           animate={{ opacity: 1, y: 0 }}
                           exit={reduce ? { opacity: 0 } : { opacity: 0, y: -6 }}
                           transition={reduce ? { duration: 0 } : { duration: 0.18 }}
-                          className={`absolute left-0 top-full z-50 mt-3 grid gap-x-12 gap-y-6 rounded-2xl border border-white/10 bg-black/95 p-6 shadow-lg shadow-black/40 backdrop-blur-md ${
+                          className={`absolute left-0 top-full z-50 mt-3 grid gap-x-12 gap-y-6 rounded-2xl border border-white/12 bg-ink-950/95 p-6 shadow-lg shadow-black/40 backdrop-blur-md ${
                             item.menu.length > 1 ? 'w-[28rem] grid-cols-2' : 'w-[16rem] grid-cols-1'
                           }`}
                         >
                           {item.menu.map((column) => (
                             <div key={column.heading}>
-                              <p className="eyebrow text-neutral-500">{column.heading}</p>
+                              <p className="eyebrow text-mist">{column.heading}</p>
                               <ul className="mt-4 space-y-3">
                                 {column.items.map((sub) => {
                                   const subActive = !sub.link.includes('#') && pathname === sub.link;
@@ -398,8 +418,8 @@ export default function NavbarMgrtech() {
                                         aria-current={subActive ? 'page' : undefined}
                                         className={`block text-[0.9375rem] leading-snug transition-colors ${
                                           subActive
-                                            ? 'text-emerald-400'
-                                            : 'text-neutral-200 hover:text-emerald-400'
+                                            ? 'text-accent'
+                                            : 'text-cream-50/85 hover:text-accent'
                                         }`}
                                       >
                                         {sub.name}
@@ -429,26 +449,9 @@ export default function NavbarMgrtech() {
                   }}
                   className={linkClass}
                 >
+                  {dot}
                   <span className="relative">{item.name}</span>
-
-                  {/*
-                    ONE underline element shared across every link. `layoutId`
-                    is what makes it travel from its previous position to its
-                    new one rather than cross-fading — a `before:`
-                    pseudo-element cannot animate between two elements.
-                  */}
-                  {isMarked && (
-                    <motion.div
-                      layoutId="nav-underline"
-                      aria-hidden="true"
-                      className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-emerald-400"
-                      transition={
-                        reduce
-                          ? { duration: 0 }
-                          : { type: 'spring', stiffness: 400, damping: 32 }
-                      }
-                    />
-                  )}
+                  {underline}
                 </Link>
               );
             })}
@@ -456,10 +459,13 @@ export default function NavbarMgrtech() {
 
           <div className="flex shrink-0 items-center gap-2">
             <a
-              href={PHONE_HREF}
-              className="hidden rounded-full bg-emerald-400 px-5 py-2.5 text-[0.9375rem] font-semibold text-black transition hover:bg-emerald-300 lg:inline-block"
+              href={SITE.calUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden items-center gap-2 rounded-full bg-accent px-5 py-3 text-[0.9375rem] font-semibold text-forest-950 transition-transform hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 lg:inline-flex"
             >
-              Call {PHONE}
+              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-forest-950" />
+              Book a call <span aria-hidden="true">&rarr;</span>
             </a>
 
             <button
@@ -468,12 +474,12 @@ export default function NavbarMgrtech() {
               aria-expanded={open}
               aria-controls="mobile-nav"
               aria-label={open ? 'Close menu' : 'Open menu'}
-              className="text-white lg:hidden"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/12 bg-white/[0.06] text-cream-50 lg:hidden"
             >
               {open ? (
-                <X className="h-6 w-6" aria-hidden="true" />
+                <X className="h-5 w-5" aria-hidden="true" />
               ) : (
-                <Menu className="h-6 w-6" aria-hidden="true" />
+                <Menu className="h-5 w-5" aria-hidden="true" />
               )}
             </button>
           </div>
@@ -495,7 +501,7 @@ export default function NavbarMgrtech() {
             transition={
               reduce ? { duration: 0 } : { duration: 0.28, ease: [0.22, 1, 0.36, 1] }
             }
-            className="absolute inset-x-0 top-full overflow-hidden border-t border-white/10 bg-black/95 backdrop-blur-md lg:hidden"
+            className="absolute inset-x-0 top-full overflow-hidden border-t border-white/12 bg-ink-950/95 backdrop-blur-md lg:hidden"
           >
             <div className="flex flex-col gap-1 px-6 py-6">
               {NAV_ITEMS.map((item) => {
@@ -504,7 +510,7 @@ export default function NavbarMgrtech() {
                 return (
                   <div key={item.link}>
                     {item.menuOnly ? (
-                      <p className={`py-2 text-lg ${isActive ? 'text-emerald-400' : 'text-neutral-300'}`}>
+                      <p className={`py-2 text-lg ${isActive ? 'text-accent' : 'text-cream-50/75'}`}>
                         {item.name}
                       </p>
                     ) : (
@@ -513,7 +519,7 @@ export default function NavbarMgrtech() {
                         onClick={(e) => handleNavClick(e, item.link)}
                         aria-current={isActive ? 'page' : undefined}
                         className={`block py-2 text-lg transition-colors ${
-                          isActive ? 'text-emerald-400' : 'text-neutral-300 hover:text-emerald-400'
+                          isActive ? 'text-accent' : 'text-cream-50/75 hover:text-accent'
                         }`}
                       >
                         {item.name}
@@ -526,7 +532,7 @@ export default function NavbarMgrtech() {
                     {item.menu?.map((column) => (
                       <ul
                         key={column.heading}
-                        className="mb-1 ml-3 space-y-1 border-l border-white/10 pl-4"
+                        className="mb-1 ml-3 space-y-1 border-l border-white/12 pl-4"
                       >
                         {column.items.map((sub) => {
                           const subActive = !sub.link.includes('#') && pathname === sub.link;
@@ -538,8 +544,8 @@ export default function NavbarMgrtech() {
                                 aria-current={subActive ? 'page' : undefined}
                                 className={`block py-1.5 text-base transition-colors ${
                                   subActive
-                                    ? 'text-emerald-400'
-                                    : 'text-neutral-400 hover:text-emerald-400'
+                                    ? 'text-accent'
+                                    : 'text-mist hover:text-accent'
                                 }`}
                               >
                                 {sub.name}
@@ -554,11 +560,20 @@ export default function NavbarMgrtech() {
               })}
 
               <a
-                href={PHONE_HREF}
+                href={SITE.calUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
-                className="mt-4 rounded-full bg-emerald-400 px-5 py-3 text-center font-semibold text-black"
+                className="mt-4 rounded-full bg-accent px-5 py-3 text-center font-semibold text-forest-950"
               >
-                Call {PHONE}
+                Book a call &rarr;
+              </a>
+              <a
+                href={SITE.phoneHref}
+                onClick={() => setOpen(false)}
+                className="rounded-full border border-white/20 px-5 py-3 text-center font-semibold text-cream-50"
+              >
+                Call {SITE.phone}
               </a>
             </div>
           </motion.nav>

@@ -6,8 +6,12 @@ import { usePathname } from 'next/navigation';
 import { SITE } from '@/data/site';
 import FooterPhone from '@/components/layout/FooterPhone';
 
-/** Pages that already show the number, hours and email in their own content. */
-const NO_CALL_BLOCK = ['/contact'];
+/**
+ * Pages where the footer shows the social buttons only, without the big
+ * number: /contact already shows it in its own content, and /about was
+ * approved without a phone number anywhere (2026-12-04).
+ */
+const NO_CALL_BLOCK = ['/contact', '/about'];
 
 /**
  * The footer's call block: tagline, the big number, hours, email and the

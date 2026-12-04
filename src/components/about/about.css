@@ -1,0 +1,162 @@
+/* ─── About (/about) ───────────────────────────────────────────────
+   Approved prototype (2026-12-04): https://claude.ai/artifact/BBAqUwZdBhaARGRR6HxUU8
+   Studio Huncho's structure in the MGRTECH forest system: a huge cycling
+   greeting with a dictionary-style definition, a two-column story, the team
+   by role, tilted stickers, and a quiet "say hello". Tokens only (no hex);
+   mobile-first; reduced motion switches every animation off. */
+
+.ab {
+  background: var(--color-forest-950);
+  color: var(--color-cream-50);
+  overflow-x: clip;
+}
+
+/* 1. Hello */
+.ab-hero { padding-block: clamp(3.5rem, 10vw, 8rem) clamp(4rem, 10vw, 8.75rem); }
+.ab-hello {
+  margin: 0;
+  min-height: 1em;
+  font-weight: 600;
+  font-size: clamp(5rem, 17vw, 15rem);
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+}
+.ab-hello-word {
+  display: inline-block;
+  animation: ab-hello-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes ab-hello-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+.ab-def {
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+  display: grid;
+  gap: 2.5rem;
+  align-items: start;
+}
+.ab-def-word { font-size: 0.9375rem; }
+.ab-def-text { margin: 0.5rem 0 0; max-width: 38ch; color: var(--color-mist); font-size: 0.9375rem; line-height: 1.55; }
+.ab-intro { margin: 0; max-width: 46ch; font-size: 1.1875rem; line-height: 1.6; }
+
+/* Shared two-column band (story, team) */
+.ab-band {
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 5rem);
+  align-items: start;
+  padding-bottom: clamp(4.5rem, 10vw, 8rem);
+}
+@media (min-width: 900px) {
+  .ab-def, .ab-band { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.ab-h2 {
+  margin: 0 0 0.5rem;
+  font-weight: 600;
+  font-size: clamp(2.4rem, 4.6vw, 3.8rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.ab-copy { display: flex; flex-direction: column; gap: 1.375rem; }
+.ab-copy p { margin: 0; color: color-mix(in srgb, var(--color-cream-50) 80%, transparent); line-height: 1.7; }
+
+/* The idea card */
+.ab-idea {
+  margin: 0;
+  min-height: 21rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.75rem;
+  padding: clamp(1.75rem, 4vw, 3rem);
+  border-radius: 1.25rem;
+  border: 1px solid var(--color-forest-700);
+  background: linear-gradient(160deg, var(--color-forest-800), var(--color-forest-900));
+}
+.ab-idea-label { color: var(--color-accent); }
+.ab-idea-text {
+  margin: 0;
+  font-weight: 600;
+  font-size: clamp(1.8rem, 3.2vw, 2.7rem);
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+.ab-idea-sign { color: var(--color-mist); font-size: 0.875rem; }
+
+/* Team roles */
+.ab-roles { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-forest-700); counter-reset: ab-role; }
+.ab-role {
+  counter-increment: ab-role;
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1.375rem 0;
+  border-bottom: 1px solid var(--color-forest-700);
+}
+.ab-role::before {
+  content: counter(ab-role, decimal-leading-zero);
+  padding-top: 0.25rem;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.8125rem;
+  letter-spacing: 0.1em;
+  color: var(--color-accent);
+}
+.ab-role h3 { margin: 0; font-size: 1.1875rem; font-weight: 600; letter-spacing: -0.015em; }
+.ab-role p { margin: 0.375rem 0 0; color: var(--color-mist); line-height: 1.6; }
+
+/* Stickers */
+.ab-stickers {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.25rem;
+  padding-block: 1.5rem clamp(5.5rem, 12vw, 9.5rem);
+}
+.ab-sticker-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.125rem 1.625rem; max-width: 56rem; margin: 0; padding: 0; list-style: none; }
+.ab-sticker {
+  padding: 1rem 1.375rem;
+  border-radius: 0.875rem;
+  font-weight: 600;
+  font-size: 1.5rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.ab-sticker:hover { transform: rotate(0deg) scale(1.04); }
+.ab-sticker[data-tone='accent'] { background: var(--color-accent); color: var(--color-forest-950); }
+.ab-sticker[data-tone='sand'] { background: var(--color-sand); color: var(--color-forest-950); }
+.ab-sticker[data-tone='cream'] { background: var(--color-cream-50); color: var(--color-forest-950); }
+.ab-sticker[data-tone='mint'] { background: var(--color-mint-200); color: var(--color-forest-950); }
+.ab-sticker[data-tone='paper'] { background: var(--color-cream-100); color: var(--color-forest-950); }
+.ab-sticker[data-tone='outline'] { background: var(--color-forest-800); color: var(--color-cream-50); border: 1px solid var(--color-accent); }
+.ab-big {
+  margin: 0;
+  text-align: center;
+  font-weight: 600;
+  font-size: clamp(2.6rem, 6vw, 5rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+/* Say hello */
+.ab-hello-band { border-top: 1px solid var(--color-forest-800); }
+.ab-hello-inner {
+  display: grid;
+  gap: 2rem;
+  align-items: end;
+  padding-block: clamp(3.5rem, 8vw, 6rem);
+}
+@media (min-width: 900px) {
+  .ab-hello-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.ab-hello-links { display: flex; flex-direction: column; gap: 0.625rem; font-size: 1.125rem; }
+.ab-hello-links a { color: var(--color-cream-50); transition: color 0.2s; }
+.ab-hello-links a:hover { color: var(--color-accent); }
+.ab-hello-links a.ab-book { color: var(--color-accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ab *, .ab *::before, .ab *::after { animation: none !important; transition: none !important; }
+  .ab-sticker:hover { transform: rotate(var(--tilt, 0deg)); }
+}

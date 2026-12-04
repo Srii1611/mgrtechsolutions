@@ -1,114 +1,91 @@
 /**
- * About page copy. Every string the about page renders lives here.
+ * About page copy (rebuilt 2026-12-04 from the approved prototype:
+ * https://claude.ai/artifact/BBAqUwZdBhaARGRR6HxUU8). Every string the page
+ * renders lives here.
  *
- * Positioning rule (spec §4): nothing here may claim the company is one
- * person. First person singular is fine where Srii speaks to the reader.
- *
- * Six required rewrites (plan's Required rewrites table) land in this file:
- * the AboutHero headline, its body copy, the portrait alt text, the Values
- * 04 title, and its body — the prior copy asserted a headcount of one.
+ * Rules for this page (decided with Srii):
+ *  - Storytelling, not selling: no stats rows, no prices, no sales banners.
+ *  - The founding story is told gently. It never blames or shames anyone,
+ *    and nothing is presented as a direct quote.
+ *  - The team is shown by role only: no names, no photos.
+ *  - Languages: English, Portuguese, Spanish.
+ *  - Positioning (spec §4): sell one point of contact, never company size.
  */
 
-/** S1 — Hero: copy left, portrait with caption chip right. */
-export const ABOUT_HERO = {
-  breadcrumb: 'ABOUT',
-  eyebrow: '— THE STUDIO',
-  headline: 'One point of contact.',
-  headlineAccent: 'You call, I answer.',
-  body:
-    'MGRTECH SOLUTIONS is a web studio in Ashland, Massachusetts. When you call, you reach the person responsible for your project, not a switchboard, not an account manager.',
+export const ABOUT_META = {
+  title: 'About',
+  description:
+    'MGRTECH Solutions is a web studio in Ashland, Massachusetts that listened to contractors before building for them. Hand-coded websites for the trades, met in person, in English, Portuguese or Spanish.',
 } as const;
 
-/** S2 — The Story: editorial reading column with drop cap and pull-quote. */
+/** The big word cycles through these, in order. */
+export const HELLO_WORDS = [
+  { text: 'hello.', lang: 'en' },
+  { text: 'olá.', lang: 'pt' },
+  { text: 'hola.', lang: 'es' },
+] as const;
+
+export const HELLO = {
+  partOfSpeech: 'interjection',
+  definition:
+    'what we say when you call, in English, Portuguese or Spanish. Usually followed by a visit to the job site.',
+  intro:
+    'MGRTECH SOLUTIONS is a web studio in Ashland, Massachusetts, built by people who listened to contractors long before building anything for them. We make hand-coded websites for the trades across MetroWest, and we meet you in person.',
+} as const;
+
 export const STORY = {
-  eyebrow: '— THE SHORT VERSION',
-  headline: 'I started this studio because',
-  headlineAccent: 'I watched good businesses get bad websites.',
-  paragraph1:
-    "Plumbers, plasterers, landscapers, people who are excellent at their work, kept showing me websites that were either embarrassing templates they'd built themselves at 11 p.m., or expensive agency sites that looked impressive and never generated a single call. Both felt broken in the same way: the website had nothing to do with how their customers actually find and choose them.",
-  paragraph2:
-    "So MGRTECH SOLUTIONS works differently. Every site is hand-coded, no templates, no page builders, because a website's job isn't to exist, it's to make the phone ring. That takes three things working together: a site built to be found, content that builds trust, and follow-up that catches every inquiry. I build all three, together.",
-  pullQuote: "A website's job isn't to exist. It's to make the phone ring.",
-  paragraph3:
-    "I work with businesses across MetroWest Massachusetts: close enough to shake hands, small enough that I know every project on my books by name. If that sounds like the kind of person you want building your website, the phone number is at the bottom of every page. It's mine.",
+  heading: 'Where we started, and our story',
+  paragraphs: [
+    'MGRTECH started with conversations, not code. Srii spent a long stretch talking with general contractors, subcontractors and small crews, learning how their work really comes in. One of those conversations led to a co-founder who works in the trades.',
+    'Another conversation stayed with us. A contractor had paid for a website, and a few months later it was no longer online, with no easy way to reach whoever had built it. It is a common worry for business owners, and it makes the next decision about a website a lot harder.',
+    'So we set out to be the studio that conversation called for: one that meets you in person, stays reachable long after launch, and talks with you in English, Portuguese or Spanish.',
+  ],
+  idea: {
+    label: 'THE IDEA WE BUILT AROUND',
+    text: 'A website should outlast the handshake. So should the people who built it.',
+    sign: 'MGRTECH, Ashland MA',
+  },
 } as const;
 
-/**
- * S3 — Values: four rules of the studio.
- * Value 04's title and body are rewritten per the plan's Required rewrites
- * table — the prior copy asserted a headcount of one.
- */
-export const VALUES = {
-  eyebrow: '— FOUR RULES',
-  headline: 'What you can',
-  headlineAccent: 'count on.',
-  items: [
+export const TEAM = {
+  heading: 'The people behind the work',
+  paragraphs: [
+    'You get one point of contact from start to finish. Behind that contact is a small team that has worked on websites, search and the systems around them long enough to know what holds up over time.',
+    'They stay out of the spotlight, but every project passes through their hands, and each of them has one clear job.',
+  ],
+  roles: [
     {
-      num: '01',
-      title: 'Honesty over impressiveness',
-      body: "Demo projects are labeled demo. Prices are on the website. If I'm not the right fit for your project, I'll tell you on the first call, and probably tell you who is.",
+      role: 'Co-founder, code and operations',
+      line: 'Writes every site by hand, runs each project from the first call to launch, and stays your contact after.',
     },
-    {
-      num: '02',
-      title: 'Plain English, always',
-      body: "You'll never need a translator to understand what I'm building or why. If I can't explain it simply, I don't understand it well enough yet.",
-    },
-    {
-      num: '03',
-      title: 'Built, not assembled',
-      body: 'Every site is hand-coded. No templates, no page builders, no themes with your logo dropped in. You own every line.',
-    },
-    {
-      num: '04',
-      title: 'One accountable contact',
-      body: 'The person who designs and builds your site is the person who answers when you call about it. Accountability with no hiding places.',
-    },
+    { role: 'SEO', line: 'Makes sure people nearby can find you when they search.' },
+    { role: 'Technical Advisor', line: 'Reviews what we build so it stays fast, secure and dependable.' },
+    { role: 'Editor', line: 'Turns the way you describe your work into clear words your customers read.' },
   ],
 } as const;
 
-/** S4 — Service Area + Contact Facts. Phone/email come from SITE. */
-export const SERVICE_AREA = {
-  eyebrow: '— WHERE I WORK',
-  headline: 'MetroWest Massachusetts,',
-  headlineAccent: 'in person when it matters.',
-  body:
-    'Based in Ashland and working with businesses across MetroWest. Local enough to meet for coffee; the process works just as well entirely by phone.',
-  towns: [
-    'ASHLAND',
-    'FRAMINGHAM',
-    'NATICK',
-    'HOPKINTON',
-    'HOLLISTON',
-    'MARLBOROUGH',
-    'SOUTHBOROUGH',
-    'WESTBOROUGH',
-  ],
-  footnote: 'OUTSIDE METROWEST? CALL ANYWAY: GOOD PROJECTS TRAVEL.',
-  factsLabel: 'CONTACT FACTS',
-  facts: [
-    { label: 'PHONE', fromSite: 'phone' },
-    { label: 'EMAIL', fromSite: 'email' },
-    { label: 'STUDIO', value: 'ASHLAND, MASSACHUSETTS' },
-    { label: 'HOURS', fromSite: 'hours' },
-    { label: 'RESPONSE', value: 'CALLS BACK SAME DAY. EMAIL BY THE NEXT BUSINESS DAY' },
-  ],
-} as const;
+/** Tilted "stickers" around the line "We take the work seriously." */
+export type StickerTone = 'accent' | 'sand' | 'cream' | 'mint' | 'outline' | 'paper';
 
-/**
- * Closing CTA.
- * CONTROLLER-AUTHORED copy, pending owner approval — written to replace
- * recycled text, not supplied by the client. Srii should review and replace.
- */
-export const ABOUT_CLOSE = {
-  eyebrow: '— START HERE',
-  heading: "Still reading? Let's talk.",
-  body: "One free 15-minute call tells us both whether this is a fit. No script, no pressure, and if it isn't, I'll say so and point you somewhere better.",
-} as const;
+export const STICKERS: {
+  heading: string;
+  above: readonly { lines: readonly string[]; tone: StickerTone; tilt: number }[];
+  below: readonly { lines: readonly string[]; tone: StickerTone; tilt: number }[];
+} = {
+  heading: 'We take the work seriously.',
+  above: [
+    { lines: ['Hand-coded.', 'Every line.'], tone: 'accent', tilt: -5 },
+    { lines: ['We still pick up', 'after launch.'], tone: 'sand', tilt: 4 },
+    { lines: ['Job-site meetings', 'welcome.'], tone: 'cream', tilt: -2 },
+  ],
+  below: [
+    { lines: ['Real footage.', 'Never stock.'], tone: 'mint', tilt: 3 },
+    { lines: ['Hello · Olá · Hola'], tone: 'outline', tilt: -4 },
+    { lines: ['Plain English.', 'No jargon.'], tone: 'paper', tilt: 5 },
+  ],
+};
 
-export const ABOUT = {
-  hero: ABOUT_HERO,
-  story: STORY,
-  values: VALUES,
-  serviceArea: SERVICE_AREA,
-  close: ABOUT_CLOSE,
+export const SAY_HELLO = {
+  heading: 'Say hello.',
+  bookLabel: 'Book a free 15-minute call',
 } as const;

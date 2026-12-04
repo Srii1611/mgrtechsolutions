@@ -38,6 +38,31 @@ clean, 146 static/SSG pages.
 
 ---
 
+## Changed on 2026-12-04 (new header site-wide, About rebuilt)
+
+**Header (every page):** black bar; official logo mark from the logo kit
+(`public/brand/mgrtech-mark-compact-on-dark.svg`) beside "MGRTECH SOLUTIONS"
+in Geist Mono with the tagline "Found. Booked. Paid." under it; all links in
+one glass pill where a highlight slides to the hovered link and the current
+page carries a glowing green dot; a green "Book a call ->" pill (Cal.com).
+The mobile drawer keeps tap-to-call under "Book a call". Logic (same-page
+scroll, dropdowns, scroll shrink, hide-on-scroll for service pages) is
+unchanged. `/brand/logo-mark.png` is no longer used by the header (still used
+by the service-page section nav and JSON-LD).
+
+**About (`/about`):** rebuilt from the approved prototype
+(https://claude.ai/artifact/BBAqUwZdBhaARGRR6HxUU8), Studio Huncho's structure:
+a huge greeting cycling hello / ola / hola with a dictionary-style
+definition, a gentle founding story plus "the idea we built around" card, the
+team by role only (no names, no photos), tilted stickers around "We take the
+work seriously.", and "Say hello" (email + 15-minute call). No phone number
+on the page; the footer shows socials only on /about (`FooterCall`
+NO_CALL_BLOCK). Copy in `src/data/about.ts`, styles in
+`src/components/about/about.css`. Old AboutHero/Story/Values/ServiceArea
+components removed.
+
+---
+
 ## Changed on 2026-12-04 (site-wide headline style)
 
 Step 1 of bringing the Industries look to the rest of the site. The
