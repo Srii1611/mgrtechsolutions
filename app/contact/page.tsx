@@ -1,52 +1,64 @@
 import type { Metadata } from 'next';
-import ContactHero from '@/components/contact/ContactHero';
-import ContactOptions from '@/components/contact/ContactOptions';
-import DirectDoor from '@/components/contact/DirectDoor';
-import ReviewForm from '@/components/contact/ReviewForm';
-import QuoteForm from '@/components/contact/QuoteForm';
-import CalBooking from '@/components/contact/CalBooking';
-import Reassurance from '@/components/contact/Reassurance';
+import Link from 'next/link';
+import ContactForm from '@/components/contact/ContactForm';
+import TalkToHuman from '@/components/contact/TalkToHuman';
 
 export const metadata: Metadata = {
   title: 'Contact',
   description:
-    'Call and talk to the person who would build your site, send your URL for a free review, request a straight-number quote, or book a free 15-minute call.',
+    'Tell me what you need: a new website, a rebuild, local SEO, ads, social or AI automation. Call and talk to the person who would build it, or book a free 15-minute call.',
   alternates: { canonical: '/contact' },
 };
 
+const LINES: { text: string; accent?: boolean }[] = [
+  { text: 'Tell me what’s' },
+  { text: 'going on with' },
+  { text: 'your business.', accent: true },
+];
+
+/**
+ * Contact (approved prototype 2026-12-03, https://claude.ai/artifact/HUz4SDPhS16hF3C8P5g9Jm):
+ * masked headline → one form (service chips, giant fields, budget chips) beside
+ * "Talk to a human". The site footer closes the page as everywhere else.
+ */
 export default function ContactPage() {
   return (
-    <>
-      <ContactHero />
-      <ContactOptions />
-      <section className="bg-cream-50 py-20 md:py-28">
-        <div className="container-page grid gap-16 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
-          <div id="talk" className="scroll-mt-24">
-            <DirectDoor />
+    <div className="on-dark bg-forest-950 text-cream-50">
+      <section className="dot-grid pb-10 pt-24 md:pb-12 md:pt-32">
+        <div className="container-page">
+          <nav aria-label="Breadcrumb" className="eyebrow text-mist">
+            <Link href="/" className="transition-colors hover:text-accent">
+              HOME
+            </Link>
+            <span className="mx-2 text-forest-700" aria-hidden="true">
+              /
+            </span>
+            <span className="text-accent">CONTACT</span>
+          </nav>
+          <h1 className="mt-6 text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.035em] md:text-[clamp(3.5rem,6.4vw,5.4rem)]">
+            {LINES.map((line, i) => (
+              <span key={line.text} className={`contact-line${line.accent ? ' text-accent' : ''}`}>
+                <span style={{ '--delay': `${i * 0.12}s` } as React.CSSProperties}>{line.text}</span>{' '}
+              </span>
+            ))}
+          </h1>
+          <p className="mt-6 max-w-[54ch] text-[1rem] leading-relaxed text-mist md:text-[1.125rem]">
+            Pick what you need and say a little about it. You&rsquo;ll get a straight answer from the person
+            who&rsquo;d do the work, by the next business day.
+          </p>
+        </div>
+      </section>
+
+      <section className="pb-20 pt-2 md:pb-28">
+        <div className="container-page grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_22.5rem] lg:gap-16">
+          <div className="min-w-0">
+            <ContactForm />
           </div>
-          <div id="review" className="scroll-mt-24">
-            <ReviewForm />
+          <div className="order-first lg:sticky lg:top-24 lg:order-none">
+            <TalkToHuman />
           </div>
         </div>
       </section>
-      <section className="bg-cream-100 py-20 md:py-28">
-        <div className="container-page grid gap-16 lg:grid-cols-2 lg:gap-20">
-          <div id="quote" className="scroll-mt-24">
-            <QuoteForm />
-          </div>
-          <div id="book" className="scroll-mt-24">
-            <p className="eyebrow text-accent-ink">OR BOOK A CALL</p>
-            <h2 className="h3-card mt-3 font-medium text-forest-950">Pick a time for a free 15-minute call.</h2>
-            <p className="mt-5 max-w-md text-[1.0625rem] leading-[1.7] text-ink-soft">
-              Choose a slot that suits you and we talk it through. No forms, no pressure.
-            </p>
-            <div className="mt-8">
-              <CalBooking />
-            </div>
-          </div>
-        </div>
-      </section>
-      <Reassurance />
-    </>
+    </div>
   );
 }

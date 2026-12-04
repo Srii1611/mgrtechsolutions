@@ -1,13 +1,17 @@
 import { Resend } from 'resend';
-import { quoteSchema } from '@/lib/quote';
+import { contactSchema, contactEmail } from '@/lib/contact';
 import { rateLimit } from '@/lib/rate-limit';
 import { SITE } from '@/data/site';
 
+/**
+ * The single Contact form. Same delivery path as `/api/lead`: Resend, the
+ * LEAD_TO_EMAIL recipient (falls back to SITE.email), per-IP rate limit and
+ * a silent honeypot.
+ */
+
 function getLeadRecipient(): string {
   const envTo = process.env.LEAD_TO_EMAIL;
-  if (envTo && envTo.trim() !== '') {
-    return envTo.trim();
-  }
+  if (envTo && envTo.trim() !== '') return envTo.trim();
   return SITE.email;
 }
 
@@ -26,6 +30,8 @@ function clientIp(request: Request): string | null {
   return request.headers.get('x-real-ip');
 }
 
+const CANT_SEND = `We could not send that just now. Please call ${SITE.phone} instead.`;
+
 export async function POST(request: Request) {
   let raw: unknown;
   try {
@@ -34,7 +40,7 @@ export async function POST(request: Request) {
     return json({ ok: false, message: 'Malformed request.' }, 400);
   }
 
-  const parsed = quoteSchema.safeParse(raw);
+  const parsed = contactSchema.safeParse(raw);
   if (!parsed.success) {
     const errors: Record<string, string> = {};
     for (const issue of parsed.error.issues) {
@@ -44,20 +50,17 @@ export async function POST(request: Request) {
     return json({ ok: false, errors }, 400);
   }
 
-  const quote = parsed.data;
+  const contact = parsed.data;
 
-  if (quote.hp_ref && quote.hp_ref.trim() !== '') {
+  if (contact.hp_ref && contact.hp_ref.trim() !== '') {
     return json({ ok: true }, 200);
   }
 
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.LEAD_FROM_EMAIL;
   if (!apiKey || !from) {
-    console.error('[quote] RESEND_API_KEY or LEAD_FROM_EMAIL is not configured');
-    return json(
-      { ok: false, message: `We could not send that just now. Please call ${SITE.phone} instead.` },
-      503,
-    );
+    console.error('[contact] RESEND_API_KEY or LEAD_FROM_EMAIL is not configured');
+    return json({ ok: false, message: CANT_SEND }, 503);
   }
 
   const ip = clientIp(request);
@@ -72,43 +75,23 @@ export async function POST(request: Request) {
     }
   }
 
-  const text = [
-    `New quote request`,
-    ``,
-    `Name:         ${quote.name}`,
-    `Email:        ${quote.email}`,
-    `Phone:        ${quote.phone?.trim() ? quote.phone : '(not given)'}`,
-    `Project type: ${quote.projectType}`,
-    `Budget:       ${quote.budget}`,
-    `Timeline:     ${quote.timeline}`,
-    ``,
-    `Notes:`,
-    quote.notes?.trim() ? quote.notes : '(none)',
-  ].join('\n');
-
+  const { subject, text } = contactEmail(contact);
   try {
     const resend = new Resend(apiKey);
     const { data, error } = await resend.emails.send({
       from,
       to: [getLeadRecipient()],
-      replyTo: quote.email,
-      subject: `Quote request — ${quote.name} (${quote.projectType})`,
+      replyTo: contact.email,
+      subject,
       text,
     });
-
     if (error || !data?.id) {
-      console.error('[quote] resend did not confirm delivery', error);
-      return json(
-        { ok: false, message: `We could not send that just now. Please call ${SITE.phone} instead.` },
-        503,
-      );
+      console.error('[contact] resend did not confirm delivery', error);
+      return json({ ok: false, message: CANT_SEND }, 503);
     }
   } catch (cause) {
-    console.error('[quote] resend threw', cause);
-    return json(
-      { ok: false, message: `We could not send that just now. Please call ${SITE.phone} instead.` },
-      503,
-    );
+    console.error('[contact] resend threw', cause);
+    return json({ ok: false, message: CANT_SEND }, 503);
   }
 
   return json({ ok: true }, 200);

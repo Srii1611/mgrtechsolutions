@@ -458,3 +458,13 @@ Approved from the prototype https://claude.ai/artifact/FLWSdwToUr5xAZh2YqVMMD (S
 - Removed `BlogFilter.tsx` (only the old index used it). Category and article pages still use `ArticleCard`.
 - Checked at 375px and 1440px: no sideways scroll, filters, search and page numbers work.
 - **Hero balance fix (same day):** `ReviewForm` gained a `compact` prop (website, email, name only; phone and notes stay optional in the schema). The blog hero uses it, and the left column now has "Browse by topic" links to the six category pages with counts. Contact and the homepage keep the full form.
+
+## Contact page rebuilt: one form (2026-12-03)
+Approved from the prototype https://claude.ai/artifact/HUz4SDPhS16hF3C8P5g9Jm (Cuberto entrance + chips, Oxide panel, Cal.com face, live local time).
+1. **Headline** rises line by line from a mask; service chips drop in with a tilt and bounce. Pure CSS (`.contact-line`, `.contact-chip` in globals.css), off under reduced motion.
+2. **One form** (`ContactForm.tsx` → `POST /api/contact`, schema and email text in `src/lib/contact.ts`, tested): "I'm interested in…" chips (incl. "Free site review"), giant fields (name*, business, email*, phone, website, message) that light up when active, budget chips from `prices.ts` (tap again to clear). Same Resend path, LEAD_TO_EMAIL, rate limit and honeypot as `/api/lead`.
+3. **Talk to a human** (`TalkToHuman.tsx`): monogram "S" until Srii has a real photo, live Ashland time with open/closed from `src/lib/ashland-hours.ts` (tested), tap-to-call number, email, copy buttons, and the 15-minute call as a Cal.com popup (`data-cal-link`) that falls back to a plain link to cal.com.
+4. The global footer closes the page.
+- **Removed:** the quote form and `/api/quote` (+ `lib/quote*`), ContactHero, ContactOptions, DirectDoor, Reassurance, CalBooking. `ReviewForm` + `/api/lead` stay (blog hero, homepage).
+- New tokens: `--color-field-dim` (3.93:1 on forest-950, large text and outlines) and `--color-error-on-dark` (7.78:1).
+- Still on Srii: verify the Resend domain and send one real test enquiry before this goes live.
