@@ -42,9 +42,10 @@ const TILT = [-7, 5, -4, 8, -6, 4, -8, 6, -5];
  * up when active, budget chips (pick one, tap again to clear). Posts to
  * /api/contact.
  */
-export default function ContactForm() {
+export default function ContactForm({ initialMessage = '' }: { initialMessage?: string }) {
+  // initialMessage: the package picked in the package builder (/contact?site=system&care=care).
   const [values, setValues] = useState<Record<TextKey, string>>({
-    name: '', business: '', email: '', phone: '', website: '', message: '',
+    name: '', business: '', email: '', phone: '', website: '', message: initialMessage,
   });
   const [services, setServices] = useState<string[]>([]);
   const [budget, setBudget] = useState('');
@@ -59,6 +60,16 @@ export default function ContactForm() {
   useEffect(() => {
     if (status === 'sent') doneRef.current?.focus();
   }, [status]);
+
+  // A pre-filled package message is longer than one line: size the box to fit it.
+  useEffect(() => {
+    const el = messageRef.current;
+    if (el && el.value) {
+      el.style.height = 'auto';
+      el.style.height = `${el.scrollHeight}px`;
+    }
+  }, []);
+
 
   const setField = (key: TextKey, value: string) => {
     setValues((v) => ({ ...v, [key]: value }));

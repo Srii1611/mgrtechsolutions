@@ -58,6 +58,7 @@ const NAV_ITEMS: NavItem[] = [
   { name: 'Home', link: '/' },
   { name: 'Services', link: '/services', menuOnly: true, menu: 'services' },
   { name: 'Industries', link: '/industries', menu: 'industries' },
+  { name: 'Pricing', link: '/pricing' },
   { name: 'Blog', link: '/blog' },
   { name: 'About', link: '/about' },
   { name: 'FAQ', link: '/faq' },
@@ -295,7 +296,7 @@ export default function NavbarMgrtech() {
           {/* Desktop nav: every link inside one glass pill. */}
           <nav
             aria-label="Primary"
-            className="relative hidden items-center gap-0.5 rounded-full border border-white/12 bg-ink-950/85 p-1.5 shadow-lg shadow-black/40 backdrop-blur-md lg:flex"
+            className="relative hidden items-center gap-0.5 rounded-full border border-white/12 bg-ink-950/85 p-1.5 shadow-lg shadow-black/40 backdrop-blur-md min-[1100px]:flex"
             onMouseEnter={cancelClose}
             onMouseLeave={scheduleClose}
           >
@@ -305,7 +306,9 @@ export default function NavbarMgrtech() {
               // falls back to the current route when there is not.
               const isMarked = hovered ? hovered === item.link : isActive;
 
-              const linkClass = `relative isolate inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-[0.9375rem] transition-colors ${
+              // 1100–1279px: eight links plus "Book a call" only fit if Home (the logo already
+              // links home) steps out and the links tighten a little (added with Pricing, 2026-12-04).
+              const linkClass = `relative isolate ${item.link === '/' ? 'hidden xl:inline-flex' : 'inline-flex'} items-center gap-2 rounded-full px-3 py-2 text-[0.9375rem] transition-colors xl:px-3.5 ${
                 isMarked || isActive ? 'text-cream-50' : 'text-cream-50/75 hover:text-cream-50'
               }`;
 
@@ -464,7 +467,7 @@ export default function NavbarMgrtech() {
               href={SITE.calUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden items-center gap-2 rounded-full bg-accent px-5 py-3 text-[0.9375rem] font-semibold text-forest-950 transition-transform hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 lg:inline-flex"
+              className="hidden items-center gap-2 rounded-full bg-accent px-5 py-3 text-[0.9375rem] font-semibold text-forest-950 transition-transform hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 min-[1100px]:inline-flex"
             >
               <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-forest-950" />
               Book a call <span aria-hidden="true">&rarr;</span>
@@ -476,7 +479,7 @@ export default function NavbarMgrtech() {
               aria-expanded={open}
               aria-controls="mobile-nav"
               aria-label={open ? 'Close menu' : 'Open menu'}
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/12 bg-ink-950/85 text-cream-50 lg:hidden"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/12 bg-ink-950/85 text-cream-50 min-[1100px]:hidden"
             >
               {open ? (
                 <X className="h-5 w-5" aria-hidden="true" />
@@ -503,7 +506,7 @@ export default function NavbarMgrtech() {
             transition={
               reduce ? { duration: 0 } : { duration: 0.28, ease: [0.22, 1, 0.36, 1] }
             }
-            className="absolute inset-x-0 top-full overflow-hidden border-t border-white/12 bg-ink-950/95 backdrop-blur-md lg:hidden"
+            className="absolute inset-x-0 top-full overflow-hidden border-t border-white/12 bg-ink-950/95 backdrop-blur-md min-[1100px]:hidden"
           >
             <div className="flex max-h-[calc(100dvh-5rem)] flex-col gap-1 overflow-y-auto px-6 py-6">
               {NAV_ITEMS.map((item) => {

@@ -639,3 +639,14 @@ From an outside review (Kimi), checked against the code first; its claims about 
 ## No estimator; tier links fixed; year-one total (2026-12-04)
 
 Srii decided: **no price estimator.** Removed `src/lib/estimate.ts` (+ test), `estimatorHref` and `ESTIMATOR_PARAM`. The "Plan this in the estimator" link on every price card pointed to /pricing, which 404'd; it is now "Start with this plan →" to the page's #contact section. Build + plan shown as one package: the Care group on Website Design now notes the first-year total (The System + Care, computed from prices.ts). Pricing analysis behind it: build pays ~$16/hr at L&J's hours, plans carry the profit; target ~30 hrs per System.
+
+## /pricing package builder + industry "What it costs" (2026-12-04)
+
+Approved prototype v2: https://claude.ai/artifact/A2Tv4sPkb1DQmfQApTG42L. No bundle discount.
+- **Math:** `src/lib/package.ts` (+ tests locking the approved trade totals). Up front and per month are the totals; year one = up front + 12 months. "From" tiers are quoted, never summed (a store's Commerce care still counts). SEO setup and the ads Jumpstart (per platform) go up front. Ad spend never included.
+- **Trade packages:** `src/data/packages.ts`, one per industry slug, always labelled "suggested". `STARTER` (The System + Care) is the /pricing default.
+- **Component:** `src/components/pricing/PackageBuilder.tsx` + `package-builder.css`. Sticky total card (desktop: right column; phones: sticky to the bottom of the builder, totals + button only).
+- **Where it shows:** `/pricing` (trade row; reads `?site=&care=&seo=&ads=&social=&ai=&store=`), and every industry page (section `#cost`, opened on that trade's package, with a reset link).
+- **Links in:** each service page's price section has "Add other services and see your total →" (website opens with The System + Care). Nav, footer Company column and sitemap include /pricing (sitemap test now 80).
+- **Send me this package** → `/contact?<same query>`; the contact page builds the message server-side (`packageMessage`) and pre-fills the form.
+- **Header:** with 8 links the desktop pill now starts at 1100px (was 1024, matching the service-page nav's WIDE), and Home hides between 1100 and 1279px (the logo links home).

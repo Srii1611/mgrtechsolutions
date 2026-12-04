@@ -19,6 +19,7 @@ const INDUSTRY_LINKS = INDUSTRIES.map((x) => ({ href: `/industries/${x.slug}`, l
 
 const COMPANY_LINKS = [
   { href: '/about', label: 'About' },
+  { href: '/pricing', label: 'Pricing' },
   { href: '/faq', label: 'FAQ' },
   { href: '/blog', label: 'Blog' },
   { href: '/contact', label: 'Contact' },

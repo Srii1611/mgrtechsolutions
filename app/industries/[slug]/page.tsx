@@ -11,6 +11,8 @@ import WorkStrip from '@/components/industries/WorkStrip';
 import IndFaq from '@/components/industries/IndFaq';
 import IndGuides from '@/components/industries/IndGuides';
 import IndClose from '@/components/industries/IndClose';
+import PackageBuilder from '@/components/pricing/PackageBuilder';
+import { TRADE_PACKAGES } from '@/data/packages';
 import { Arrow, Check } from '@/components/industries/IndIcons';
 import { buildBreadcrumbs, buildFaqPage } from '@/lib/schema';
 import { DEFAULT_STATS, INDUSTRIES, INDUSTRY_CLOSE, WORK, getIndustry } from '@/data/industries';
@@ -189,6 +191,31 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
           ))}
         </ul>
       </section>
+
+      {/* What it costs: the package builder, opened on this trade's suggested package */}
+      {TRADE_PACKAGES[ind.slug] && (
+        <section id="cost" className="container-page ind-sec" aria-labelledby="ind-cost-heading">
+          <Reveal>
+            <span className="ind-pill">SUGGESTED FOR {ind.name.toUpperCase()}</span>
+          </Reveal>
+          <Reveal>
+            <h2 id="ind-cost-heading" className="ind-h2 ind-grad">
+              What it costs.
+            </h2>
+          </Reveal>
+          <Reveal>
+            <p className="ind-lede">
+              {TRADE_PACKAGES[ind.slug].why} It&rsquo;s a starting point: change anything and the total updates.
+            </p>
+          </Reveal>
+          <PackageBuilder
+            initial={TRADE_PACKAGES[ind.slug].selection}
+            reset={{ label: `Reset to the ${ind.short.toLowerCase()} package`, selection: TRADE_PACKAGES[ind.slug].selection }}
+            framed
+            idPrefix={`ind-${ind.slug}`}
+          />
+        </section>
+      )}
 
       <WorkStrip
         items={WORK}

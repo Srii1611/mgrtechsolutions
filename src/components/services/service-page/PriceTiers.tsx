@@ -1,5 +1,6 @@
 import Reveal from '@/components/motion/Reveal';
 import { Bullets } from '@/components/services/website-design/WdBits';
+import Link from 'next/link';
 import {
   HOURLY_LINE,
   PRICES,
@@ -68,6 +69,19 @@ function TierGrid({ service, heading }: { service: ServiceKey; heading?: string 
   );
 }
 
+/** Open /pricing with this service's featured plan ticked (a website also gets Care, the default package). */
+function addOthersHref(service: ServiceKey): string {
+  const featured = TIERS[service].find((t) => t.featured) ?? TIERS[service][0];
+  const q = new URLSearchParams();
+  if (service === 'website') {
+    q.set('site', featured.id);
+    q.set('care', 'care');
+  } else {
+    q.set(service === 'commerce' ? 'store' : service, featured.id);
+  }
+  return `/pricing?${q.toString()}`;
+}
+
 /**
  * The price cards for a service, read straight from src/data/prices.ts: the
  * featured tier is raised and dark, each card links to the page's Get started
@@ -82,6 +96,11 @@ export default function PriceTiers({ service, alsoShow = [] }: { service: Servic
       ))}
       <p className="wd-note wd-hourly">
         Work outside what we agreed is always quoted first, at {HOURLY_LINE}.
+      </p>
+      <p className="wd-note">
+        <Link className="wd-tier-link" href={addOthersHref(service)}>
+          Add other services and see your total <span aria-hidden="true">&rarr;</span>
+        </Link>
       </p>
     </Reveal>
   );

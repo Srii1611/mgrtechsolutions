@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import ContactForm from '@/components/contact/ContactForm';
 import TalkToHuman from '@/components/contact/TalkToHuman';
+import { packageMessage, parseSelection } from '@/lib/package';
 
 export const metadata: Metadata = {
   title: 'Contact',
@@ -21,7 +22,13 @@ const LINES: { text: string; accent?: boolean }[] = [
  * masked headline → one form (service chips, giant fields, budget chips) beside
  * "Talk to a human". The site footer closes the page as everywhere else.
  */
-export default function ContactPage() {
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  // From the package builder's "Send me this package": the picks start the message.
+  const initialMessage = packageMessage(parseSelection(await searchParams));
   return (
     <div className="on-dark bg-forest-950 text-cream-50">
       <section className="dot-grid pb-10 pt-24 md:pb-12 md:pt-32">
@@ -54,7 +61,7 @@ export default function ContactPage() {
       <section className="pb-6 pt-2 md:pb-8">
         <div className="container-page grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_22.5rem] lg:gap-16">
           <div className="min-w-0">
-            <ContactForm />
+            <ContactForm initialMessage={initialMessage} />
           </div>
           <div className="order-first lg:sticky lg:top-24 lg:order-none">
             <TalkToHuman />
