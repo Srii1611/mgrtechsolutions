@@ -3,9 +3,7 @@ import Hero from '@/components/home/Hero';
 import Band from '@/components/home/Band';
 import Stages from '@/components/home/Stages';
 import WorkSection from '@/components/home/WorkSection';
-import Objections from '@/components/home/Objections';
-import ProcessSection from '@/components/home/ProcessSection';
-import Comparison from '@/components/home/Comparison';
+import ProcessStrip from '@/components/home/ProcessStrip';
 import PricingPreview from '@/components/home/PricingPreview';
 import DualClose from '@/components/home/DualClose';
 
@@ -19,9 +17,7 @@ export default function Home() {
       <Hero />
       <Band><Stages /></Band>
       <Band dark><WorkSection /></Band>
-      <Band><Objections /></Band>
-      <Band dark><ProcessSection /></Band>
-      <Band><Comparison /></Band>
+      <Band dark><ProcessStrip /></Band>
       <Band dark><PricingPreview /></Band>
       <Band dark><DualClose /></Band>
     </>

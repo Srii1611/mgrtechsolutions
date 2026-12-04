@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import Reveal from '@/components/motion/Reveal';
 import ReviewForm from '@/components/contact/ReviewForm';
 import { DUAL_CLOSE } from '@/data/home';
@@ -31,6 +32,9 @@ export default function DualClose() {
                 >
                   {SITE.email}
                 </a>
+                <Link href="/faq" className="mt-4 text-cream-50/85 underline-offset-4 hover:text-accent hover:underline">
+                  Have a question first? Read the FAQ <span aria-hidden="true">&rarr;</span>
+                </Link>
               </div>
             </div>
           </Reveal>

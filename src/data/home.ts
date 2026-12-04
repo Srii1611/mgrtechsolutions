@@ -69,8 +69,7 @@ export const STAGES = {
     'Five things have to work before your phone rings. Most businesses only pay for one of them.',
   intro:
     "A website people trust. SEO and ads that put it in front of people searching today. Follow-up fast enough that they don't call someone else. Content that proves you're busy and real. Skip one and the rest leak — a site nobody finds is a brochure, a site people find but don't trust is a bounce, and a site that gets you calls you never answer is just an expensive way to feed your competitors.",
-  introSecondary:
-    "Here's what each service is in plain English, why it matters, and exactly what we build for it.",
+  introSecondary: "Here's what each one is in plain English. Each has its own page with the full detail.",
 
   /** The hinge. Full-bleed accent band, sits between stages 03 and 04. */
   hinge: {
@@ -82,6 +81,8 @@ export const STAGES = {
     {
       index: '01',
       label: 'WEBSITE DESIGN & DEVELOPMENT',
+      href: '/services/website-design',
+      linkLabel: 'See the Website Design page',
       icon: 'MonitorSmartphone',
       headline: "A website that's an asset, not a brochure.",
       body: [
@@ -104,6 +105,8 @@ export const STAGES = {
     {
       index: '02',
       label: 'SEO',
+      href: '/services/seo',
+      linkLabel: 'See the SEO page',
       icon: 'MapPin',
       headline: "If you're not in the map box, you're not in the running.",
       body: [
@@ -128,6 +131,8 @@ export const STAGES = {
     {
       index: '03',
       label: 'GOOGLE ADS & PPC',
+      href: '/services/google-ads',
+      linkLabel: 'See the Google Ads page',
       icon: 'Megaphone',
       headline: "SEO earns the map box over months. Ads put you in front of this week's searches.",
       body: [
@@ -149,6 +154,8 @@ export const STAGES = {
     {
       index: '04',
       label: 'AI AUTOMATION',
+      href: '/services/ai-automation',
+      linkLabel: 'See the AI Automation page',
       icon: 'PhoneCall',
       headline: "The lead you already paid to earn is the one you're most likely to lose.",
       body: [
@@ -174,6 +181,8 @@ export const STAGES = {
     {
       index: '05',
       label: 'SOCIAL MEDIA & CONTENT',
+      href: '/services/social-media',
+      linkLabel: 'See the Social Media page',
       icon: 'Camera',
       headline: 'Your crew already does the impressive part. We make sure people see it.',
       body: [
@@ -251,296 +260,20 @@ export const WORK = {
 } as const;
 
 /**
- * S4 — The questions people actually ask. Eleven items.
- *
- * Statistics are quoted from the owner's research as supplied and have NOT
- * been independently verified. `sources` render on the page, because answers
- * leaning this hard on specific figures should show their work.
- *
- * KNOWN CONFLICT with STAGES (section 02), flagged rather than silently
- * reconciled:
- *   - Item 05 here cites Invoca: home service companies miss 27% of calls.
- *     STAGES stage 04 (AI Automation) says small businesses answer "about 38%" of calls,
- *     i.e. miss ~62%. Both appear on the same page. Pick one.
- *     Resolved 3 Sep 2026: neither figure was wrong — they measure different
- *     samples (Invoca: home services; 411 Locals: 85 small businesses across
- *     58 industries). Rather than drop one, item 05 now states both and names
- *     the scope of each, so the pair reads as corroboration instead of
- *     contradiction.
- *   - Item 04 here repeats the 100x / 21x five-minute figures verbatim from
- *     STAGES stage 04 (AI Automation). Attribution verified: MIT / InsideSales Lead Response
- *     Management study, Oldroyd, 2007 — the comparator is 5 vs 30 minutes,
- *     commonly misquoted as 5 vs 10.
- *
- * Research notes addressed to the developer rather than the reader were
- * removed from the answers ("Strongest data in the whole set", "Use the
- * conservative number here", "This is your existing Section 04 line",
- * "which is exactly why your pricing table (image 2) is a differentiator",
- * "new question, and the one no competitor's FAQ page answers well").
+ * Process, as one strip (home trim, 2026-12-04). The full timeline lives on
+ * the Website Design page (#how). The 11 questions moved to /faq and the
+ * comparison table lives on the Website Design page.
  */
-export const OBJECTIONS = {
-  eyebrow: '— THE QUESTIONS PEOPLE ACTUALLY ASK',
-  headline: 'Fair questions, straight answers.',
-  lede:
-    "The things owners ask me on a first call, answered the way I'd answer them on the phone: with the numbers behind them, so you can check my work.",
-  closing:
-    "If yours isn't here, ask it on the phone. You'll get the same kind of answer.",
-
-  items: [
-    {
-      q: 'Do I even need a website? Most of my work is referrals.',
-      a: [
-        'The referral still checks you out. 98% of consumers search online before hiring a home services business, and 97% of homeowners say response speed influences who they hire.',
-        'A homeowner may search your company name, scan your reviews, and decide whether to contact you at all before your team gets any chance to respond.',
-      ],
-      sources: [
-        'CallRail: home services marketing statistics',
-        'MarketSharp: 2026 Homeowner Trust Gap',
-      ],
-    },
-    {
-      q: "I have a Google Business Profile. Isn't that enough?",
-      a: [
-        "It's the biggest single lever, not the only one. Whitespark's 2026 survey of 47 local SEO experts puts Google Business Profile signals at 32% of local pack weight, reviews at around 20%, and on-page SEO at 19%, so roughly a fifth of ranking weight sits on the website itself.",
-        'Being listed as open at the time of the search is now the fifth most important local pack factor.',
-      ],
-      sources: ['Whitespark Local Search Ranking Factors 2026'],
-    },
-    {
-      q: 'Why does my competitor outrank me when my work is better?',
-      a: [
-        'Ranking is category, proximity, profile completeness and review signals, not craftsmanship. Google has no way to see how good your work is.',
-        'Primary category, proximity to the searcher, and keywords in the business title remain the top three local pack factors, and behavioural signals have climbed sharply in importance.',
-      ],
-      sources: ['Whitespark Local Search Ranking Factors 2026'],
-    },
-    {
-      q: 'How fast do I really need to call people back?',
-      a: [
-        'The MIT and InsideSales Lead Response Management study found that contacting a web lead within 5 minutes rather than 30 makes you 100 times more likely to connect and 21 times more likely to qualify them, measured across six companies and more than 15,000 leads.',
-        'A separate Harvard Business Review audit of 2,241 US companies found an average first response time of 42 hours. Firms responding within an hour were 7 times more likely to reach a decision-maker than those waiting one hour longer, and 60 times more likely than those waiting a day.',
-      ],
-      sources: [
-        'MIT / InsideSales: Lead Response Management study',
-        'Harvard Business Review (2011)',
-      ],
-    },
-    {
-      q: 'How many calls am I actually missing?',
-      a: [
-        "Two studies, two different samples, same conclusion. Measured across small businesses generally, only about 38% of inbound calls are answered by a live person. Narrowed to home service companies specifically, Invoca puts the miss rate at 27%.",
-        "41% of jobs booked online come in after hours, and 86% of people won't answer a number they don't recognise.",
-      ],
-      sources: ['411 Locals (2024)', 'Invoca (2023)', 'CallRail'],
-    },
-    {
-      q: 'Do reviews really matter that much?',
-      a: [
-        "The bar moved hard in one year. BrightLocal's 2026 survey of 1,002 US adults found 97% of consumers read reviews before choosing a local business. The share who will only use a business rated 4.5 or above nearly doubled, from 17% to 31%. And 47% won't consider a business with fewer than 20 reviews.",
-        '41% now say they "always" read reviews, up from 29% the year before. Housecall Pro\'s homeowner survey found 72% of homeowners would pay up to 10% more for a contractor with a stronger service reputation.',
-      ],
-      sources: ['BrightLocal Local Consumer Review Survey 2026', 'Housecall Pro homeowner survey'],
-    },
-    {
-      q: 'Does ChatGPT matter for my business?',
-      a: [
-        "BrightLocal's 2026 survey shows AI tools jumping from 6% to 45% of local-business discovery in a single year. That makes AI the third discovery channel behind Google and Facebook. Google's own share of local discovery fell from 83% to 71% over the same period.",
-        "In Google there's a page two. In an AI answer there isn't.",
-      ],
-      sources: ['BrightLocal LCRS 2026', 'Hook Agency: how homeowners research contractors'],
-    },
-    {
-      q: 'How long before I see results?',
-      a: [
-        'An honest answer beats a promise. Some tactics deliver leads in weeks; SEO and brand growth take several months.',
-        'Businesses running ads and a fixed-up online presence typically see movement within 30 to 60 days, with durable results taking a few months of consistency.',
-      ],
-      sources: ['LeadsNearby', 'DewBwah contractor FAQ'],
-    },
-    {
-      q: 'What should this cost me?',
-      a: [
-        'Most home service companies spend 5–10% of revenue on marketing. But the better measure is cost per lead and cost per booked job. Spend means nothing without those two numbers beside it.',
-        "Pricing is the question prospects most want answered and agencies most often avoid. Ours is on the page, in the open, before you call.",
-      ],
-      sources: ['LeadsNearby', 'Smith.ai: agency FAQ guide'],
-    },
-    {
-      q: 'I paid someone before and got nothing. Why are you different?',
-      a: [
-        'Usually they failed because they over-promised and under-delivered. That is worth saying plainly rather than dancing around.',
-        'Two questions separate a real partner from a cold call, and you should ask them of us too. Who will actually be doing the work, and how do I contact them? And do I own the accounts I am paying for: domain, Google Business Profile, ad accounts, analytics?',
-      ],
-      sources: ['Esker Designs: 5 questions to ask any agency', 'LeadsNearby'],
-    },
-    {
-      q: 'My site is fine, it just looks a bit old.',
-      a: [
-        "Speed is the measurable half, and it's brutal. Google's Deloitte study found a 0.1-second mobile speed improvement correlated with an 8.3% better bounce rate on lead-generation pages, and 21.6% more users reaching the form submission page.",
-        'Portent found sites loading in 1 second converted at 3.05%, against 0.67% at 4 seconds. Google and SOASTA found mobile bounce probability rose 32% as load time went from 1 to 3 seconds.',
-      ],
-      sources: ['Deloitte: Milliseconds Make Millions', 'Portent', 'Google / SOASTA'],
-    },
-  ],
-} as const;
-
-export const PROCESS = {
+export const PROCESS_STRIP = {
   eyebrow: '— YOUR PART: 90 MINUTES',
-  lede:
-    'You run your business; I build the site. Your total time investment is about 90 minutes: one conversation at the start, then two short reviews. Everything else, including the writing, coding, setup, and launch, is on me.',
-  primaryCta: 'Start with a call',
-  swipeHint: 'SWIPE →',
+  heading: 'You run your business. We build the site.',
   steps: [
-    {
-      n: 1,
-      title: "We learn the business",
-      days: "Days 0–1",
-      span: 2,
-      yourTime: "60 min",
-      track: "client",
-      body:
-        "The first conversation is short. Then we sit down, whether that's coffee or a video call, and go through 20 questions. Not a homework form. A conversation. Before that, we've already looked at your current site, your competitors, and how customers in your trade actually search. We don't walk in cold.",
-      bullets: [
-        "What you sell, and what you want more of",
-        "The towns or customers you cover",
-        "How a new customer finds you today",
-        "What happens after they call",
-        "What you're tired of explaining",
-      ],
-      outcome:
-        "A clear list of pages, a date you'll see a real preview, and a short list of photos to send.",
-    },
-    {
-      n: 2,
-      title: "You see a working preview",
-      days: "Days 2–3",
-      span: 2,
-      yourTime: "15 min",
-      track: "client",
-      body:
-        "Most agencies send a drawing in week four. You get a real website on day three: your name, your services, your area, a way to call, and it looks right on a phone. Not a template with your logo stuck on.",
-      bullets: [
-        "\"The phone number should be bigger\"",
-        "\"We don't do that service any more\"",
-        "\"That photo is from 2014\"",
-        "\"This sounds like us\" / \"this doesn't\"",
-      ],
-      outcome:
-        "A working preview you can open on your phone, and a short list of changes.",
-    },
-    {
-      n: 3,
-      title: "We build the full site",
-      days: "Days 4–10",
-      span: 7,
-      yourTime: "0 min",
-      track: "studio",
-      body:
-        "Once the direction is right, everything else gets built. Service pages, trust and reviews, contact with tap-to-call, words written from our notes in the language your customers use, and the structure that lets Google read it.",
-      bullets: [
-        "A page for each service you actually sell",
-        "Forms that email you the moment someone submits",
-        "Titles and structure Google can read",
-        "Phone first, then desktop",
-      ],
-      outcome:
-        "The full site on a private preview link, ready for review.",
-    },
-    {
-      n: 4,
-      title: "You review, we refine",
-      days: "Days 11–13",
-      span: 3,
-      yourTime: "15 min",
-      track: "client",
-      body:
-        "You go through the site the way a customer would. Phone first. This is not a second redesign. The direction was agreed on day 3. This round is for accuracy and polish.",
-      bullets: [
-        "Good: \"Change 'boiler repair' to 'repair and replacement'\"",
-        "Bad: \"Can you make it pop more?\"",
-      ],
-      outcome:
-        "A site you'd be happy to send to a customer.",
-    },
-    {
-      n: 5,
-      title: "Go live",
-      days: "Days 14–15",
-      span: 2,
-      yourTime: "0 min",
-      track: "studio",
-      body:
-        "Every button tested on a phone. The form actually arrives in your inbox. The click-to-call number is the right number. Then we connect your domain, turn on the padlock, and submit to Google.",
-      bullets: [
-        "A walkthrough of where leads land",
-        "How to change hours or a photo",
-        "Who to message if something looks off",
-      ],
-      outcome:
-        "A live website. Your name on it. Your phone on it.",
-    },
-    {
-      n: null,
-      title: "After launch",
-      days: "Ongoing",
-      span: 2,
-      yourTime: "just call",
-      track: "after",
-      body:
-        "The site is yours. The first two weeks we stay close: if a form fails or a number is off, we fix it. After that you can run it yourself, or keep us on with a Care plan, which includes hosting and the small changes that come up.",
-      bullets: [
-        "New service, new town, new photos",
-        "Optional, not a trap",
-      ],
-      outcome:
-        "The number of the person who built it. The 15-day build doesn't lock you into a retainer.",
-    },
+    { time: '60 min', label: 'One conversation about your business' },
+    { time: '15 min', label: 'Review a working preview' },
+    { time: '15 min', label: 'Final review before launch' },
   ],
-} as const;
-
-/** S10 — Honest comparison */
-export const COMPARISON = {
-  eyebrow: '— THE HONEST COMPARISON',
-  lede: "There's a right choice for every budget. Here's the honest version.",
-  swipeHint: 'SWIPE →',
-  ownColumnLabel: 'THIS STUDIO',
-  columns: ['DIY builders', 'Freelancers', 'Big agencies', 'MGRTECH'],
-  rows: [
-    {
-      criteria: 'What you get',
-      cells: ['Template you fill in', 'Varies wildly', 'Team-built site', 'Hand-coded custom site'],
-    },
-    {
-      criteria: 'Your time cost',
-      cells: [
-        'Weeks of your own time',
-        'Managing a stranger',
-        'Meetings with account reps',
-        'One 60-minute call',
-      ],
-    },
-    {
-      criteria: 'Who writes the content',
-      cells: ['You', 'Usually you', 'Copy department', 'Me, with you on one call'],
-    },
-    {
-      criteria: 'Who answers after launch',
-      cells: ['A help center', 'Good luck', 'A ticket queue', 'The person who built it'],
-    },
-    {
-      criteria: 'AI follow-up & automation',
-      cells: ['Not included', 'Rarely', 'Expensive add-on', 'Built in'],
-    },
-    {
-      criteria: 'Price honesty',
-      cells: [
-        "Cheap until it isn't",
-        'Unpredictable',
-        '$$$$$',
-        'Every price on the website',
-      ],
-    },
-  ],
+  finish: `Live in ${LAUNCH.standard}`,
+  link: { href: '/services/website-design#how', label: 'See the full timeline' },
 } as const;
 
 /**

@@ -38,6 +38,21 @@ clean, 146 static/SSG pages.
 
 ---
 
+## Changed on 2026-12-04 (home page trimmed)
+
+Home went from 8 sections to 6 (about 17,400px to 11,000px at 1440).
+- **Services stages:** each keeps its phone scene, headline, one paragraph (the
+  one with the sourced figures, so the source line still matches) and a "See
+  the X page" link. Build lists, cost lines and the closing paragraphs removed.
+- **Removed:** the 11 questions (now /faq; the close links there) and the
+  comparison table (on the Website Design page). Components and their data
+  (`OBJECTIONS`, `PROCESS`, `COMPARISON`) deleted.
+- **Process:** six cards replaced by `ProcessStrip` (60 + 15 + 15 minutes,
+  live in 15 days, link to `/services/website-design#how`).
+- Kept: hero, work (5 projects), pricing, call + free review.
+
+---
+
 ## Changed on 2026-12-04 (mega-menus, project list)
 
 **Header mega-menus** (approved prototype https://claude.ai/artifact/3wDep7QXb9NJC9kx5Agbao):

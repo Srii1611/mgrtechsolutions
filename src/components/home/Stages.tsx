@@ -1,9 +1,9 @@
-import { MonitorSmartphone, MapPin, Megaphone, PhoneCall, Camera, Check } from 'lucide-react';
+import { MonitorSmartphone, MapPin, Megaphone, PhoneCall, Camera } from 'lucide-react';
+import Link from 'next/link';
 import Reveal from '@/components/motion/Reveal';
 import StageBeam from '@/components/motion/StageBeam';
 import StageSegment, { StagePhone, type StageScreen } from '@/components/home/StageSegment';
 import { STAGES } from '@/data/home';
-import { SITE } from '@/data/site';
 
 const ICONS = { MonitorSmartphone, MapPin, Megaphone, PhoneCall, Camera } as const;
 
@@ -91,7 +91,6 @@ function StageBeamGroup() {
       </StageBeam>
 
       <div className="container-page">
-        <Closer />
       </div>
     </div>
   );
@@ -159,52 +158,25 @@ function Stage({
           </h3>
         </Reveal>
 
-        {stage.body.map((para, i) => (
-          <Reveal key={i} delay={0.1 + i * 0.04}>
-            <p className="mt-5 max-w-2xl text-[1.0625rem] leading-[1.7] text-ink-soft">
-              {para}
-            </p>
-          </Reveal>
-        ))}
-
-        {/* AI Automation is the differentiator, so its build list gets the
-            dark treatment rather than the light card the others use. */}
-        <Reveal delay={0.2}>
-          <div
-            className={
-              emphasis
-                ? 'on-dark mt-10 max-w-2xl rounded-2xl border-2 border-accent bg-forest-950 p-8'
-                : 'mt-10 max-w-2xl rounded-2xl border border-cream-300 bg-cream-100 p-8'
-            }
-          >
-            <p className={`eyebrow ${emphasis ? 'text-accent' : 'text-ink-soft'}`}>
-              {stage.buildLabel}
-            </p>
-
-            <ul className="mt-5 space-y-3">
-              {stage.build.map((item, i) => (
-                <Reveal as="li" key={item} delay={i * 0.06} className="flex gap-3">
-                  <Check
-                    className={`mt-1 h-4 w-4 shrink-0 ${emphasis ? 'text-accent' : 'text-accent-ink'}`}
-                    strokeWidth={2.5}
-                    aria-hidden="true"
-                  />
-                  <span
-                    className={`text-[1.0625rem] leading-[1.6] ${emphasis ? 'text-cream-100' : 'text-forest-950'}`}
-                  >
-                    {item}
-                  </span>
-                </Reveal>
-              ))}
-            </ul>
-          </div>
+        {/* Home keeps one paragraph: the one carrying the sourced figures
+            when the stage cites any, so the source line below still matches.
+            The build list and cost line live on each service page
+            (home trim, 2026-12-04). */}
+        <Reveal delay={0.1}>
+          <p className="mt-5 max-w-2xl text-[1.0625rem] leading-[1.7] text-ink-soft">
+            {(stage.sources.length > 0 && stage.body.find((p) => /\d/.test(p))) || stage.body[0]}
+          </p>
         </Reveal>
 
-        <Reveal delay={0.25}>
-          <p className="mt-6 max-w-2xl border-l-2 border-accent-ink pl-5 text-[1.0625rem] leading-[1.7] text-ink-soft">
-            <span className="font-medium text-forest-950">{stage.costLabel}: </span>
-            {stage.cost}
-          </p>
+        <Reveal delay={0.15}>
+          <Link
+            href={stage.href}
+            className={`mt-7 inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-medium transition-transform hover:-translate-y-0.5 motion-reduce:transition-none ${
+              emphasis ? 'bg-forest-950 text-cream-50' : 'border border-forest-950/20 text-forest-950 hover:border-accent-ink'
+            }`}
+          >
+            {stage.linkLabel} <span aria-hidden="true">&rarr;</span>
+          </Link>
         </Reveal>
 
         {/* Attribution. This section leans on specific figures as hard as the
@@ -236,33 +208,6 @@ function Hinge() {
         <br />
         {STAGES.hinge.line2}
       </p>
-    </div>
-  );
-}
-
-function Closer() {
-  return (
-    <div className="mt-4 max-w-3xl">
-      {STAGES.closer.map((para, i) => (
-        <Reveal key={i} delay={i * 0.05}>
-          <p className="mt-5 text-[1.0625rem] leading-[1.7] text-ink-soft">{para}</p>
-        </Reveal>
-      ))}
-
-      <Reveal delay={0.15}>
-        <div className="mt-10">
-          <p className="max-w-2xl text-[1.0625rem] leading-[1.7] text-forest-950">
-            {STAGES.cta}
-          </p>
-          <a
-            href={SITE.phoneHref}
-            className="mt-6 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-semibold text-forest-950 transition hover:bg-accent-strong"
-          >
-            <PhoneCall className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-            Call {SITE.phone}
-          </a>
-        </div>
-      </Reveal>
     </div>
   );
 }
