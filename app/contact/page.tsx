@@ -49,7 +49,8 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="pb-20 pt-2 md:pb-28">
+      {/* Small bottom padding: on /contact the footer opens with only the social buttons. */}
+      <section className="pb-6 pt-2 md:pb-8">
         <div className="container-page grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_22.5rem] lg:gap-16">
           <div className="min-w-0">
             <ContactForm />
