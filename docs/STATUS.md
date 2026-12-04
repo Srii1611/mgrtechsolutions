@@ -457,3 +457,4 @@ Approved from the prototype https://claude.ai/artifact/FLWSdwToUr5xAZh2YqVMMD (S
 - **Cards** (`GuideCard.tsx`): the cover shows "Inside this guide" with the post's first three real section headings (`src/lib/guide-sections.ts`, tested), plus category, title, read time and section count. Category icons are the existing `/blog/cat-*.svg` used as a CSS mask in the accent token.
 - Removed `BlogFilter.tsx` (only the old index used it). Category and article pages still use `ArticleCard`.
 - Checked at 375px and 1440px: no sideways scroll, filters, search and page numbers work.
+- **Hero balance fix (same day):** `ReviewForm` gained a `compact` prop (website, email, name only; phone and notes stay optional in the schema). The blog hero uses it, and the left column now has "Browse by topic" links to the six category pages with counts. Contact and the homepage keep the full form.

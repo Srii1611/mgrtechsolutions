@@ -13,7 +13,17 @@ const subscribeNever = () => () => {};
 const inputBase =
   'w-full rounded-xl border bg-cream-50 px-4 py-3 text-[1rem] text-forest-950 transition placeholder:text-ink-soft';
 
-export default function ReviewForm({ showHeader = true }: { showHeader?: boolean }) {
+/**
+ * `compact` keeps only the required fields (website, email, name) for tight
+ * spots like the blog hero; phone and notes stay optional in the schema.
+ */
+export default function ReviewForm({
+  showHeader = true,
+  compact = false,
+}: {
+  showHeader?: boolean;
+  compact?: boolean;
+}) {
   const [values, setValues] = useState({ url: '', email: '', name: '', phone: '', notes: '', hp_ref: '' });
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>('idle');
@@ -121,8 +131,8 @@ export default function ReviewForm({ showHeader = true }: { showHeader?: boolean
         </p>
       </noscript>
 
-      <form onSubmit={onSubmit} noValidate className="mt-10 space-y-6">
-        {LEAD_FIELDS.map((f) => (
+      <form onSubmit={onSubmit} noValidate className={compact ? 'mt-6 space-y-4' : 'mt-10 space-y-6'}>
+        {LEAD_FIELDS.filter((f) => !compact || f.key !== 'phone').map((f) => (
           <div key={f.key}>
             <label htmlFor={`lead-${f.key}`} className="eyebrow text-ink-soft">
               {f.label}
@@ -150,6 +160,7 @@ export default function ReviewForm({ showHeader = true }: { showHeader?: boolean
           </div>
         ))}
 
+        {!compact && (
         <div>
           <label htmlFor="lead-notes" className="eyebrow text-ink-soft">
             ANYTHING I SHOULD KNOW?
@@ -173,6 +184,7 @@ export default function ReviewForm({ showHeader = true }: { showHeader?: boolean
             </p>
           )}
         </div>
+        )}
 
         {/* Honeypot. Hidden from people, not from bots. Named hp_ref (not a
             real-looking field name like "company") so browser/password-manager
@@ -200,7 +212,7 @@ export default function ReviewForm({ showHeader = true }: { showHeader?: boolean
         <button
           type="submit"
           disabled={status === 'sending' || !mounted}
-          className="rounded-full bg-forest-950 px-8 py-4 text-[0.9375rem] font-semibold text-cream-50 transition hover:bg-forest-800 disabled:opacity-60"
+          className={`${compact ? 'w-full ' : ''}rounded-full bg-forest-950 px-8 py-4 text-[0.9375rem] font-semibold text-cream-50 transition hover:bg-forest-800 disabled:opacity-60`}
         >
           {status === 'sending' ? 'Sending…' : 'Send my free review'}
         </button>

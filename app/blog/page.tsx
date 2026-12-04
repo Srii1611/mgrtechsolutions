@@ -5,7 +5,7 @@ import GuideCard, { type GuideCardPost } from '@/components/blog/GuideCard';
 import ReviewForm from '@/components/contact/ReviewForm';
 import { getAllPosts, type Post } from '@/lib/blog';
 import { guideSections } from '@/lib/guide-sections';
-import { CATEGORY_BY_SLUG } from '@/data/blog-categories';
+import { CATEGORIES, CATEGORY_BY_SLUG } from '@/data/blog-categories';
 import { FEATURED_SLUGS } from '@/data/blog-featured';
 
 export const metadata: Metadata = {
@@ -86,6 +86,36 @@ export default function BlogIndexPage() {
               {posts.length} plain-English guides for plumbers, contractors, cleaners, landscapers and other
               local service businesses.
             </p>
+            <nav aria-labelledby="browse-topics" className="mt-10">
+              <h2 id="browse-topics" className="eyebrow text-ink-soft">
+                Browse by topic
+              </h2>
+              <ul className="mt-4 flex flex-wrap gap-2.5">
+                {CATEGORIES.map((c) => (
+                  <li key={c.slug}>
+                    <Link
+                      href={`/blog/category/${c.slug}`}
+                      className="inline-flex items-center gap-2.5 rounded-full border border-cream-300 bg-cream-50 py-2 pl-2.5 pr-4 text-[0.9375rem] text-forest-950 transition-colors hover:border-accent-ink"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="block size-5 bg-accent-ink"
+                        style={{
+                          maskImage: `url(${c.icon})`,
+                          WebkitMaskImage: `url(${c.icon})`,
+                          maskSize: 'contain',
+                          WebkitMaskSize: 'contain',
+                        }}
+                      />
+                      {c.name}
+                      <span className="font-mono text-[0.75rem] text-ink-soft">
+                        {posts.filter((p) => p.categorySlug === c.slug).length}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
 
           <aside
@@ -99,7 +129,7 @@ export default function BlogIndexPage() {
               Send your website. I&rsquo;ll look at it myself and email back a short, plain-English review.
               Free, one email, no follow-up sequence.
             </p>
-            <ReviewForm showHeader={false} />
+            <ReviewForm showHeader={false} compact />
           </aside>
         </div>
       </section>
