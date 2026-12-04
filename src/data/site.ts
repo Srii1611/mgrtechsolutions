@@ -9,7 +9,7 @@ export const SITE = {
   phoneHref: 'tel:+17744601116',
   /** Street address is never published — 33 Annetta Rd is residential. */
   location: 'Ashland, MA · Serving MetroWest',
-  tagline: 'Websites that bring in actual phone calls.',
+  tagline: 'Websites and lead systems for MetroWest service businesses.',
   /** When calls are answered. Shown on the contact and about pages. */
   hours: 'Mon–Fri, 9am–7pm',
   /** What happens if a call is missed. */

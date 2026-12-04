@@ -427,7 +427,7 @@ export const INDUSTRIES_HUB = {
   whySmall:
     'Knowing the industry means skipping the basics and building what works: the pages, the proof and the calls to action your customers actually respond to. No explaining why reviews matter, or why the phone number belongs at the top.',
   closeHeading: ['Don’t see', 'your industry?'],
-  closeText: 'If a phone call or a visit is the goal, the same approach works. Tell me what you do, and I’ll tell you straight how I’d build it.',
+  closeText: 'If a phone call or a visit is the goal, the site gets built around how your customers decide. Tell me what you do, and I’ll tell you straight how I’d build it.',
 } as const;
 
 export const INDUSTRY_CLOSE = {

@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     template: `%s | ${SITE.name}`,
   },
   description:
-    'Hand-coded websites, content, and AI automation for local businesses across MetroWest Massachusetts.',
+    'Websites and lead systems for MetroWest service businesses, built to get you found, booked and paid. Hand-coded in Ashland, MA.',
   openGraph: {
     type: 'website',
     siteName: SITE.name,

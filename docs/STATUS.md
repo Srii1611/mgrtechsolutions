@@ -629,3 +629,9 @@ From an outside review (Kimi), checked against the code first; its claims about 
 - **Promises:** callback line now "same day during business hours, otherwise next business day"; FAQ chat status "replies by the next business day" (was "usually replies the same day", never approved). Contact lede invites Portuguese/Spanish.
 - **Copy:** US spellings (License, dialing, realize); Business name and Message labelled "(optional)".
 - **AI Automation hero:** bubble lanes start at 66% width with a stronger mask (`data-variant="ai"`), 18% opacity on mobile, so they stay off the paragraph and buttons. Reduced motion already paints one still frame.
+
+## Tier 3: positioning line, team wording, grouped section nav (2026-12-04)
+
+- **Positioning umbrella:** "Websites and lead systems for MetroWest service businesses." Used in the site meta description (app/layout.tsx), `SITE.tagline` (schema.org description) and the About meta. Industries hub close no longer says "the same approach works". Home copy untouched (it matches the live site on purpose).
+- **About team:** removed "They stay out of the spotlight"; role list kept. Now: "Each of them has one clear job, and every project passes through their hands."
+- **Service-page section nav:** `GROUPS` in useSectionNav.ts puts the 14 sections into 4 chapters in page order (The problem · What you get · Price & proof · Is it for you?). Desktop rail opens only the chapter being read; other chapters show their name plus Pricing/FAQ (`KEY_IDS`). Collapsed rail still shows all 14 numbers. Mobile dropdown lists all sections under chapter labels.

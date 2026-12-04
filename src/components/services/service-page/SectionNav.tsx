@@ -4,7 +4,11 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { CTA, SITE, NAV } from '@/data/site';
-import { KEY_IDS, SECTIONS, useSectionNav } from './useSectionNav';
+import { GROUPS, KEY_IDS, SECTIONS, useSectionNav } from './useSectionNav';
+
+/** Page position (0-based) and label of a section id. */
+const INDEX = new Map<string, number>(SECTIONS.map((s, i) => [s.id, i]));
+const LABEL = new Map<string, string>(SECTIONS.map((s) => [s.id, s.label]));
 
 const SERVICES = [
   { href: '/services/website-design', label: 'Website Design' },
@@ -47,18 +51,24 @@ function SectionsSheet({
 }) {
   return (
     <nav id={id} ref={boxRef as React.RefObject<HTMLElement>} aria-label="All sections" className="sn-sheet" hidden={!open}>
-      <ol>
-        {SECTIONS.map((s, i) => (
-          <li key={s.id}>
-            <a
-              href={`#${s.id}`}
-              onClick={onJump(s.id)}
-              className={KEY_IDS.includes(s.id) ? 'sn-key' : undefined}
-              aria-current={i === current ? 'true' : undefined}
-            >
-              <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              {s.label}
-            </a>
+      <ol className="sn-groups">
+        {GROUPS.map((g) => (
+          <li key={g.label}>
+            <p className="sn-sub">{g.label}</p>
+            <ol>
+              {g.ids.map((id) => (
+                <li key={id}>
+                  <a
+                    href={`#${id}`}
+                    onClick={onJump(id)}
+                    className={KEY_IDS.includes(id) ? 'sn-key' : undefined}
+                    aria-current={INDEX.get(id) === current ? 'true' : undefined}
+                  >
+                    {LABEL.get(id)}
+                  </a>
+                </li>
+              ))}
+            </ol>
           </li>
         ))}
       </ol>
@@ -158,22 +168,38 @@ export default function PageNav() {
             <i aria-hidden="true" />
           </button>
         </div>
-        <ol>
-          {SECTIONS.map((s, i) => (
-            <li key={s.id}>
-              <a
-                href={`#${s.id}`}
-                onClick={jump(s.id)}
-                aria-label={s.label}
-                data-label={s.label}
-                className={KEY_IDS.includes(s.id) ? 'sn-key' : undefined}
-                aria-current={s.id === currentId ? 'true' : undefined}
-              >
-                <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                <b>{s.label}</b>
-              </a>
-            </li>
-          ))}
+        <ol className="sn-groups">
+          {GROUPS.map((g) => {
+            const active = g.ids.includes(currentId);
+            return (
+              <li key={g.label} className="sn-group" data-active={active ? 'true' : 'false'}>
+                <a href={`#${g.ids[0]}`} onClick={jump(g.ids[0])} className="sn-group-head">
+                  {g.label}
+                </a>
+                <ol>
+                  {g.ids.map((id) => {
+                    const label = LABEL.get(id) ?? id;
+                    const key = KEY_IDS.includes(id);
+                    return (
+                      <li key={id} className={!active && !key ? 'sn-more' : undefined}>
+                        <a
+                          href={`#${id}`}
+                          onClick={jump(id)}
+                          aria-label={label}
+                          data-label={label}
+                          className={key ? 'sn-key' : undefined}
+                          aria-current={id === currentId ? 'true' : undefined}
+                        >
+                          <span aria-hidden="true">{String((INDEX.get(id) ?? 0) + 1).padStart(2, '0')}</span>
+                          <b>{label}</b>
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ol>
+              </li>
+            );
+          })}
         </ol>
         <a className="sn-cta" href="#contact" onClick={jump('contact')}>{CTA.review}</a>
       </nav>

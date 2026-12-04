@@ -15,7 +15,7 @@
 export const ABOUT_META = {
   title: 'About',
   description:
-    'MGRTECH Solutions is a web studio in Ashland, Massachusetts that listened to contractors before building for them. Hand-coded websites for the trades, met in person, in English, Portuguese or Spanish.',
+    'MGRTECH Solutions is a web studio in Ashland, Massachusetts that listened to contractors before building for them. Hand-coded websites and lead systems for MetroWest service businesses, met in person, in English, Portuguese or Spanish.',
 } as const;
 
 /** The big word cycles through these, in order. */
@@ -51,7 +51,7 @@ export const TEAM = {
   heading: 'The people behind the work',
   paragraphs: [
     'You get one point of contact from start to finish. Behind that contact is a small team that has worked on websites, search and the systems around them long enough to know what holds up over time.',
-    'They stay out of the spotlight, but every project passes through their hands, and each of them has one clear job.',
+    'Each of them has one clear job, and every project passes through their hands.',
   ],
   roles: [
     {

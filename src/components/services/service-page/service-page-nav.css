@@ -18,7 +18,10 @@
   .sn-sheet ol{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
   .sn-merged .sn-sheet:not(.sn-site){left:50%;right:auto;width:min(560px,calc(100% - 24px));transform:translateX(-50%)}
   .sn-merged .sn-site{left:auto;right:12px;width:min(300px,calc(100% - 24px))}
+  .sn-sheet .sn-groups ol{display:block}
 }
+/* chapters in the dropdown: a small label over each group's sections */
+.sn-sheet .sn-groups > li{padding-bottom:6px}
 
 /* the "current section" button used by the merged bar and the phone top bar */
 .sn-current{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border:1px solid var(--night-line);border-radius:999px;background:color-mix(in srgb,var(--accent) 8%,transparent);color:var(--on-night);font:600 15px/1 var(--sans);cursor:pointer}
@@ -67,6 +70,16 @@
   .sn-list ol a:hover{color:var(--on-night)}
   .sn-list ol a.sn-key{font-weight:600;color:var(--on-night)}
   .sn-list ol a[aria-current="true"]{color:var(--on-night);font-weight:600;border-left-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+  /* chapters: the group being read is open; the others show their name and key sections */
+  .sn-list .sn-group + .sn-group{margin-top:6px}
+  .sn-list .sn-group-head{display:block;min-height:0;padding:6px 10px 3px;border:0;border-radius:6px;font:500 10.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mist);text-decoration:none}
+  .sn-list .sn-group-head:hover,.sn-list .sn-group[data-active="true"] .sn-group-head{color:var(--accent)}
+  .sn-list .sn-group ol a{padding-left:14px}
+  html:not([data-sn-collapsed="true"]) .sn-list .sn-more{display:none}
+  html:not([data-sn-collapsed="true"]) .sn-list ol a span{display:none}
+  html[data-sn-collapsed="true"] .sn-list .sn-group-head{display:none}
+  html[data-sn-collapsed="true"] .sn-list .sn-group + .sn-group{margin-top:0}
+  html[data-sn-collapsed="true"] .sn-list .sn-group ol a{padding-left:0}
   .sn-cta{display:block;margin-top:10px;padding:10px 12px;border-radius:999px;background:var(--accent);color:var(--night);font:600 13px/1.2 var(--sans);text-align:center;text-decoration:none}
   .sn-cta:hover{background:var(--accent-strong)}
   /* collapsed: a slim strip of numbers */

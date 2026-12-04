@@ -7,8 +7,20 @@ import { WD_RAIL } from '@/data/website-design';
 /** Every section on a service page, in page order. */
 export const SECTIONS = [{ id: 'overview', label: 'Overview' }, ...WD_RAIL] as const;
 
-/** Sections people look for most: always shown in bold. */
+/** Sections people look for most: always shown in bold, and always visible in the side list. */
 export const KEY_IDS: readonly string[] = ['pricing', 'faq'];
+
+/**
+ * The sections in four chapters, in page order (Dec 4 2026 review). The side
+ * list opens only the chapter being read; the others show their name plus any
+ * KEY_IDS section, so the list reads as four steps instead of fourteen links.
+ */
+export const GROUPS: readonly { label: string; ids: readonly string[] }[] = [
+  { label: 'The problem', ids: ['overview', 'problem'] },
+  { label: 'What you get', ids: ['approach', 'included', 'how'] },
+  { label: 'Price & proof', ids: ['pricing', 'timeline', 'success', 'compare'] },
+  { label: 'Is it for you?', ids: ['fit', 'industries', 'guides', 'faq', 'contact'] },
+];
 
 /** Scroll distance under which only the normal navbar shows. */
 const TOP_ZONE = 80;
