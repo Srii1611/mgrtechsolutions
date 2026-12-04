@@ -446,3 +446,14 @@ Overview cards: hover lift, icon redraw and idle loops, pointer glow, slide-in "
 - **About portrait removed.** `about-portrait.webp` was a stock photo, not Srii, which contradicted the page's own "Honesty over impressiveness" rule. The hero is text-only; add a real photo when Srii supplies one.
 - **One rule for call lengths.** The first step is a **free 15-minute intro call** (the Cal.com booking). The **60-minute call is Discovery**, Days 0 to 1, after the client has hired us. Changed: About close, Process comparison row and close headline ("Fifteen minutes is all it takes to start."), FAQ cost answer. Left as is: every 60-minute Discovery step in the timelines, the 90-minute project total, and the homepage "Your time cost" row.
 - **Open:** the FAQ cost answer says "Every price is on the pricing page", but `/pricing` is not built yet.
+
+## Blog index rebuilt in the Orbit Media pattern (2026-12-03)
+Approved from the prototype https://claude.ai/artifact/FLWSdwToUr5xAZh2YqVMMD (Srii picked orbitmedia.com/blog as the structure).
+1. **Hero:** headline naming the topics + the real free site review form (`ReviewForm`, posts to `/api/lead`) in a card.
+2. **Start with these:** three featured guides, picked in `src/data/blog-featured.ts` (test fails if a slug stops existing).
+3. **All guides (dark band):** `GuideBrowser.tsx` with topic select, search, 3-column grid, 9 per page. Every card stays in the HTML (off-page cards are `hidden`), so crawlers and no-JS visitors reach every post. Changing page scrolls back to the grid through the shared Lenis instance.
+4. **Rather have it done for you?:** links to the Website Design, SEO and AI Automation service pages.
+5. The site footer (big number, digits appear in sequence) closes the page as on every other page.
+- **Cards** (`GuideCard.tsx`): the cover shows "Inside this guide" with the post's first three real section headings (`src/lib/guide-sections.ts`, tested), plus category, title, read time and section count. Category icons are the existing `/blog/cat-*.svg` used as a CSS mask in the accent token.
+- Removed `BlogFilter.tsx` (only the old index used it). Category and article pages still use `ArticleCard`.
+- Checked at 375px and 1440px: no sideways scroll, filters, search and page numbers work.

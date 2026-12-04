@@ -1,92 +1,186 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
-import Reveal from '@/components/motion/Reveal';
-import BlogFilter from '@/components/blog/BlogFilter';
-import { getAllPosts, getPostsByCategory } from '@/lib/blog';
-import { CATEGORIES } from '@/data/blog-categories';
+import GuideBrowser from '@/components/blog/GuideBrowser';
+import GuideCard, { type GuideCardPost } from '@/components/blog/GuideCard';
+import ReviewForm from '@/components/contact/ReviewForm';
+import { getAllPosts, type Post } from '@/lib/blog';
+import { guideSections } from '@/lib/guide-sections';
+import { CATEGORY_BY_SLUG } from '@/data/blog-categories';
+import { FEATURED_SLUGS } from '@/data/blog-featured';
 
 export const metadata: Metadata = {
   title: 'Blog',
   description:
-    'Plain-English guidance on local SEO, AI search, content marketing, lead generation, website performance, and growing a local service business.',
+    'Plain-English guides on getting found on Google, getting more calls, and running a website that books jobs, for local service businesses.',
   alternates: { canonical: '/blog' },
 };
 
-export default function BlogIndexPage() {
-  const posts = getAllPosts();
-  const cardPosts = posts.map((post) => ({
+/** "Rather have it done for you?": the services the guides teach, as real pages. */
+const DONE_FOR_YOU = [
+  {
+    href: '/services/website-design',
+    name: 'Website Design & Development',
+    line: 'A hand-coded site built to make the phone ring.',
+    icon: 'website-performance',
+  },
+  {
+    href: '/services/seo',
+    name: 'Local SEO',
+    line: 'Show up in the map results where customers look.',
+    icon: 'local-seo',
+  },
+  {
+    href: '/services/ai-automation',
+    name: 'AI Automation',
+    line: 'Missed-call text back and lead follow-up that runs on its own.',
+    icon: 'lead-generation',
+  },
+];
+
+function toCard(post: Post): GuideCardPost {
+  const { sections, total } = guideSections(post.headings);
+  return {
     slug: post.slug,
     title: post.title,
     category: post.category,
     categorySlug: post.categorySlug,
-    excerpt: post.excerpt,
     readTime: post.readTime,
-  }));
+    sections,
+    total,
+  };
+}
+
+/**
+ * Blog index in the Orbit Media pattern (approved prototype, 2026-12-03):
+ * topics headline + free review → three featured guides → dark "All guides"
+ * band (topic, search, grid, pages) → done-for-you services. The site footer
+ * (big phone number) closes the page.
+ */
+export default function BlogIndexPage() {
+  const posts = getAllPosts();
+  const cards = posts.map(toCard).sort((a, b) => a.title.localeCompare(b.title));
+  const featured = FEATURED_SLUGS.map((slug) => cards.find((c) => c.slug === slug)).filter(
+    (c): c is GuideCardPost => Boolean(c),
+  );
 
   return (
     <>
-      <section className="dot-grid on-dark bg-forest-950 pb-16 pt-24">
-        <div className="container-page">
-          <nav aria-label="Breadcrumb" className="eyebrow text-mist">
-            <Link href="/" className="transition-colors hover:text-accent">
-              HOME
-            </Link>
-            <span className="mx-2 text-forest-700" aria-hidden="true">
-              /
-            </span>
-            <span className="text-accent">BLOG</span>
-          </nav>
-
-          <Reveal delay={0.05}>
-            <h1 className="h1-page mt-10 max-w-3xl font-medium text-cream-50">
-              Straight answers for local business owners.
+      {/* 1. Topics headline + free site review */}
+      <section className="bg-cream-100 pb-12 pt-24 md:pb-16 md:pt-32">
+        <div className="container-page grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-start lg:gap-14">
+          <div>
+            <nav aria-label="Breadcrumb" className="eyebrow text-ink-soft">
+              <Link href="/" className="transition-colors hover:text-accent-ink">
+                HOME
+              </Link>
+              <span className="mx-2 text-cream-300" aria-hidden="true">
+                /
+              </span>
+              <span className="text-accent-ink">BLOG</span>
+            </nav>
+            <h1 className="mt-6 text-[2.25rem] font-bold leading-[1.04] tracking-[-0.03em] text-forest-950 [text-wrap:balance] md:text-[3.5rem]">
+              Practical tips on <span className="text-accent-ink">getting found on Google</span>, getting
+              more calls, and a website that books jobs
             </h1>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <p className="lede mt-6 max-w-xl text-mist">
-              {posts.length} articles on getting found, getting chosen, and getting the phone to
-              ring.
+            <p className="mt-5 max-w-xl text-[1.0625rem] leading-[1.65] text-ink-soft">
+              {posts.length} plain-English guides for plumbers, contractors, cleaners, landscapers and other
+              local service businesses.
             </p>
-          </Reveal>
+          </div>
+
+          <aside
+            aria-labelledby="blog-review-h"
+            className="rounded-[1.25rem] border border-cream-300 bg-cream-50 p-6 shadow-[0_24px_40px_-32px_var(--color-forest-950)] md:p-7"
+          >
+            <h2 id="blog-review-h" className="text-[1.375rem] font-semibold leading-tight text-forest-950">
+              Get the 3 things most likely costing you calls
+            </h2>
+            <p className="mt-2 text-[0.9375rem] leading-[1.6] text-ink-soft">
+              Send your website. I&rsquo;ll look at it myself and email back a short, plain-English review.
+              Free, one email, no follow-up sequence.
+            </p>
+            <ReviewForm showHeader={false} />
+          </aside>
         </div>
       </section>
 
-      <section className="bg-cream-50 py-16 md:py-20">
+      {/* 2. Featured */}
+      <section aria-labelledby="start-here" className="bg-cream-100 pb-16 md:pb-20">
         <div className="container-page">
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {CATEGORIES.map((category, i) => {
-              const count = getPostsByCategory(category.slug).length;
+          <h2 id="start-here" className="text-center text-[1rem] font-semibold text-forest-950">
+            Start with these
+          </h2>
+          <ul className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-6">
+            {featured.map((post) => (
+              <li key={post.slug}>
+                <GuideCard post={post} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 3. All guides */}
+      <section aria-labelledby="all-guides" className="on-dark bg-forest-950 py-16 md:py-20">
+        <div className="container-page">
+          <GuideBrowser posts={cards} />
+        </div>
+      </section>
+
+      {/* 4. Done for you */}
+      <section aria-labelledby="done-for-you" className="bg-cream-100 py-16 md:py-20">
+        <div className="container-page grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-14">
+          <div>
+            <h2 id="done-for-you" className="h2-section font-bold text-forest-950 [text-wrap:balance]">
+              Rather have it done for you?
+            </h2>
+            <div className="my-5 h-[3px] w-[52px] rounded-sm bg-accent" aria-hidden="true" />
+            <p className="max-w-[48ch] text-[1.0625rem] leading-[1.65] text-ink-soft">
+              Every guide here explains how to do it yourself. If you&rsquo;d rather spend your time on jobs,
+              this is the work I do for local businesses, with one point of contact from the first call to
+              launch.
+            </p>
+            <Link
+              href="/contact"
+              className="mt-6 inline-flex rounded-full bg-forest-950 px-6 py-3 font-semibold text-cream-50 transition-colors hover:bg-forest-800"
+            >
+              Book a free 15-minute call
+            </Link>
+          </div>
+          <ul className="grid gap-3">
+            {DONE_FOR_YOU.map((s) => {
+              const icon = CATEGORY_BY_SLUG.get(s.icon)?.icon;
               return (
-                <Reveal key={category.slug} delay={i * 0.05}>
+                <li key={s.href}>
                   <Link
-                    href={`/blog/category/${category.slug}`}
-                    className="flex h-full items-start gap-4 rounded-2xl border border-cream-300 bg-cream-100 p-6 transition-transform hover:-translate-y-1"
+                    href={s.href}
+                    className="grid grid-cols-[3rem_minmax(0,1fr)_1.25rem] items-center gap-4 rounded-2xl border border-cream-300 bg-cream-50 px-5 py-4 transition hover:translate-x-1 hover:border-accent-ink motion-reduce:transition-none motion-reduce:hover:translate-x-0"
                   >
-                    <Image
-                      src={category.icon}
-                      alt=""
-                      width={32}
-                      height={32}
-                      aria-hidden="true"
-                    />
-                    <div>
-                      <h2 className="h3-card font-medium text-forest-950">{category.name}</h2>
-                      <p className="mt-1 text-[0.9375rem] text-ink-soft">{category.tagline}</p>
-                      <p className="eyebrow mt-3 text-accent-ink">{count} articles</p>
-                    </div>
+                    <span className="grid size-12 place-items-center rounded-xl bg-forest-950" aria-hidden="true">
+                      {icon && (
+                        <span
+                          className="block size-6 bg-accent"
+                          style={{
+                            maskImage: `url(${icon})`,
+                            WebkitMaskImage: `url(${icon})`,
+                            maskSize: 'contain',
+                            WebkitMaskSize: 'contain',
+                          }}
+                        />
+                      )}
+                    </span>
+                    <span>
+                      <span className="block text-[1.0625rem] font-semibold text-forest-950">{s.name}</span>
+                      <span className="text-[0.875rem] text-ink-soft">{s.line}</span>
+                    </span>
+                    <span className="text-accent-ink" aria-hidden="true">
+                      →
+                    </span>
                   </Link>
-                </Reveal>
+                </li>
               );
             })}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-cream-50 py-16 md:py-20">
-        <div className="container-page">
-          <h2 className="sr-only">All articles</h2>
-          <BlogFilter posts={cardPosts} />
+          </ul>
         </div>
       </section>
     </>

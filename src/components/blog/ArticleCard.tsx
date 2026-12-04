@@ -2,8 +2,8 @@ import Link from 'next/link';
 
 /**
  * Only the fields this card renders. Kept structural (not `Post` itself)
- * so `BlogFilter` — a client component that must not import the
- * server-only `@/lib/blog` — can pass a plain object of this shape.
+ * so pages can pass a plain object of this shape without handing the
+ * full post (body included) to the client.
  */
 export type ArticleCardPost = {
   slug: string;
