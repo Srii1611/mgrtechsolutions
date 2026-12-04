@@ -42,7 +42,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
     items: [
       {
         q: 'How much does a website cost?',
-        a: `It depends on scope, and anyone who gives you a number before knowing your project is guessing. The Site is ${money(PRICES.website.tiers[0].oneTime)} and The System is ${money(PRICES.website.tiers[1].oneTime)}, one-time, and Rebuild / Custom starts from ${money(PRICES.website.tiers[2].oneTime)}. Every price is on the pricing page, and after one 60-minute call you get a written quote that won't drift. No hourly meter running in the background.`,
+        a: `It depends on scope, and anyone who gives you a number before knowing your project is guessing. The Site is ${money(PRICES.website.tiers[0].oneTime)} and The System is ${money(PRICES.website.tiers[1].oneTime)}, one-time, and Rebuild / Custom starts from ${money(PRICES.website.tiers[2].oneTime)}. Every price is on the pricing page, and after a free 15-minute call you get a written quote that won't drift. No hourly meter running in the background.`,
       },
       {
         q: 'What do you need from me to get started?',

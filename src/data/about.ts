@@ -17,8 +17,6 @@ export const ABOUT_HERO = {
   headlineAccent: 'You call, I answer.',
   body:
     'MGRTECH SOLUTIONS is a web studio in Ashland, Massachusetts. When you call, you reach the person responsible for your project, not a switchboard, not an account manager.',
-  portraitAlt: 'The MGRTECH Solutions studio in Ashland, MA',
-  portraitCaption: 'ASHLAND, MA · HOME STUDIO',
 } as const;
 
 /** S2 — The Story: editorial reading column with drop cap and pull-quote. */
@@ -104,7 +102,7 @@ export const SERVICE_AREA = {
 export const ABOUT_CLOSE = {
   eyebrow: '— START HERE',
   heading: "Still reading? Let's talk.",
-  body: "One 60-minute call tells us both whether this is a fit. No script, no pressure, and if it isn't, I'll say so and point you somewhere better.",
+  body: "One free 15-minute call tells us both whether this is a fit. No script, no pressure, and if it isn't, I'll say so and point you somewhere better.",
 } as const;
 
 export const ABOUT = {

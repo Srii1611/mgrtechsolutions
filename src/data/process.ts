@@ -101,7 +101,7 @@ export const EFFORT_LEDGER = {
   headlineAccent: 'Very different time bill.',
   columns: ['LINE ITEM', 'A TYPICAL AGENCY PROJECT', 'WORKING WITH MGRTECH'],
   rows: [
-    ['Meetings before anything starts', '3–4 intro calls', 'One 60-minute call'],
+    ['Meetings before anything starts', '3–4 intro calls', 'One free 15-minute call'],
     ['People you explain your business to', 'Sales rep → PM → designer → dev', 'One contact, once'],
     ['Your hours on the project', '10–20 hours', 'About 90 minutes'],
     ['Timeline', '3–6 months', `${LAUNCH.standard}, or ${LAUNCH.custom} for custom builds`],
@@ -146,7 +146,7 @@ export const HOMEWORK_LIST = {
 /** S5 — Close (dark CTA, direct variant). Phone comes from SITE. */
 export const PROCESS_CLOSE = {
   eyebrow: '— READY WHEN YOU ARE',
-  headline: 'Thirty minutes is all it takes to start.',
+  headline: 'Fifteen minutes is all it takes to start.',
   body:
     "One call. No forms, no funnels, no 'schedule a discovery session' runaround. Dial the number, we talk, and you'll know within one conversation whether this makes sense.",
   callLabel: 'Call',
