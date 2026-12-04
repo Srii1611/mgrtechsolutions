@@ -3,7 +3,7 @@ import Hero from '@/components/home/Hero';
 import Band from '@/components/home/Band';
 import Stages from '@/components/home/Stages';
 import WorkSection from '@/components/home/WorkSection';
-import ProcessStrip from '@/components/home/ProcessStrip';
+import ProcessSection from '@/components/home/ProcessSection';
 import DualClose from '@/components/home/DualClose';
 
 export const metadata: Metadata = {
@@ -16,7 +16,7 @@ export default function Home() {
       <Hero />
       <Band><Stages /></Band>
       <Band dark><WorkSection /></Band>
-      <Band dark><ProcessStrip /></Band>
+      <Band dark><ProcessSection /></Band>
       <Band dark><DualClose /></Band>
     </>
   );

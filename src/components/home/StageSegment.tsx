@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
   motion,
   useMotionValueEvent,
@@ -25,6 +25,9 @@ import {
  * The copy arrives as server-rendered `children` and is never re-rendered by
  * the scroll logic.
  */
+/** Fraction of the viewport height where a stage counts as "current". */
+const ACTIVE_LINE = 0.45;
+
 export default function StageSegment({
   segment,
   children,
@@ -43,10 +46,57 @@ export default function StageSegment({
     offset: ['start start', 'end end'],
   });
 
-  const p = useSpring(scrollYProgress, {
+  const springP = useSpring(scrollYProgress, {
     stiffness: 200,
     damping: 40,
     restDelta: 0.001,
+  });
+
+  /*
+    Sync the phone to the copy. The scenes split their progress evenly (thirds
+    for segment A, halves for B), but the stages are not equal heights. So we
+    measure where each stage's <article> starts and remap progress so that
+    scene N begins exactly when stage N's top crosses ACTIVE_LINE of the
+    viewport. Re-measured on resize and whenever the segment changes size.
+  */
+  const stops = useRef<number[] | null>(null);
+  useEffect(() => {
+    const seg = ref.current;
+    if (!seg) return;
+    const measure = () => {
+      const arts = Array.from(seg.querySelectorAll<HTMLElement>(':scope > div > article'));
+      const range = seg.offsetHeight - window.innerHeight;
+      if (arts.length < 2 || range <= 0) {
+        stops.current = null;
+        return;
+      }
+      const segTop = seg.getBoundingClientRect().top;
+      const out = [0];
+      for (const a of arts.slice(1)) {
+        const at = (a.getBoundingClientRect().top - segTop - ACTIVE_LINE * window.innerHeight) / range;
+        out.push(Math.min(0.98, Math.max(out[out.length - 1] + 0.02, at)));
+      }
+      out.push(1);
+      stops.current = out;
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(seg);
+    window.addEventListener('resize', measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', measure);
+    };
+  }, []);
+
+  const p = useTransform(springP, (v) => {
+    const st = stops.current;
+    if (!st) return v;
+    const n = st.length - 1;
+    for (let i = 0; i < n; i++) {
+      if (v <= st[i + 1]) return (i + (v - st[i]) / (st[i + 1] - st[i])) / n;
+    }
+    return 1;
   });
 
   return (

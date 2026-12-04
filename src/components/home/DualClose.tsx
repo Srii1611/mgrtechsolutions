@@ -41,7 +41,7 @@ export default function DualClose() {
               <p className="mt-3 text-[1rem] leading-relaxed text-ink-soft">{DUAL_CLOSE.reviewBody}</p>
 
               <div className="mt-5">
-                <ReviewForm showHeader={false} compact />
+                <ReviewForm showHeader={false} />
               </div>
             </div>
           </Reveal>

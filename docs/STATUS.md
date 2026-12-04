@@ -616,3 +616,7 @@ Srii asked to delete it. Removed `app/process`, `src/components/process/*`, `src
 ## Home: pricing removed, tighter spacing, shorter close (2026-12-04)
 
 PricingPreview and the home PRICING data are gone (service pages still show their own prices). Section padding is py-14 md:py-20 (was py-20 md:py-28); stage and hinge gaps reduced. The close drops its eyebrow, uses smaller headings and the compact review form (website, email, name). Home is about 8,800px at 1440 (was 17,400 this morning).
+
+## Home: process section restored, phones synced (2026-12-04)
+
+The full 'Your part: 90 minutes' section (ProcessSection, six steps, 'Start with a call') is back, worded exactly as the live site. The close uses the full review form again (website, email, name, notes). The pinned phones now measure where each stage starts and switch scene as that stage's top crosses 45% of the viewport (StageSegment ACTIVE_LINE), instead of at fixed thirds/halves, so they stay in step with the copy at any stage height.

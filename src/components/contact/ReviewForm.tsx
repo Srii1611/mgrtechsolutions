@@ -169,7 +169,7 @@ export default function ReviewForm({
             id="lead-notes"
             name="notes"
             rows={3}
-            placeholder="Optional, a sentence is plenty"
+            placeholder="Optional — a sentence is plenty"
             value={values.notes}
             onChange={set('notes')}
             aria-invalid={Boolean(errors.notes)}
