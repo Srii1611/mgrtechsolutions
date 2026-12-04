@@ -38,6 +38,31 @@ clean, 146 static/SSG pages.
 
 ---
 
+## Changed on 2026-12-04 (FAQ rebuilt)
+
+**FAQ (`/faq`):** rebuilt from the approved prototype
+(https://claude.ai/artifact/5BrHnw2HUtA91uDy1WYKbw).
+1. **Hero:** "FAQ" pill, "Ask us anything. We answer straight.", jump chips
+   (COST / THE WORK / AFTER LAUNCH / TRUST, plain `#` links that Lenis
+   scrolls), and a chat window (`FaqChat.tsx`) where eight bubbles appear one
+   by one after a typing indicator, then loop. Every bubble slot is reserved,
+   so the window never changes height; the loop runs only while on screen;
+   screen readers get the conversation once as a list; reduced motion shows
+   the whole thread. No prices in the hero.
+2. **Questions:** 15, numbered 01 to 15 in four groups (Cost, The work, After
+   launch, Trust), one open at a time, plus turns to a cross (`FaqList.tsx`).
+   Closed answers stay in the HTML. FAQPage + breadcrumb JSON-LD. Every price
+   comes from `prices.ts`.
+3. **Close:** "Ask the one that isn't here." + email + 15-minute call. No
+   phone number on the page; `/faq` added to `FooterCall` NO_CALL_BLOCK.
+- Copy in `src/data/faq.ts`, styles in `src/components/faq/faq.css` (tokens
+  only). Removed `FaqHero.tsx`, `FaqAccordion.tsx`, the old CtaBand close and
+  the Related guides band (not in the approved design; the `faq` key stays in
+  `related-guides.ts` because its test requires it). "What is AI automation?"
+  was dropped. The old "Every price is on the pricing page" line is gone.
+
+---
+
 ## Changed on 2026-12-04 (new header site-wide, About rebuilt)
 
 **Header (every page):** black bar; official logo mark from the logo kit
@@ -509,7 +534,7 @@ Overview cards: hover lift, icon redraw and idle loops, pointer glow, slide-in "
 ## About portrait and first-call wording (2026-12-03)
 - **About portrait removed.** `about-portrait.webp` was a stock photo, not Srii, which contradicted the page's own "Honesty over impressiveness" rule. The hero is text-only; add a real photo when Srii supplies one.
 - **One rule for call lengths.** The first step is a **free 15-minute intro call** (the Cal.com booking). The **60-minute call is Discovery**, Days 0 to 1, after the client has hired us. Changed: About close, Process comparison row and close headline ("Fifteen minutes is all it takes to start."), FAQ cost answer. Left as is: every 60-minute Discovery step in the timelines, the 90-minute project total, and the homepage "Your time cost" row.
-- **Open:** the FAQ cost answer says "Every price is on the pricing page", but `/pricing` is not built yet.
+- ~~Open: the FAQ cost answer pointed at `/pricing`.~~ Resolved by the FAQ rebuild (2026-12-04).
 
 ## Blog index rebuilt in the Orbit Media pattern (2026-12-03)
 Approved from the prototype https://claude.ai/artifact/FLWSdwToUr5xAZh2YqVMMD (Srii picked orbitmedia.com/blog as the structure).

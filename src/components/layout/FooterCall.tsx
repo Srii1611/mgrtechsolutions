@@ -9,9 +9,9 @@ import FooterPhone from '@/components/layout/FooterPhone';
 /**
  * Pages where the footer shows the social buttons only, without the big
  * number: /contact already shows it in its own content, and /about was
- * approved without a phone number anywhere (2026-12-04).
+ * and /faq were approved without a phone number anywhere (2026-12-04).
  */
-const NO_CALL_BLOCK = ['/contact', '/about'];
+const NO_CALL_BLOCK = ['/contact', '/about', '/faq'];
 
 /**
  * The footer's call block: tagline, the big number, hours, email and the
