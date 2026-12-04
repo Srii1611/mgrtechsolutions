@@ -21,7 +21,6 @@ const INDUSTRY_LINKS = [
 ] as const;
 
 const COMPANY_LINKS = [
-  { href: '/process', label: 'Process' },
   { href: '/about', label: 'About' },
   { href: '/faq', label: 'FAQ' },
   { href: '/blog', label: 'Blog' },

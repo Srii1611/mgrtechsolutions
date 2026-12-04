@@ -94,7 +94,6 @@ const NAV_ITEMS: NavItem[] = [
       },
     ],
   },
-  { name: 'Process', link: '/process' },
   { name: 'Blog', link: '/blog' },
   { name: 'About', link: '/about' },
   { name: 'FAQ', link: '/faq' },

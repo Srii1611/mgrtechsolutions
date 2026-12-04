@@ -5,8 +5,9 @@ import { SITE } from '@/data/site';
 const routes = buildSitemapRoutes();
 
 describe('buildSitemapRoutes', () => {
-  it('covers every route: 13 static + 53 posts + 6 categories', () => {
-    expect(routes).toHaveLength(72);
+  // 12 static since /process was removed (2026-12-03).
+  it('covers every route: 12 static + 53 posts + 6 categories', () => {
+    expect(routes).toHaveLength(71);
   });
 
   it('makes every url absolute and on the site domain', () => {

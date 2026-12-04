@@ -21,7 +21,6 @@ describe('related guides map', () => {
         'industries-auto',
         'industries-local',
         'industries-trades',
-        'process',
         'seo',
         'social-media',
         'website-design',

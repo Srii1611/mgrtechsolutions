@@ -469,3 +469,6 @@ Approved from the prototype https://claude.ai/artifact/HUz4SDPhS16hF3C8P5g9Jm (C
 - New tokens: `--color-field-dim` (3.93:1 on forest-950, large text and outlines) and `--color-error-on-dark` (7.78:1).
 - Still on Srii: verify the Resend domain and send one real test enquiry before this goes live.
 - **Footer on /contact (same day):** the call block (tagline, big number, hours, email, review button) is hidden there because the "Talk to a human" card already says it; only the social buttons, link columns and bottom line show. `FooterCall.tsx` (client leaf, reads the pathname; list `NO_CALL_BLOCK`). Every other page keeps the full footer.
+
+## Process page removed (2026-12-03)
+Srii asked to delete it. Removed `app/process`, `src/components/process/*`, `src/data/process.ts`, its nav/footer/`NAV`/sitemap entries and its related-guides entry. `/process` now 308s to `/services/website-design#how` (the same timeline lives there). Sitemap is 12 static routes.

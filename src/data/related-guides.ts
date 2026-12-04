@@ -14,7 +14,6 @@ export type GuidePage =
   | 'industries-trades'
   | 'industries-auto'
   | 'industries-local'
-  | 'process'
   | 'faq';
 
 export const RELATED_GUIDES: Record<GuidePage, readonly string[]> = {
@@ -41,6 +40,5 @@ export const RELATED_GUIDES: Record<GuidePage, readonly string[]> = {
   ],
   'industries-auto': ['auto-repair-shop-marketing'],
   'industries-local': ['cleaning-business-marketing', 'pest-control-marketing'],
-  process: ['what-to-expect-website-build-process', 'hiring-a-web-agency-vs-productized-website'],
   faq: ['choose-digital-marketing-partner'],
 };
