@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
@@ -14,7 +14,8 @@ import {
   useTransform,
 } from 'motion/react';
 import { getLenisInstance } from '@/lib/lenis-instance';
-import { INDUSTRIES } from '@/data/industries';
+import MegaMenu from '@/components/ui/MegaMenu';
+import { INDUSTRY_MENU, SERVICE_MENU } from '@/data/nav-menu';
 import { SITE } from '@/data/site';
 
 /**
@@ -49,55 +50,23 @@ type NavItem = {
    * under that path.
    */
   menuOnly?: boolean;
-  /**
-   * Optional mega-menu. Only routes that actually exist go in here — an
-   * empty column is better than a link to a page we haven't built.
-   */
-  menu?: { heading: string; items: { name: string; link: string }[] }[];
+  /** Mega-menu shown under this label (content in src/data/nav-menu.ts). */
+  menu?: 'services' | 'industries';
 };
 
 const NAV_ITEMS: NavItem[] = [
   { name: 'Home', link: '/' },
-  {
-    name: 'Services',
-    link: '/services',
-    menuOnly: true,
-    menu: [
-      {
-        heading: 'BUILD',
-        items: [
-          { name: 'Website Design & Development', link: '/services/website-design' },
-          { name: 'SEO', link: '/services/seo' },
-          { name: 'E-commerce', link: '/services/ecommerce' },
-        ],
-      },
-      {
-        heading: 'GROW',
-        items: [
-          { name: 'Google Ads & PPC', link: '/services/google-ads' },
-          { name: 'Social Media Management', link: '/services/social-media' },
-          { name: 'AI Automation', link: '/services/ai-automation' },
-        ],
-      },
-    ],
-  },
-  {
-    name: 'Industries',
-    link: '/industries',
-    menu: [
-      {
-        heading: 'INDUSTRIES WE SERVE',
-        items: [
-          ...INDUSTRIES.map((x) => ({ name: x.short, link: `/industries/${x.slug}` })),
-        ],
-      },
-    ],
-  },
+  { name: 'Services', link: '/services', menuOnly: true, menu: 'services' },
+  { name: 'Industries', link: '/industries', menu: 'industries' },
   { name: 'Blog', link: '/blog' },
   { name: 'About', link: '/about' },
   { name: 'FAQ', link: '/faq' },
   { name: 'Contact', link: '/contact' },
 ];
+
+/** Grace period before a hover-opened menu closes, so a pointer that
+ *  slips off the edge for a moment does not snap it shut. */
+const CLOSE_DELAY = 160;
 
 /*
   Header look (2026-12-04, approved on the About prototype): official logo
@@ -119,7 +88,47 @@ export default function NavbarMgrtech() {
   const [hovered, setHovered] = useState<string | null>(null);
   /** Which mega-menu is open, by nav link. Hover opens it on desktop;
    *  click/Enter on the trigger keeps it reachable from the keyboard. */
-  const [menuOpen, setMenuOpen] = useState<string | null>(null);
+  const [menuOpen, setMenuOpenState] = useState<string | null>(null);
+  /** Keyboard opened the menu: focus its first item. */
+  const [menuFocus, setMenuFocus] = useState(false);
+  /** Which phone-drawer group is expanded. */
+  const [drawerGroup, setDrawerGroup] = useState<string | null>(null);
+  /** Hover opened the menu and no click has landed since. The first click
+   *  after a hover-open keeps it open (the pointer reached the label first,
+   *  so that click should not undo the hover); the next one closes it. */
+  const openedByHover = useRef(false);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const triggers = useRef<Record<string, HTMLButtonElement | null>>({});
+
+  const cancelClose = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    closeTimer.current = null;
+  };
+  const setMenuOpen = (link: string | null, focus = false) => {
+    cancelClose();
+    openedByHover.current = false;
+    setMenuFocus(Boolean(link) && focus);
+    setMenuOpenState(link);
+  };
+  const scheduleClose = () => {
+    cancelClose();
+    closeTimer.current = setTimeout(() => {
+      setHovered(null);
+      setMenuOpenState(null);
+    }, CLOSE_DELAY);
+  };
+  const toggleMenu = (link: string) => {
+    const keepOpen = menuOpen === link && openedByHover.current;
+    setMenuOpen(menuOpen === link && !keepOpen ? null : link);
+  };
+  const triggerKeys = (link: string) => (e: React.KeyboardEvent) => {
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      setMenuOpen(link, true);
+    } else if (e.key === 'Escape' && menuOpen === link) {
+      setMenuOpen(null);
+    }
+  };
 
   const pathname = usePathname();
   const reduce = useReducedMotion();
@@ -286,11 +295,9 @@ export default function NavbarMgrtech() {
           {/* Desktop nav: every link inside one glass pill. */}
           <nav
             aria-label="Primary"
-            className="hidden items-center gap-0.5 rounded-full border border-white/12 bg-ink-950/85 p-1.5 shadow-lg shadow-black/40 backdrop-blur-md lg:flex"
-            onMouseLeave={() => {
-              setHovered(null);
-              setMenuOpen(null);
-            }}
+            className="relative hidden items-center gap-0.5 rounded-full border border-white/12 bg-ink-950/85 p-1.5 shadow-lg shadow-black/40 backdrop-blur-md lg:flex"
+            onMouseEnter={cancelClose}
+            onMouseLeave={scheduleClose}
           >
             {NAV_ITEMS.map((item) => {
               const isActive = pathname === item.link || pathname.startsWith(`${item.link}/`);
@@ -336,10 +343,14 @@ export default function NavbarMgrtech() {
                 return (
                   <div
                     key={item.link}
-                    className="relative"
                     onMouseEnter={() => {
                       setHovered(item.link);
-                      setMenuOpen(item.link);
+                      if (menuOpen !== item.link) {
+                        setMenuOpen(item.link);
+                        openedByHover.current = true;
+                      } else {
+                        cancelClose();
+                      }
                     }}
                   >
                     {item.menuOnly ? (
@@ -347,10 +358,14 @@ export default function NavbarMgrtech() {
                       // button that opens and closes the dropdown.
                       <button
                         type="button"
+                        ref={(el) => {
+                          triggers.current[item.link] = el;
+                        }}
                         aria-expanded={isMenuOpen}
                         aria-haspopup="true"
                         aria-current={isActive ? 'page' : undefined}
-                        onClick={() => setMenuOpen(isMenuOpen ? null : item.link)}
+                        onClick={() => toggleMenu(item.link)}
+                        onKeyDown={triggerKeys(item.link)}
                         className={`${linkClass} gap-1.5`}
                       >
                         {dot}
@@ -377,10 +392,14 @@ export default function NavbarMgrtech() {
                         </Link>
                         <button
                           type="button"
+                          ref={(el) => {
+                            triggers.current[item.link] = el;
+                          }}
                           aria-expanded={isMenuOpen}
                           aria-haspopup="true"
-                          aria-label={`${item.name} sections`}
-                          onClick={() => setMenuOpen(isMenuOpen ? null : item.link)}
+                          aria-label={`${item.name} menu`}
+                          onClick={() => toggleMenu(item.link)}
+                          onKeyDown={triggerKeys(item.link)}
                           className="rounded-full py-2 pl-0.5 pr-2.5 text-cream-50/75 transition-colors hover:text-cream-50"
                         >
                           <ChevronDown
@@ -400,36 +419,19 @@ export default function NavbarMgrtech() {
                           animate={{ opacity: 1, y: 0 }}
                           exit={reduce ? { opacity: 0 } : { opacity: 0, y: -6 }}
                           transition={reduce ? { duration: 0 } : { duration: 0.18 }}
-                          className={`absolute left-0 top-full z-50 mt-3 grid gap-x-12 gap-y-6 rounded-2xl border border-white/12 bg-ink-950/95 p-6 shadow-lg shadow-black/40 backdrop-blur-md ${
-                            item.menu.length > 1 ? 'w-[28rem] grid-cols-2' : 'w-[16rem] grid-cols-1'
-                          }`}
+                          className="absolute inset-x-0 top-full"
                         >
-                          {item.menu.map((column) => (
-                            <div key={column.heading}>
-                              <p className="eyebrow text-mist">{column.heading}</p>
-                              <ul className="mt-4 space-y-3">
-                                {column.items.map((sub) => {
-                                  const subActive = !sub.link.includes('#') && pathname === sub.link;
-                                  return (
-                                    <li key={sub.link}>
-                                      <Link
-                                        href={sub.link}
-                                        onClick={(e) => handleNavClick(e, sub.link)}
-                                        aria-current={subActive ? 'page' : undefined}
-                                        className={`block text-[0.9375rem] leading-snug transition-colors ${
-                                          subActive
-                                            ? 'text-accent'
-                                            : 'text-cream-50/85 hover:text-accent'
-                                        }`}
-                                      >
-                                        {sub.name}
-                                      </Link>
-                                    </li>
-                                  );
-                                })}
-                              </ul>
-                            </div>
-                          ))}
+                          <MegaMenu
+                            kind={item.menu}
+                            pathname={pathname}
+                            reduce={Boolean(reduce)}
+                            focusFirst={menuFocus}
+                            onNavigate={handleNavClick}
+                            onEscape={() => {
+                              setMenuOpen(null);
+                              triggers.current[item.link]?.focus();
+                            }}
+                          />
                         </motion.div>
                       )}
                     </AnimatePresence>
@@ -503,59 +505,77 @@ export default function NavbarMgrtech() {
             }
             className="absolute inset-x-0 top-full overflow-hidden border-t border-white/12 bg-ink-950/95 backdrop-blur-md lg:hidden"
           >
-            <div className="flex flex-col gap-1 px-6 py-6">
+            <div className="flex max-h-[calc(100dvh-5rem)] flex-col gap-1 overflow-y-auto px-6 py-6">
               {NAV_ITEMS.map((item) => {
                 const isActive = pathname === item.link || pathname.startsWith(`${item.link}/`);
 
-                return (
-                  <div key={item.link}>
-                    {item.menuOnly ? (
-                      <p className={`py-2 text-lg ${isActive ? 'text-accent' : 'text-cream-50/75'}`}>
-                        {item.name}
-                      </p>
-                    ) : (
-                      <Link
-                        href={item.link}
-                        onClick={(e) => handleNavClick(e, item.link)}
-                        aria-current={isActive ? 'page' : undefined}
-                        className={`block py-2 text-lg transition-colors ${
-                          isActive ? 'text-accent' : 'text-cream-50/75 hover:text-accent'
-                        }`}
+                if (item.menu) {
+                  // Collapsible group: each item with its one-line description
+                  // (no previews on a phone).
+                  const expanded = drawerGroup === item.link;
+                  const subs =
+                    item.menu === 'services'
+                      ? SERVICE_MENU.flatMap((g) => g.items.map((x) => ({ name: x.name, link: x.link, line: `${x.head} ${x.accent}`, group: g.heading })))
+                      : INDUSTRY_MENU.map((x) => ({ name: x.name, link: x.link, line: x.card, group: '' }));
+                  return (
+                    <div key={item.link} className="border-b border-white/10">
+                      <button
+                        type="button"
+                        aria-expanded={expanded}
+                        aria-controls={`drawer-${item.menu}`}
+                        onClick={() => setDrawerGroup(expanded ? null : item.link)}
+                        className={`flex w-full items-center justify-between py-3 text-lg ${isActive ? 'text-accent' : 'text-cream-50/85'}`}
                       >
                         {item.name}
-                      </Link>
-                    )}
-
-                    {/* Mega-menu contents render inline in the drawer —
-                        a nested disclosure inside an open drawer is more
-                        taps than it is worth at this list length. */}
-                    {item.menu?.map((column) => (
-                      <ul
-                        key={column.heading}
-                        className="mb-1 ml-3 space-y-1 border-l border-white/12 pl-4"
-                      >
-                        {column.items.map((sub) => {
-                          const subActive = !sub.link.includes('#') && pathname === sub.link;
+                        <ChevronDown aria-hidden="true" className={`h-4 w-4 transition-transform ${expanded ? 'rotate-180' : ''}`} />
+                      </button>
+                      <ul id={`drawer-${item.menu}`} hidden={!expanded} className="pb-3">
+                        {subs.map((sub, i) => {
+                          const subActive = pathname === sub.link;
+                          const newGroup = sub.group && sub.group !== subs[i - 1]?.group;
                           return (
                             <li key={sub.link}>
+                              {newGroup && <p className="eyebrow px-3 pb-1 pt-2 text-mist">{sub.group}</p>}
                               <Link
                                 href={sub.link}
                                 onClick={(e) => handleNavClick(e, sub.link)}
                                 aria-current={subActive ? 'page' : undefined}
-                                className={`block py-1.5 text-base transition-colors ${
-                                  subActive
-                                    ? 'text-accent'
-                                    : 'text-mist hover:text-accent'
-                                }`}
+                                className="flex flex-col gap-0.5 rounded-xl px-3 py-2.5 active:bg-forest-800"
                               >
-                                {sub.name}
+                                <span className={`text-base ${subActive ? 'text-accent' : 'text-cream-50'}`}>{sub.name}</span>
+                                <span className="text-[0.8125rem] leading-snug text-mist">{sub.line}</span>
                               </Link>
                             </li>
                           );
                         })}
+                        {item.menu === 'industries' && (
+                          <li>
+                            <Link
+                              href="/industries"
+                              onClick={(e) => handleNavClick(e, '/industries')}
+                              className="block px-3 py-2.5 text-base text-accent"
+                            >
+                              All industries &rarr;
+                            </Link>
+                          </li>
+                        )}
                       </ul>
-                    ))}
-                  </div>
+                    </div>
+                  );
+                }
+
+                return (
+                  <Link
+                    key={item.link}
+                    href={item.link}
+                    onClick={(e) => handleNavClick(e, item.link)}
+                    aria-current={isActive ? 'page' : undefined}
+                    className={`block border-b border-white/10 py-3 text-lg transition-colors ${
+                      isActive ? 'text-accent' : 'text-cream-50/85 hover:text-accent'
+                    }`}
+                  >
+                    {item.name}
+                  </Link>
                 );
               })}
 
