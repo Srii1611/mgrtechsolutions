@@ -12,7 +12,7 @@ export default function WdHero() {
         <nav aria-label="Breadcrumb" className="wd-crumbs">
           <Link href="/">Home</Link>
           <span aria-hidden="true">/</span>
-          <Link href="/services">Services</Link>
+          <span>Services</span>
           <span aria-hidden="true">/</span>
           <span>{WD_HERO.breadcrumb}</span>
         </nav>

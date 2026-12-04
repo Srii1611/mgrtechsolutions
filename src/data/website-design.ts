@@ -302,7 +302,7 @@ export const WD_INCLUDED = {
       items: [
         [1, 'Full audit of your current site'], // CONFIRM
         [1, 'Keep and rewrite the content that works'],
-        [1, 'Redirects so your existing Google rankings carry over'], // CONFIRM
+        [1, 'Old page addresses redirected to protect the search rankings you have earned'], // CONFIRM
         [1, 'New build on the same standards as a new site'],
       ],
     },
@@ -553,7 +553,7 @@ export const WD_FAQ = {
     { q: 'How long does it take?', a: `A standard build goes from first call to launch in ${LAUNCH.standardDays} days. You see a working preview by Day 3, review the site on Days 11 to 13, and go live on Days 14 to 15. Rebuild and Custom builds take ${LAUNCH.custom}, with the timeline in writing before work starts.` },
     { q: 'Do I own my website and domain?', a: 'Yes, completely. The domain is registered in your name, and the content, photos and code are yours. If you ever leave, it all goes with you.' },
     { q: 'Will my site show up on Google?', a: 'It is set up to be found, with the on-page search work built in and your Google Business Profile connected. Rankings build over time, and nobody can promise a specific position. Most businesses see real movement over several months.' },
-    { q: 'Can you rebuild my existing website?', a: "Yes. We audit what you have, keep and rewrite the content that works, set up redirects so your search rankings carry over, and rebuild the rest. You keep what you've already earned." },
+    { q: 'Can you rebuild my existing website?', a: "Yes. We audit what you have, keep and rewrite the content that works, redirect your old page addresses to protect the search rankings you've earned, and rebuild the rest." },
     { q: 'Do I have to write the content?', a: 'No. From one phone call we learn enough about your business to write the pages. You review the words before launch, and most owners change less than they expect.' },
     { q: 'What happens after launch?', a: 'You get close support for fixes during the first two weeks, then an optional Care plan. Changes and questions are a call to the same contact, not a ticket to a queue.' },
     { q: 'Can I make changes later?', a: 'Anytime. Small changes are quick calls. Bigger additions get a clear price before any work starts.' },
