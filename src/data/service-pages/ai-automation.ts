@@ -35,7 +35,6 @@ export const AI_AUTOMATION_PAGE: ServicePageData = {
     headline: "Don't lose the lead you paid for.",
     headlineAccent: 'Replies in seconds, any hour.',
     lede: 'When you cannot pick up, the caller gets a reply in seconds. We also follow up on quotes that went quiet and keep one log of every call and inquiry.',
-    secondaryCta: 'Get a free response review',
     facts: [
       { title: 'Replies in seconds', text: 'Missed calls and forms get an answer right away.' },
       { title: 'Follow-up built in', text: 'Quotes that went quiet get a friendly nudge.' },

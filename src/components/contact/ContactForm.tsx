@@ -27,11 +27,11 @@ const FIELDS: {
   autoComplete?: string;
 }[] = [
   { key: 'name', label: 'Your name', hint: 'So I know who I’m writing to.', required: true, autoComplete: 'name' },
-  { key: 'business', label: 'Business name', hint: 'Optional. Helps me look you up before I reply.', autoComplete: 'organization' },
+  { key: 'business', label: 'Business name (optional)', hint: 'Helps me look you up before I reply.', autoComplete: 'organization' },
   { key: 'email', label: 'Email', hint: 'Used only to reply. No newsletter, no sequence.', required: true, type: 'email', inputMode: 'email', autoComplete: 'email' },
   { key: 'phone', label: 'Phone (optional)', hint: 'If you’d rather talk than read an email.', type: 'tel', inputMode: 'tel', autoComplete: 'tel' },
   { key: 'website', label: 'Website (optional)', hint: 'Have one? I’ll look at it before I reply.', inputMode: 'url', autoComplete: 'url' },
-  { key: 'message', label: 'Message', hint: 'A sentence is plenty. What’s going on, and what would help?' },
+  { key: 'message', label: 'Message (optional)', hint: 'A sentence is plenty. What’s going on, and what would help?' },
 ];
 
 /** Small fixed tilts so the chips land at slightly different angles. */
@@ -257,7 +257,7 @@ export default function ContactForm() {
           </span>
         </button>
         <p className="max-w-[40ch] text-[0.9375rem] text-mist">
-          {SITE.replyTime} If it&rsquo;s urgent, call: same-day callback if I miss you.
+          {SITE.replyTime} If it&rsquo;s urgent, call: miss me during business hours and I call back the same day.
         </p>
       </div>
     </form>

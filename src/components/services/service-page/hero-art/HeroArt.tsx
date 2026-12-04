@@ -57,5 +57,5 @@ export default function HeroArt({ variant }: { variant: Variant }) {
     return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); };
   }, [variant]);
 
-  return <canvas ref={ref} className="wd-bd-art" />;
+  return <canvas ref={ref} className="wd-bd-art" data-variant={variant} />;
 }

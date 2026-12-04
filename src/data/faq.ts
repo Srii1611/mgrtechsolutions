@@ -40,7 +40,7 @@ export const FAQ_HERO = {
 /** The hero chat window. `them` is the contractor, `us` is MGRTECH. */
 export const FAQ_CHAT = {
   name: 'MGRTECH',
-  status: 'usually replies the same day',
+  status: 'replies by the next business day',
   thread: [
     { from: 'them', text: 'Honestly, I’m not good with computers.' },
     { from: 'us', text: 'That’s what we’re here for. You tell us about your work, we handle the rest.' },

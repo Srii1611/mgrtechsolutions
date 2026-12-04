@@ -44,7 +44,8 @@ export default function ContactPage() {
           </h1>
           <p className="mt-6 max-w-[54ch] text-[1rem] leading-relaxed text-mist md:text-[1.125rem]">
             Pick what you need and say a little about it. You&rsquo;ll get a straight answer from the person
-            who&rsquo;d do the work, by the next business day.
+            who&rsquo;d do the work, by the next business day. Prefer Portuguese or Spanish? Write or call
+            in whichever is easiest.
           </p>
         </div>
       </section>

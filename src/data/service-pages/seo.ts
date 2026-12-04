@@ -31,7 +31,6 @@ export const SEO_PAGE: ServicePageData = {
     headline: "If you're not in the map box,",
     headlineAccent: "you're not in the running.",
     lede: 'We set up your Google listing, your town and service pages, and your articles so Google knows what you do and where. It is a monthly service with a report you can read.',
-    secondaryCta: 'Get a free search review',
     facts: [
       { title: 'Monthly service', text: 'Work happens every month, not once.' },
       { title: 'Plain-English report', text: 'You see what moved and what we did.' },

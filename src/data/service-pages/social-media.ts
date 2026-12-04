@@ -35,7 +35,6 @@ export const SOCIAL_PAGE: ServicePageData = {
     headline: 'Your crew does the work.',
     headlineAccent: 'We make sure people see it.',
     lede: 'A homeowner comparing two contractors looks both up online. We shoot your jobs, write the captions and handle the posting all month, so you never pick up a camera.',
-    secondaryCta: 'Get a free feed review',
     facts: [
       { title: 'We come to you', text: 'On-site shoots at your jobs, every month.' },
       { title: 'Everything handled', text: 'Captions, scheduling and replies included.' },

@@ -25,7 +25,6 @@ export const HERO = {
   headlineAccent: 'It looked fine. It never rang.',
   lede:
     'I build hand-coded websites for MetroWest businesses that are engineered to do one thing: turn nearby searches into phone calls.',
-  secondaryCta: 'See the results',
 } as const;
 
 /**
@@ -95,7 +94,7 @@ export const STAGES = {
         "Real photographs of your work — your jobs, your trucks, your crew, not stock images of someone else's",
         "Services listed plainly, with what's included and a real price range where you're willing to give one",
         'Live Google reviews pulled onto the page, updating themselves, not screenshots from 2022',
-        'Licence number, insurance, and years in business visible without scrolling',
+        'License number, insurance, and years in business visible without scrolling',
         'Tap-to-call in reach on every screen, every page',
       ],
       costLabel: 'What it costs you to skip this',
@@ -166,7 +165,7 @@ export const STAGES = {
       build: [
         "Forms that arrive on your phone as a text message, not an email you'll open at nine at night",
         "An instant auto-reply, so the person knows within seconds they reached a real business that's awake",
-        "Missed-call text-back: every call you can't pick up gets a message before the caller has finished dialling your competitor",
+        "Missed-call text-back: every call you can't pick up gets a message before the caller has finished dialing your competitor",
         'AI follow-up that asks the basic qualifying questions and books the estimate while you’re still working',
         'Every call and inquiry logged in one place, so nothing dies quietly between your phone, your inbox and your truck console',
       ],
@@ -186,7 +185,7 @@ export const STAGES = {
       icon: 'Camera',
       headline: 'Your crew already does the impressive part. We make sure people see it.',
       body: [
-        "For a trades business, social is where trust gets built before anyone picks up the phone. A homeowner comparing two roofers will look both up — and one of them has job-site reels, before-and-afters, and a post from this week, while the other hasn't posted since last spring. That gap decides more calls than most owners realise.",
+        "For a trades business, social is where trust gets built before anyone picks up the phone. A homeowner comparing two roofers will look both up — and one of them has job-site reels, before-and-afters, and a post from this week, while the other hasn't posted since last spring. That gap decides more calls than most owners realize.",
         "The hard part isn't knowing that — it's finding time to shoot and post while running crews all week. That's the part we take over: we show up to the site, capture the work, and handle everything from there.",
       ],
       buildLabel: 'What we build',

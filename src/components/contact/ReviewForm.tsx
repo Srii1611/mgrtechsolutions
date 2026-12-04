@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from 'react';
 import { leadSchema, LEAD_FIELDS, mapLeadIssues, type RenderableKey } from '@/lib/lead';
 import { parseLeadResponse } from '@/lib/lead-response';
-import { SITE } from '@/data/site';
+import { CTA, SITE } from '@/data/site';
 
 type Errors = Partial<Record<RenderableKey | 'form', string>>;
 type Status = 'idle' | 'sending' | 'sent';
@@ -214,7 +214,7 @@ export default function ReviewForm({
           disabled={status === 'sending' || !mounted}
           className={`${compact ? 'w-full ' : ''}rounded-full bg-forest-950 px-8 py-4 text-[0.9375rem] font-semibold text-cream-50 transition hover:bg-forest-800 disabled:opacity-60`}
         >
-          {status === 'sending' ? 'Sending…' : 'Send my free review'}
+          {status === 'sending' ? 'Sending…' : CTA.review}
         </button>
 
         <p className="text-[0.8125rem] leading-relaxed text-ink-soft">

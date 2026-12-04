@@ -1,7 +1,7 @@
 import { PhoneCall } from 'lucide-react';
 import Reveal from '@/components/motion/Reveal';
 import { HERO } from '@/data/home';
-import { SITE } from '@/data/site';
+import { CTA, SITE } from '@/data/site';
 import WireframeBall from '@/components/motion/WireframeBall';
 import StrokeText from '@/components/motion/StrokeText';
 
@@ -51,17 +51,20 @@ export default function Hero() {
         <Reveal delay={0.15}>
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <a
+              href="#contact"
+              className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-medium text-forest-950 transition-transform hover:scale-[1.03] motion-reduce:transition-none motion-reduce:hover:scale-100"
+            >
+              {CTA.review}
+            </a>
+            <a
               href={SITE.phoneHref}
-              className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-medium text-forest-950 transition-transform hover:scale-[1.03]"
+              className="inline-flex items-center gap-2 rounded-full border border-forest-700 px-6 py-3 font-medium text-cream-50 transition-colors hover:border-accent"
             >
               <PhoneCall className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
               Call {SITE.phone}
             </a>
-            <a
-              href="#work"
-              className="inline-flex items-center gap-2 rounded-full border border-forest-700 px-6 py-3 font-medium text-cream-50 transition-colors hover:border-accent"
-            >
-              {HERO.secondaryCta}
+            <a href="#work" className="font-medium text-mist underline decoration-forest-700 underline-offset-4 transition-colors hover:text-accent">
+              {CTA.work} <span aria-hidden="true">&rarr;</span>
             </a>
           </div>
         </Reveal>

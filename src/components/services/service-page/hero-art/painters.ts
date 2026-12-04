@@ -384,7 +384,8 @@ export function ai(env: Env): Painter {
     resize(w, h) {
       W = w; H = h;
       const narrow = w < 760;
-      x0 = narrow ? w * 0.08 : w * 0.42; x1 = w * 1.03; wrap = x1 - x0 + PW * 2; cx = w * (narrow ? 0.64 : 0.7);
+      // Lanes start right of the text column on desktop so bubbles never cross the copy.
+      x0 = narrow ? w * 0.08 : w * 0.66; x1 = w * 1.03; wrap = x1 - x0 + PW * 2; cx = w * (narrow ? 0.64 : 0.83);
       ys = Array.from({ length: LANES }, (_, i) => h * 0.2 + (h * 0.62 * i) / (LANES - 1));
     },
     frame(t) {

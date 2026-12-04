@@ -7,6 +7,7 @@ import { getAllPosts, type Post } from '@/lib/blog';
 import { guideSections } from '@/lib/guide-sections';
 import { CATEGORIES, CATEGORY_BY_SLUG } from '@/data/blog-categories';
 import { FEATURED_SLUGS } from '@/data/blog-featured';
+import { SITE } from '@/data/site';
 
 export const metadata: Metadata = {
   title: 'Blog',
@@ -52,7 +53,7 @@ function toCard(post: Post): GuideCardPost {
 
 /**
  * Blog index in the Orbit Media pattern (approved prototype, 2026-12-03):
- * topics headline + free review → three featured guides → dark "All guides"
+ * topics headline → three featured guides → free review card → dark "All guides"
  * band (topic, search, grid, pages) → done-for-you services. The site footer
  * (big phone number) closes the page.
  */
@@ -65,10 +66,10 @@ export default function BlogIndexPage() {
 
   return (
     <>
-      {/* 1. Topics headline + free site review */}
+      {/* 1. Topics headline. The review ask waits until after the featured guides. */}
       <section className="bg-cream-100 pb-12 pt-24 md:pb-16 md:pt-32">
-        <div className="container-page grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-start lg:gap-14">
-          <div>
+        <div className="container-page">
+          <div className="max-w-4xl">
             <nav aria-label="Breadcrumb" className="eyebrow text-ink-soft">
               <Link href="/" className="transition-colors hover:text-accent-ink">
                 HOME
@@ -79,8 +80,8 @@ export default function BlogIndexPage() {
               <span className="text-accent-ink">BLOG</span>
             </nav>
             <h1 className="mt-6 text-[2.25rem] font-bold leading-[1.04] tracking-[-0.03em] text-forest-950 [text-wrap:balance] md:text-[3.5rem]">
-              Practical tips on <span className="text-accent-ink">getting found on Google</span>, getting
-              more calls, and a website that books jobs
+              Practical guides to <span className="text-accent-ink">ranking on Google</span>, getting more
+              calls, and building a website that books jobs
             </h1>
             <p className="mt-5 max-w-xl text-[1.0625rem] leading-[1.65] text-ink-soft">
               {posts.length} plain-English guides for plumbers, contractors, cleaners, landscapers and other
@@ -118,19 +119,6 @@ export default function BlogIndexPage() {
             </nav>
           </div>
 
-          <aside
-            aria-labelledby="blog-review-h"
-            className="rounded-[1.25rem] border border-cream-300 bg-cream-50 p-6 shadow-[0_24px_40px_-32px_var(--color-forest-950)] md:p-7"
-          >
-            <h2 id="blog-review-h" className="text-[1.375rem] font-semibold leading-tight text-forest-950">
-              Get the 3 things most likely costing you calls
-            </h2>
-            <p className="mt-2 text-[0.9375rem] leading-[1.6] text-ink-soft">
-              Send your website. I&rsquo;ll look at it myself and email back a short, plain-English review.
-              Free, one email, no follow-up sequence.
-            </p>
-            <ReviewForm showHeader={false} compact />
-          </aside>
         </div>
       </section>
 
@@ -147,6 +135,22 @@ export default function BlogIndexPage() {
               </li>
             ))}
           </ul>
+
+          <aside
+            aria-labelledby="blog-review-h"
+            className="mt-12 grid gap-6 rounded-[1.25rem] border border-cream-300 bg-cream-50 p-6 shadow-[0_24px_40px_-32px_var(--color-forest-950)] md:mt-14 md:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start lg:gap-12"
+          >
+            <div>
+              <h2 id="blog-review-h" className="text-[1.375rem] font-semibold leading-tight text-forest-950 md:text-[1.625rem]">
+                Rather I look at your site?
+              </h2>
+              <p className="mt-2 max-w-[46ch] text-[0.9375rem] leading-[1.6] text-ink-soft">
+                Send your website. I&rsquo;ll look at it myself and email back the 3 things most likely costing you
+                calls, in plain English. Free, one email, no follow-up sequence.
+              </p>
+            </div>
+            <ReviewForm showHeader={false} compact />
+          </aside>
         </div>
       </section>
 
@@ -170,12 +174,14 @@ export default function BlogIndexPage() {
               this is the work I do for local businesses, with one point of contact from the first call to
               launch.
             </p>
-            <Link
-              href="/contact"
+            <a
+              href={SITE.calUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="mt-6 inline-flex rounded-full bg-forest-950 px-6 py-3 font-semibold text-cream-50 transition-colors hover:bg-forest-800"
             >
               Book a free 15-minute call
-            </Link>
+            </a>
           </div>
           <ul className="grid gap-3">
             {DONE_FOR_YOU.map((s) => {

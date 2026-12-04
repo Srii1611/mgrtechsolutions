@@ -78,7 +78,6 @@ export interface ServicePageData {
     headline: string;
     headlineAccent: string;
     lede: string;
-    secondaryCta: string;
     facts: readonly { title: string; text: string }[];
   };
   problem: { eyebrow: string; heading: string; lede: string; items: readonly ProblemItem[] };

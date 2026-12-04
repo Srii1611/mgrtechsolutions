@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Reveal from '@/components/motion/Reveal';
 import { getPost } from '@/lib/blog';
-import { SITE } from '@/data/site';
+import { CTA, SITE } from '@/data/site';
 import PriceTiers from '@/components/services/service-page/PriceTiers';
 import RelatedGuides from '@/components/blog/RelatedGuides';
 import type { GuidePage } from '@/data/related-guides';
@@ -30,10 +30,10 @@ export function SpHero({ data, serviceName, slug }: { data: ServicePageData['her
         </h1>
         <p className="wd-lede">{data.lede}</p>
         <div className="wd-btnrow">
-          <a className="wd-btn wd-btn-primary" href={SITE.phoneHref}>
+          <a className="wd-btn wd-btn-primary" href="#contact">{CTA.review}</a>
+          <a className="wd-btn wd-btn-ghost" href={SITE.phoneHref}>
             Call <span className="wd-tel">{SITE.phone}</span>
           </a>
-          <a className="wd-btn wd-btn-ghost" href="#contact">{data.secondaryCta}</a>
         </div>
         <small>{SITE.location}</small>
         <div className="wd-strip" aria-label={`${serviceName} at a glance`}>

@@ -30,7 +30,6 @@ export const GOOGLE_ADS_PAGE: ServicePageData = {
     headline: 'Ads that ring the phone.',
     headlineAccent: 'Counted, not guessed.',
     lede: 'We run your Google and Meta ads and count every lead. Your ad accounts stay in your name, with no markup on ad spend.',
-    secondaryCta: 'Get a free ads review',
     facts: [
       { title: 'Calls and forms tracked', text: 'We count real leads, not just clicks.' },
       { title: 'Your ad accounts', text: 'Google and Meta accounts stay in your name.' },

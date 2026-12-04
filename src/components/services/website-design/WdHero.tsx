@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { SITE } from '@/data/site';
+import { CTA, SITE } from '@/data/site';
 import { WD_HERO } from '@/data/website-design';
 import HeroBackdrop from '@/components/services/service-page/HeroBackdrop';
 
@@ -22,10 +22,10 @@ export default function WdHero() {
         </h1>
         <p className="wd-lede">{WD_HERO.lede}</p>
         <div className="wd-btnrow">
-          <a className="wd-btn wd-btn-primary" href={SITE.phoneHref}>
+          <a className="wd-btn wd-btn-primary" href="#contact">{CTA.review}</a>
+          <a className="wd-btn wd-btn-ghost" href={SITE.phoneHref}>
             Call <span className="wd-tel">{SITE.phone}</span>
           </a>
-          <a className="wd-btn wd-btn-ghost" href="#contact">{WD_HERO.secondaryCta}</a>
         </div>
         <small>{WD_HERO.location}</small>
         <div className="wd-strip">

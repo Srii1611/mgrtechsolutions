@@ -30,7 +30,6 @@ export const ECOMMERCE_PAGE: ServicePageData = {
     headline: 'An online store',
     headlineAccent: 'that takes orders any hour.',
     lede: 'We build the whole store: your products, a safe checkout, and shipping and tax set up for how you sell. Each product can be found on its own in Google.',
-    secondaryCta: 'Get a free store review',
     facts: [
       { title: 'Built for phones', text: 'Most shoppers browse and buy on a phone.' },
       { title: 'Payments go to you', text: 'Checkout is set up in your name.' },

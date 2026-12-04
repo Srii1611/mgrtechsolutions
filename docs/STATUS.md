@@ -620,3 +620,12 @@ PricingPreview and the home PRICING data are gone (service pages still show thei
 ## Home: process section restored, phones synced (2026-12-04)
 
 The full 'Your part: 90 minutes' section (ProcessSection, six steps, 'Start with a call') is back, worded exactly as the live site. The close uses the full review form again (website, email, name, notes). The pinned phones now measure where each stage starts and switch scene as that stage's top crosses 45% of the viewport (StageSegment ACTIVE_LINE), instead of at fixed thirds/halves, so they stay in step with the copy at any stage height.
+
+## Review fixes: copy, CTA hierarchy, blog order, AI hero (2026-12-04)
+
+From an outside review (Kimi), checked against the code first; its claims about "Sril", FAQ promises and Industries copy were not on the site.
+- **CTA hierarchy:** `CTA` in `src/data/site.ts`. Primary = "Get my free review" (heroes, section nav, footer, review form button); secondary = "Call 774-460-1116"; tertiary = "See client sites" (home hero text link). Per-page `secondaryCta` data removed. "Book a call" only where the link opens Cal.com (blog "done for you" button now opens Cal.com).
+- **Blog:** review form moved from the hero to a card after the three featured guides; headline is now grammatically parallel.
+- **Promises:** callback line now "same day during business hours, otherwise next business day"; FAQ chat status "replies by the next business day" (was "usually replies the same day", never approved). Contact lede invites Portuguese/Spanish.
+- **Copy:** US spellings (License, dialing, realize); Business name and Message labelled "(optional)".
+- **AI Automation hero:** bubble lanes start at 66% width with a stronger mask (`data-variant="ai"`), 18% opacity on mobile, so they stay off the paragraph and buttons. Reduced motion already paints one still frame.

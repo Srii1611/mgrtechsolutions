@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { SITE } from '@/data/site';
+import { CTA, SITE } from '@/data/site';
 import FooterPhone from '@/components/layout/FooterPhone';
 
 /**
@@ -40,7 +40,7 @@ export default function FooterCall({ socials }: { socials: ReactNode }) {
           href="/contact"
           className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 font-medium text-forest-950 transition-transform hover:-translate-y-0.5"
         >
-          Get a free site review <span aria-hidden="true">&rarr;</span>
+          {CTA.review} <span aria-hidden="true">&rarr;</span>
         </Link>
       </div>
       <div className="mt-6">{socials}</div>

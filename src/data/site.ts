@@ -22,6 +22,16 @@ export const SITE = {
 } as const;
 
 /**
+ * Site-wide call-to-action labels (the conversion hierarchy, Dec 4 2026).
+ * Primary: the free review. Secondary: a phone call. Tertiary: client work.
+ * "Book a call" is used only where the link opens Cal.com scheduling.
+ */
+export const CTA = {
+  review: 'Get my free review',
+  work: 'See client sites',
+} as const;
+
+/**
  * Public company profiles. Drives the footer buttons and the schema.org
  * `sameAs` list, so a change here updates both.
  */

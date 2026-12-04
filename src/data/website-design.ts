@@ -20,7 +20,6 @@ export const WD_HERO = {
   headlineAccent: 'not just a page that exists.',
   lede:
     'We build custom websites for contractors and local service businesses. Fast on a phone, set up to be found on Google, and the domain, words, photos and code stay in your name.',
-  secondaryCta: 'Get a free site review',
   location: 'Ashland, MA · Serving MetroWest',
   facts: [
     { title: '15-day build', text: 'From first call to launch for a standard site.' },

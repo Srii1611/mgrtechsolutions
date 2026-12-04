@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { SITE, NAV } from '@/data/site';
+import { CTA, SITE, NAV } from '@/data/site';
 import { KEY_IDS, SECTIONS, useSectionNav } from './useSectionNav';
 
 const SERVICES = [
@@ -175,7 +175,7 @@ export default function PageNav() {
             </li>
           ))}
         </ol>
-        <a className="sn-cta" href="#contact" onClick={jump('contact')}>Get a free review</a>
+        <a className="sn-cta" href="#contact" onClick={jump('contact')}>{CTA.review}</a>
       </nav>
     </>
   );
