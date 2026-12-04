@@ -10,7 +10,7 @@ export default function Story() {
           <p className="eyebrow text-accent-ink">{STORY.eyebrow}</p>
         </Reveal>
         <Reveal delay={0.05}>
-          <h2 id="story-heading" className="h2-section mt-4 max-w-2xl font-medium text-forest-950">
+          <h2 id="story-heading" className="h2-section mt-4 max-w-2xl text-forest-950">
             {STORY.headline}
             <span className="mt-1 block text-accent-ink">{STORY.headlineAccent}</span>
           </h2>

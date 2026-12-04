@@ -93,7 +93,7 @@ export default function Objections() {
           <Reveal delay={0.05}>
             <h2
               id="objections-heading"
-              className="h2-section mt-6 text-center font-medium text-forest-950"
+              className="h2-section mt-6 text-center text-forest-950"
             >
               {OBJECTIONS.headline}
             </h2>

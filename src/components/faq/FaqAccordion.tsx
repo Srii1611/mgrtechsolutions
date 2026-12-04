@@ -33,7 +33,7 @@ export default function FaqAccordion() {
         >
           <div className="container-page">
             <Reveal>
-              <h2 id={`${group.id}-heading`} className="h2-section font-medium text-forest-950">
+              <h2 id={`${group.id}-heading`} className="h2-section text-forest-950">
                 {group.title}
               </h2>
             </Reveal>

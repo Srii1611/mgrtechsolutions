@@ -57,7 +57,7 @@ export default async function BlogCategoryPage({
           </nav>
 
           <p className="eyebrow mt-8 text-accent">{posts.length} ARTICLES</p>
-          <h1 className="h1-page mt-4 max-w-3xl font-medium text-cream-50">{category.name}</h1>
+          <h1 className="h1-page mt-4 max-w-3xl text-grad-dark">{category.name}</h1>
           <p className="lede mt-6 max-w-xl text-mist">{category.tagline}</p>
           <p className="mt-4 max-w-xl text-[1.0625rem] leading-[1.7] text-mist">
             {category.description}

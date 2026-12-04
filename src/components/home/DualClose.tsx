@@ -15,7 +15,7 @@ export default function DualClose() {
         <div className="mt-10 grid gap-10 lg:grid-cols-2 lg:gap-16">
           <Reveal>
             <div className="flex h-full flex-col justify-center">
-              <h2 className="h2-section text-cream-50">{DUAL_CLOSE.callHeading}</h2>
+              <h2 className="h2-section text-grad-dark">{DUAL_CLOSE.callHeading}</h2>
               <p className="lede mt-6 max-w-md text-mist">{DUAL_CLOSE.callBody}</p>
 
               <div className="mt-10 flex flex-col gap-3">

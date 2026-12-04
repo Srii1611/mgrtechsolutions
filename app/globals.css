@@ -194,22 +194,44 @@ html.lenis, html.lenis body { height: auto; }
   letter-spacing: 0.22em;
 }
 
+/* Headlines (2026-12-04): semibold and tightly tracked, the Industries
+   look applied site-wide. The weight lives here, so call sites must not add
+   font-medium / font-bold. */
 @utility h1-hero {
   font-size: clamp(2.75rem, 6.2vw, 5.25rem);
+  font-weight: 600;
   line-height: 1.02;
-  letter-spacing: -0.02em;
+  /* Looser than h1-page: the home hero draws an outline (StrokeText) that
+     widens each letter, so -0.045em makes them collide. */
+  letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 
 @utility h1-page {
   font-size: clamp(2.5rem, 5vw, 4.25rem);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  line-height: 1.03;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
 }
 
 @utility h2-section {
   font-size: clamp(2rem, 3.6vw, 3.25rem);
-  line-height: 1.08;
-  letter-spacing: -0.015em;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+/* Cream-to-mist gradient text for headlines on dark bands only (on cream it
+   loses contrast). Replaces text-cream-50; accent spans inside keep their own
+   color. The small bottom padding keeps descenders inside the painted box. */
+@utility text-grad-dark {
+  background-image: linear-gradient(180deg, var(--color-cream-50) 35%, color-mix(in srgb, var(--color-mist) 70%, var(--color-forest-950)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 0.06em;
 }
 
 @utility h3-card {

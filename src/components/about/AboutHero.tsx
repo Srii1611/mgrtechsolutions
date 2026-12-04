@@ -22,7 +22,7 @@ export default function AboutHero() {
 
         <div className="mt-14">
           <p className="eyebrow text-accent">{ABOUT_HERO.eyebrow}</p>
-          <h1 className="h1-page mt-4 font-medium text-cream-50">
+          <h1 className="h1-page mt-4 text-grad-dark">
             {ABOUT_HERO.headline}
             <span className="mt-1 block text-accent">{ABOUT_HERO.headlineAccent}</span>
           </h1>

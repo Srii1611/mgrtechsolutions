@@ -12,7 +12,7 @@ export default function ServiceArea() {
             <p className="eyebrow text-accent">{SERVICE_AREA.eyebrow}</p>
           </Reveal>
           <Reveal delay={0.05}>
-            <h2 id="service-area-heading" className="h2-section mt-4 font-medium text-cream-50">
+            <h2 id="service-area-heading" className="h2-section mt-4 text-grad-dark">
               {SERVICE_AREA.headline}
               <span className="mt-1 block text-accent">{SERVICE_AREA.headlineAccent}</span>
             </h2>

@@ -161,7 +161,7 @@ export default function BlogIndexPage() {
       <section aria-labelledby="done-for-you" className="bg-cream-100 py-16 md:py-20">
         <div className="container-page grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-14">
           <div>
-            <h2 id="done-for-you" className="h2-section font-bold text-forest-950 [text-wrap:balance]">
+            <h2 id="done-for-you" className="h2-section text-forest-950">
               Rather have it done for you?
             </h2>
             <div className="my-5 h-[3px] w-[52px] rounded-sm bg-accent" aria-hidden="true" />

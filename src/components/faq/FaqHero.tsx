@@ -19,7 +19,7 @@ export default function FaqHero() {
 
         <p className="eyebrow mt-8 text-accent">{FAQ_HERO.eyebrow}</p>
 
-        <h1 className="h1-page mt-4 max-w-4xl font-medium text-cream-50">
+        <h1 className="h1-page mt-4 max-w-4xl text-grad-dark">
           {FAQ_HERO.headline}
           <span className="mt-1 block text-accent">{FAQ_HERO.headlineAccent}</span>
         </h1>

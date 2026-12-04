@@ -39,7 +39,7 @@ export default function ArticleBody({ markdown }: { markdown: string }) {
           h2: ({ children }) => {
             const id = nextId(textOf(children));
             return (
-              <h2 id={id} className="h2-section scroll-mt-24 mt-12 font-medium text-forest-950">
+              <h2 id={id} className="h2-section scroll-mt-24 mt-12 text-forest-950">
                 {children}
               </h2>
             );

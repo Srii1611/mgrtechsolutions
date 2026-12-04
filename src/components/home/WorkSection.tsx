@@ -13,7 +13,7 @@ export default function WorkSection() {
               <p className="eyebrow text-accent">{WORK.eyebrow}</p>
             </Reveal>
             <Reveal delay={0.05}>
-              <h2 className="h2-section mt-4 max-w-2xl font-medium text-cream-50">
+              <h2 className="h2-section mt-4 max-w-2xl text-grad-dark">
                 {WORK.headline} <span className="text-accent">{WORK.headlineAccent}</span>
               </h2>
             </Reveal>

@@ -34,7 +34,7 @@ export default function Stages() {
         <Reveal delay={0.05}>
           <h2
             id="stages-heading"
-            className="h2-section mt-6 max-w-4xl font-medium text-forest-950"
+            className="h2-section mt-6 max-w-4xl text-forest-950"
           >
             {STAGES.headline}
           </h2>

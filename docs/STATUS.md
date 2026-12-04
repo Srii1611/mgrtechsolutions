@@ -38,6 +38,19 @@ clean, 146 static/SSG pages.
 
 ---
 
+## Changed on 2026-12-04 (site-wide headline style)
+
+Step 1 of bringing the Industries look to the rest of the site. The
+`h1-hero`, `h1-page` and `h2-section` utilities in `app/globals.css` now set
+weight 600 and tighter tracking (-0.045em pages, -0.04em sections, -0.03em
+for the home hero because its StrokeText outline widens letters). Call sites
+no longer pass `font-medium` / `font-bold`. New `text-grad-dark` utility
+(cream-to-mist gradient) is used on headlines on dark bands only; cream bands
+keep solid color. Services pages use their own CSS and are unchanged.
+Next: About in this direction, then the Home hero and closing bands.
+
+---
+
 ## Changed on 2026-12-04 (Industries rebuild)
 
 `/industries` is now a hub plus one page per trade, named the way customers

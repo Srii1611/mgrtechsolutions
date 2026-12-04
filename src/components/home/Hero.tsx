@@ -34,7 +34,7 @@ export default function Hero() {
 
         {/* No <Reveal> here: StrokeText runs its own per-letter entrance,
             and stacking a second fade-up on top of it double-animates. */}
-        <h1 className="h1-hero mt-6 max-w-4xl font-medium text-cream-50">
+        <h1 className="h1-hero mt-6 max-w-4xl text-cream-50">
           <StrokeText text={HERO.headline} />
           <br />
           <StrokeText

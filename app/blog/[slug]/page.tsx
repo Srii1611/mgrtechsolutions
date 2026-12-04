@@ -100,7 +100,7 @@ export default async function BlogPostPage({
           </nav>
 
           <p className="eyebrow mt-8 text-accent">{post.category}</p>
-          <h1 className="h1-page mt-4 max-w-3xl font-medium text-cream-50">{post.title}</h1>
+          <h1 className="h1-page mt-4 max-w-3xl text-grad-dark">{post.title}</h1>
           <p className="eyebrow mt-6 text-mist">{post.readTime} min read</p>
           {post.updated ? <p className="eyebrow mt-2 text-mist">Updated {formatPostDate(post.updated)}</p> : null}
         </div>
@@ -130,7 +130,7 @@ export default async function BlogPostPage({
       {related.length > 0 ? (
         <section className="bg-cream-50 py-16 md:py-20">
           <div className="container-page">
-            <h2 className="h2-section font-medium text-forest-950">Related articles</h2>
+            <h2 className="h2-section text-forest-950">Related articles</h2>
             <div className="mt-8 grid gap-6 md:grid-cols-3">
               {related.map((relatedPost) => (
                 <ArticleCard key={relatedPost.slug} post={relatedPost} />

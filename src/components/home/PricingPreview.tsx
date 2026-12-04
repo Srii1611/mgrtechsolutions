@@ -48,7 +48,7 @@ export default function PricingPreview() {
                   }
                 >
                   <p className="eyebrow text-mist">{tier.name.toUpperCase()}</p>
-                  <p className="h2-section mt-4 font-medium text-cream-50">
+                  <p className="h2-section mt-4 text-cream-50">
                     {lead ? <span className="eyebrow mr-2 align-middle text-mist">{lead}</span> : null}
                     {main}
                   </p>

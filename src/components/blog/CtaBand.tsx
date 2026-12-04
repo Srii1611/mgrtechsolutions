@@ -16,7 +16,7 @@ export default function CtaBand({
     <section className="on-dark bg-forest-950 py-20 md:py-28">
       <div className="container-page">
         {eyebrow ? <p className="eyebrow text-accent">{eyebrow}</p> : null}
-        <h2 className="h2-section mt-4 max-w-2xl font-medium text-cream-50">{heading}</h2>
+        <h2 className="h2-section mt-4 max-w-2xl text-grad-dark">{heading}</h2>
         <p className="lede mt-6 max-w-xl text-mist">{body}</p>
 
         <div className="mt-10 flex flex-wrap items-center gap-4">
