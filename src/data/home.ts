@@ -68,7 +68,8 @@ export const STAGES = {
     'Five things have to work before your phone rings. Most businesses only pay for one of them.',
   intro:
     "A website people trust. SEO and ads that put it in front of people searching today. Follow-up fast enough that they don't call someone else. Content that proves you're busy and real. Skip one and the rest leak — a site nobody finds is a brochure, a site people find but don't trust is a bounce, and a site that gets you calls you never answer is just an expensive way to feed your competitors.",
-  introSecondary: "Here's what each one is in plain English. Each has its own page with the full detail.",
+  introSecondary:
+    "Here's what each service is in plain English, why it matters, and exactly what we build for it.",
 
   /** The hinge. Full-bleed accent band, sits between stages 03 and 04. */
   hinge: {
@@ -99,7 +100,7 @@ export const STAGES = {
       ],
       costLabel: 'What it costs you to skip this',
       cost: 'You generate the traffic and your competitor books the job.',
-      sources: ['BrightLocal: Local Consumer Review Survey 2026 (1,002 US adults)'],
+      sources: ['BrightLocal — Local Consumer Review Survey 2026 (1,002 US adults)'],
     },
     {
       index: '02',
@@ -172,9 +173,9 @@ export const STAGES = {
       costLabel: 'What it costs you to skip this',
       cost: 'You spend real money making the phone ring, then miss six out of every ten calls it makes.',
       sources: [
-        '411 Locals (2024): 85 businesses across 58 industries',
-        'Forbes / RingCentral, Hiya, Marchex: voicemail abandonment',
-        'MIT / InsideSales: Lead Response Management study (Oldroyd, 2007)',
+        '411 Locals (2024) — 85 businesses across 58 industries',
+        'Forbes / RingCentral, Hiya, Marchex — voicemail abandonment',
+        'MIT / InsideSales — Lead Response Management study (Oldroyd, 2007)',
       ],
     },
     {
@@ -375,10 +376,11 @@ export const PROCESS = {
 
 /** S13 — Dual close */
 export const DUAL_CLOSE = {
+  eyebrow: '— TWO WAYS TO START',
   callHeading: 'Call and ask anything.',
   callBody:
-    "You reach the person who'd build your site. No sales script, no switchboard, no pressure. If I'm not the right fit, I'll say so.",
+    "You reach the person who'd build your site — no sales script, no switchboard, no pressure. If I'm not the right fit, I'll say so.",
   reviewHeading: 'Get a free site review.',
   reviewBody:
-    "Send me your website's address. I'll send back a short, honest look at the 3 things most likely costing you calls, free, no strings, no follow-up spam.",
+    "Send me your website's address. I'll send back a short, honest look at the 3 things most likely costing you calls — free, no strings, no follow-up spam.",
 } as const;

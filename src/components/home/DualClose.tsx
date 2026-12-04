@@ -9,7 +9,9 @@ export default function DualClose() {
   return (
     <section id="contact" className="scroll-mt-24 border-t border-forest-800 py-14 md:py-20">
       <div className="container-page">
-        <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
+        <p className="eyebrow text-accent">{DUAL_CLOSE.eyebrow}</p>
+
+        <div className="mt-8 grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
           <Reveal>
             <div className="flex h-full flex-col justify-center">
               <h2 className="h2-section text-grad-dark">{DUAL_CLOSE.callHeading}</h2>
