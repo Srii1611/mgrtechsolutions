@@ -1,12 +1,12 @@
-import Link from 'next/link';
 import Reveal from '@/components/motion/Reveal';
 import { Bullets } from '@/components/services/website-design/WdBits';
 import {
   HOURLY_LINE,
   PRICES,
   TIERS,
-  estimatorHref,
   money,
+  perMonth,
+  tierOf,
   priceParts,
   type PriceTier,
   type ServiceKey,
@@ -18,6 +18,13 @@ const GROUP_HEADING: Partial<Record<ServiceKey, string>> = {
 
 /** A line under a group that explains a fee that sits outside the tiers. */
 function groupNote(service: ServiceKey): string | null {
+  if (service === 'care') {
+    // Build + plan shown as one package: the first-year total for the featured build with basic Care.
+    const build = tierOf('website', 'system');
+    const care = tierOf('care', 'care');
+    const year = (build.oneTime ?? 0) + (care.monthly ?? 0) * 12;
+    return `Year one with ${build.name} and ${care.name}: ${money(build.oneTime ?? 0)} + 12 × ${perMonth(care.monthly ?? 0)} = ${money(year)}. After that, just the monthly plan.`;
+  }
   if (service === 'seo') return `Every plan starts with a one-time ${money(PRICES.seo.setup)} setup.`;
   if (service === 'ads')
     return `Each platform starts with a one-time ${money(PRICES.ads.jumpstart)} Jumpstart. Ad spend is always paid to Google and Meta directly.`;
@@ -36,9 +43,9 @@ function TierCard({ service, tier }: { service: ServiceKey; tier: PriceTier }) {
       <p className="wd-pnote">{sub}</p>
       <Bullets items={tier.includes} />
       {!required && (
-        <Link className="wd-tier-link" href={estimatorHref(service, tier.id)}>
-          Plan this in the estimator <span aria-hidden="true">&rarr;</span>
-        </Link>
+        <a className="wd-tier-link" href="#contact">
+          Start with this plan <span aria-hidden="true">&rarr;</span>
+        </a>
       )}
     </article>
   );
@@ -63,8 +70,8 @@ function TierGrid({ service, heading }: { service: ServiceKey; heading?: string 
 
 /**
  * The price cards for a service, read straight from src/data/prices.ts: the
- * featured tier is raised and dark, each card links into the estimator with
- * that tier pre-selected, and work outside the agreed scope is always quoted first.
+ * featured tier is raised and dark, each card links to the page's Get started
+ * section, and work outside the agreed scope is always quoted first.
  */
 export default function PriceTiers({ service, alsoShow = [] }: { service: ServiceKey; alsoShow?: readonly ServiceKey[] }) {
   const groups = [service, ...alsoShow];

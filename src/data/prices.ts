@@ -7,7 +7,7 @@
  *  - Plain numbers only (no "$", no commas). Formatting is done by `money()` below.
  *  - Never add a crossed-out price or a "% off".
  *  - `from: true` means the number is a starting point, not a fixed price. Such
- *    tiers are shown as "from $X" and never counted in an estimator total.
+ *    tiers are shown as "from $X".
  *  - `includes` holds only facts stated by the owner for now. TODO(Srii): replace
  *    these short lists with the descriptions from his pricing proposal.
  *  - ASSUMPTION to confirm with Srii: Ads Jumpstart is per platform, so the
@@ -28,7 +28,7 @@ export interface PriceTier {
   monthly?: number;
   /** Upper end of a monthly range ("$149–$199/mo"). Only with `from`. */
   monthlyTo?: number;
-  /** The number is a starting point and the price is quoted. Never summed. */
+  /** The number is a starting point and the price is quoted. */
   from?: boolean;
   featured?: boolean;
   /** Facts only, until Srii's descriptions arrive. */
@@ -161,7 +161,7 @@ export const PRICES = {
   depositPercent: number;
 };
 
-/** Tiers per service, for pages and the estimator. */
+/** Tiers per service, for pages. */
 export const TIERS: Record<ServiceKey, readonly PriceTier[]> = {
   website: PRICES.website.tiers,
   care: PRICES.care.tiers,
@@ -241,20 +241,4 @@ export function priceParts(t: PriceTier): { lead?: string; main: string; sub: st
     return { lead, main, sub };
   }
   return { lead, main: money(t.oneTime ?? 0), sub: t.from ? 'quoted on a call' : 'one-time' };
-}
-
-/** Query-string names the estimator reads, one per service. */
-export const ESTIMATOR_PARAM: Record<ServiceKey, string> = {
-  website: 'site',
-  care: 'care',
-  seo: 'seo',
-  ads: 'ads',
-  social: 'social',
-  ai: 'ai',
-  commerce: 'store',
-};
-
-/** Link into the estimator with one tier pre-selected. */
-export function estimatorHref(service: ServiceKey, tierId: string): string {
-  return `/pricing?${ESTIMATOR_PARAM[service]}=${tierId}#estimator`;
 }

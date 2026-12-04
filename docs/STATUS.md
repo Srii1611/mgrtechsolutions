@@ -635,3 +635,7 @@ From an outside review (Kimi), checked against the code first; its claims about 
 - **Positioning umbrella:** "Websites and lead systems for MetroWest service businesses." Used in the site meta description (app/layout.tsx), `SITE.tagline` (schema.org description) and the About meta. Industries hub close no longer says "the same approach works". Home copy untouched (it matches the live site on purpose).
 - **About team:** removed "They stay out of the spotlight"; role list kept. Now: "Each of them has one clear job, and every project passes through their hands."
 - **Service-page section nav:** `GROUPS` in useSectionNav.ts puts the 14 sections into 4 chapters in page order (The problem · What you get · Price & proof · Is it for you?). Desktop rail opens only the chapter being read; other chapters show their name plus Pricing/FAQ (`KEY_IDS`). Collapsed rail still shows all 14 numbers. Mobile dropdown lists all sections under chapter labels.
+
+## No estimator; tier links fixed; year-one total (2026-12-04)
+
+Srii decided: **no price estimator.** Removed `src/lib/estimate.ts` (+ test), `estimatorHref` and `ESTIMATOR_PARAM`. The "Plan this in the estimator" link on every price card pointed to /pricing, which 404'd; it is now "Start with this plan →" to the page's #contact section. Build + plan shown as one package: the Care group on Website Design now notes the first-year total (The System + Care, computed from prices.ts). Pricing analysis behind it: build pays ~$16/hr at L&J's hours, plans carry the profit; target ~30 hrs per System.
