@@ -102,6 +102,16 @@ export default function PageNav() {
     root.dataset.snCollapsed = 'false'; // always starts open; closing it lasts until the page reloads
     return () => { delete root.dataset.snCollapsed; };
   }, []);
+
+  // The side list floats over the page; step it out of the way once the site footer is on screen.
+  useEffect(() => {
+    const root = document.documentElement;
+    const footer = document.querySelector('footer');
+    if (!footer) return;
+    const io = new IntersectionObserver(([e]) => { root.dataset.snFooter = e.isIntersecting ? 'true' : 'false'; });
+    io.observe(footer);
+    return () => { io.disconnect(); delete root.dataset.snFooter; };
+  }, []);
   const toggle = () => {
     const root = document.documentElement;
     root.dataset.snCollapsed = root.dataset.snCollapsed === 'true' ? 'false' : 'true';
@@ -113,7 +123,7 @@ export default function PageNav() {
     <div className="sn-merged" data-show={scrolled ? 'true' : 'false'}>
       <div className="sn-bar">
         <Link href="/" className="sn-mark" aria-label={`${SITE.name} home`}>
-          <span><Image src="/brand/logo-mark.png" alt="" width={537} height={512} className="sn-mark-img" /></span>
+          <span><Image src="/brand/mgrtech-mark-compact-on-dark.svg" alt="" width={36} height={36} unoptimized className="sn-mark-img" /></span>
         </Link>
         <button
           ref={secBtn}

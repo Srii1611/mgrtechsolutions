@@ -28,7 +28,12 @@ export default async function ContactPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   // From the package builder's "Send me this package": the picks start the message.
-  const initialMessage = packageMessage(parseSelection(await searchParams));
+  const params = await searchParams;
+  // From the footer's "Refer a business" button: start the message as a referral.
+  const initialMessage =
+    params.ref === '1'
+      ? 'I’d like to refer a business. Their name, what they do, and how to reach them: '
+      : packageMessage(parseSelection(params));
   return (
     <div className="on-dark bg-forest-950 text-cream-50">
       <section className="dot-grid pb-10 pt-24 md:pb-12 md:pt-32">

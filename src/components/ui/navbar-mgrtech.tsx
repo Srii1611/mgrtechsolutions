@@ -271,23 +271,20 @@ export default function NavbarMgrtech() {
             className="flex shrink-0 items-center gap-3"
             aria-label="MGRTECH Solutions, home"
           >
-            {/* Official compact mark from the logo kit, then the wordmark
-                (Geist Mono, as the kit specifies) with the tagline under it. */}
-            <Image
-              src="/brand/mgrtech-mark-compact-on-dark.svg"
-              alt=""
-              aria-hidden="true"
-              width={44}
-              height={44}
-              priority
-              unoptimized
-              className="h-10 w-10 md:h-11 md:w-11"
-            />
-            <span aria-hidden="true" className="flex flex-col leading-none">
-              <span className="font-mono text-[0.8125rem] font-medium uppercase tracking-[0.24em] text-cream-50 md:text-sm">
-                MGRTECH Solutions
-              </span>
-              <span className="mt-1.5 text-[0.9375rem] font-semibold tracking-[-0.01em] text-cream-50 md:text-base">
+            {/* The logo kit's navbar lockup (mark + wordmark, drawn together), with the
+                tagline under it: smaller and softer than the name, starting exactly
+                where the wordmark starts (20.1% across the lockup). */}
+            <span aria-hidden="true" className="flex flex-col">
+              <Image
+                src="/brand/mgrtech-lockup-compact-horizontal-on-dark.svg"
+                alt=""
+                width={198}
+                height={36}
+                priority
+                unoptimized
+                className="h-9 w-auto md:h-11"
+              />
+              <span className="ml-[20.1%] mt-0.5 text-[0.8125rem] font-medium leading-none tracking-[0.01em] text-mist md:text-[0.875rem]">
                 Found. Booked. Paid.
               </span>
             </span>

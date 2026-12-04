@@ -655,3 +655,11 @@ Approved prototype v2: https://claude.ai/artifact/A2Tv4sPkb1DQmfQApTG42L. No bun
 
 - Five service pages (SEO, Google Ads, Social Media, E-commerce, AI Automation), Website Design and the legacy services.ts linked to 17 guides retired in the Nov 20 prune. Each now points to the closest live guide, with a label that matches it. **Full suite green: 246/246** (the long-standing 10 failures are gone).
 - The "Add other services and see your total" link under every service page's prices is now a dark callout with a green button (`.wd-addmore` in service-page.css). Website Design: "Need more than a website?"; other services: "Want to combine services?".
+
+## Launch, referral offer, official header lockup (2026-12-04)
+
+- **LIVE:** main fast-forwarded to this branch (2adea68) and deployed to production. Main is production from now on.
+- **Prices:** SEO setup $199, ads Jumpstart $199 charged once for one platform or both.
+- **Referral (Srii):** footer card "Know a business that needs this? Earn 10%": 10% of the referred business's first project, paid once they have paid. Button → /contact?ref=1 (message pre-filled as a referral); email link kept.
+- **Header:** the logo kit's navbar lockup (`/brand/mgrtech-lockup-compact-horizontal-on-dark.svg`, 36px phones / 44px desktop) replaces the hand-built mark + text. The tagline sits under it, smaller and in mist, starting where the wordmark starts (20.1% across). The phone section bar and schema.org logo no longer use the old `logo-mark.png`.
+- **Service pages:** the floating "On this page" list hides while the footer is on screen.

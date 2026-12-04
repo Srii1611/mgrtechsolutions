@@ -23,8 +23,8 @@ export function buildLocalBusiness(): object {
     telephone: SITE.phone,
     email: SITE.email,
     description: SITE.tagline,
-    image: `${SITE.url}/brand/logo-mark.png`,
-    logo: `${SITE.url}/brand/logo-mark.png`,
+    image: `${SITE.url}/brand/mgrtech-mark-full-on-light.png`,
+    logo: `${SITE.url}/brand/mgrtech-mark-full-on-light.png`,
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Ashland',
@@ -73,7 +73,7 @@ export function buildArticle(post: {
       name: SITE.legalName,
       logo: {
         '@type': 'ImageObject',
-        url: `${SITE.url}/brand/logo-mark.png`,
+        url: `${SITE.url}/brand/mgrtech-mark-full-on-light.png`,
       },
     },
     mainEntityOfPage: {
