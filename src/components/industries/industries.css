@@ -200,9 +200,9 @@
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.1;
-  transition: transform 0.5s var(--ind-ease);
 }
-.ind-card:hover h2 { transform: translateX(4px); }
+.ind-card-name { display: inline-block; transition: transform 0.5s var(--ind-ease); }
+.ind-card:hover .ind-card-name { transform: translateX(4px); }
 .ind-card p { margin: 0; color: var(--color-mist); line-height: 1.55; }
 .ind-card .ind-btn-ghost { justify-self: start; margin-top: 0.25rem; }
 .ind-card:hover .ind-btn-ghost {
@@ -651,7 +651,7 @@
   }
   .ind-card:hover .ind-corner,
   .ind-card:hover .ind-corner .ind-ico,
-  .ind-card:hover h2,
+  .ind-card:hover .ind-card-name,
   .ind-card:hover .ind-btn-ghost .ind-ico,
   .ind-sub:hover,
   .ind-olink:hover,

@@ -122,7 +122,9 @@ export default function SerpCard({
 
       <h2>
         <Link href={href} className="ind-card-link">
-          {name}
+          {/* The hover nudge moves this span, never the h2 or the link: a transform there would
+              shrink the link's full-card ::after overlay to the title (taps on the card did nothing). */}
+          <span className="ind-card-name">{name}</span>
         </Link>
       </h2>
       <p>{text}</p>
