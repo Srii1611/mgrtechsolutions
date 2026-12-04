@@ -9,6 +9,7 @@ import { PRICES, money, perMonth, type PriceTier } from '@/data/prices';
  *  - "from" tiers are quoted on a call and never added to a total.
  *  - A store's Commerce care is a fixed monthly fee, so it is added even though
  *    the store build itself is quoted.
+ *  - The ads Jumpstart is charged once, for one platform or both.
  *  - Ad spend is paid to Google and Meta directly and is never included.
  *  - No bundle discount.
  */
@@ -46,7 +47,7 @@ export const GROUPS: readonly BuilderGroup[] = [
   {
     key: 'ads',
     title: 'Google & Meta ads',
-    meta: `Monthly · ${money(PRICES.ads.jumpstart)} Jumpstart per platform`,
+    meta: `Monthly · ${money(PRICES.ads.jumpstart)} Jumpstart once`,
     none: 'Not now',
     note: 'Ad spend is paid to Google and Meta directly. It is not in these totals.',
     tiers: PRICES.ads.tiers,
@@ -63,7 +64,7 @@ export const GROUPS: readonly BuilderGroup[] = [
   {
     key: 'store',
     title: 'Online store',
-    meta: 'Built on Medusa · quoted',
+    meta: 'Your platform or Medusa · quoted',
     none: 'No store',
     note: `Every store includes ${PRICES.commerce.care.name} at ${perMonth(PRICES.commerce.care.monthly ?? 0)}, which is added to the monthly total.`,
     tiers: PRICES.commerce.tiers,
@@ -98,7 +99,7 @@ export function costOf(key: GroupKey, t: PriceTier): Cost {
   if (t.from) return { up: 0, mo: 0, quoted: true };
   let up = t.oneTime ?? 0;
   if (key === 'seo') up += PRICES.seo.setup;
-  if (key === 'ads') up += PRICES.ads.jumpstart * (t.platforms ?? 1);
+  if (key === 'ads') up += PRICES.ads.jumpstart;
   return { up, mo: t.monthly ?? 0, quoted: false };
 }
 
@@ -112,7 +113,7 @@ export function optionPrice(key: GroupKey, t: PriceTier): string {
         : perMonth(t.monthly)
       : undefined;
   if (key === 'seo') return `${monthly} + ${money(PRICES.seo.setup)} setup`;
-  if (key === 'ads') return `${monthly} + ${money(PRICES.ads.jumpstart * (t.platforms ?? 1))} Jumpstart`;
+  if (key === 'ads') return `${monthly} + ${money(PRICES.ads.jumpstart)} Jumpstart`;
   if (key === 'store') return `${from}${money(t.oneTime ?? 0)} + ${perMonth(PRICES.commerce.care.monthly ?? 0)} care`;
   if (t.oneTime !== undefined && monthly) return `${from}${money(t.oneTime)} setup + ${monthly}`;
   if (t.oneTime !== undefined) return `${from}${money(t.oneTime)}`;

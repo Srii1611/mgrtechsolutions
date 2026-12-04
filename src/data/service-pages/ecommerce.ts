@@ -12,7 +12,7 @@ import type { ServicePageData } from '@/data/service-pages/types';
  *    list (discovery, design, build, products, payments, shipping and tax,
  *    SEO basics, training). No wording copied.
  *  - Platform names, store features, timeline and price shape are all
- *    proposals. Every line carries a CONFIRM note or sits under this one.
+ *    proposals. Confirmed by Srii on 2026-12-04.
  *  - Every price comes from src/data/prices.ts. Stores start at a quoted price and
  *    take about five weeks; Commerce care is required with every store.
  *  - No conversion or sales figures appear anywhere.
@@ -169,7 +169,7 @@ export const ECOMMERCE_PAGE: ServicePageData = {
           [1, 'Products and categories created'],
           [1, 'Photos, descriptions and prices added'],
           [1, 'Sizes, colors and other options set up'],
-          [1, 'Bulk upload for larger catalogs'], // CONFIRM
+          [1, 'Bulk upload for larger catalogs'],
         ],
       },
       {
@@ -191,7 +191,7 @@ export const ECOMMERCE_PAGE: ServicePageData = {
         items: [
           [1, 'Shipping rules and rates configured'],
           [1, 'Tax configured for where you sell'],
-          [1, 'Local pickup or delivery options, if you offer them'], // CONFIRM
+          [1, 'Local pickup or delivery options, if you offer them'],
           [1, 'Clear returns information'],
         ],
       },
@@ -224,7 +224,7 @@ export const ECOMMERCE_PAGE: ServicePageData = {
         icon: ICON.lock,
         read: { slug: 'how-to-test-website-speed', label: 'How to test how fast your site really is' },
         items: [
-          [1, 'Images compressed for fast loading'], // CONFIRM
+          [1, 'Images compressed for fast loading'],
           [1, 'SSL certificate (the padlock and https)'],
           [1, 'Hosting through the required Commerce care plan'],
           [1, 'Speed checked on a phone'],
@@ -334,7 +334,7 @@ export const ECOMMERCE_PAGE: ServicePageData = {
     after: { days: 'After launch', title: 'Support', text: 'Support for fixes after launch, and help as the catalog grows.', time: 'Call when you need us' },
     callout: {
       lead: 'The catalog sets the pace.',
-      text: 'Larger catalogs take longer. Delays usually come from late product lists, photos or account access, so sending those early is the best way to hold the schedule.', // CONFIRM
+      text: 'Larger catalogs take longer. Delays usually come from late product lists, photos or account access, so sending those early is the best way to hold the schedule.',
     },
   },
 
@@ -379,7 +379,7 @@ export const ECOMMERCE_PAGE: ServicePageData = {
       { label: 'Best for', cells: ['A small catalog and time to set it up', 'A set job with a set budget', 'Big catalogs and complex needs', 'A way to start selling quickly'], us: 'A local shop that wants a store it owns and that is set up for you' },
       { label: 'Your time', cells: ['A lot. You build and set it up', 'Depends on the person', 'More meetings and more people to brief', 'Listing and managing products'], us: 'Product list, photos and a few short reviews' },
       { label: 'Customers', cells: ['Yours', 'Yours', 'Yours', 'Shared with the marketplace'], us: 'Yours, with your own store and brand' },
-      { label: 'Fees', cells: ['Platform fees and payment fees', 'Depends on the platform', 'Depends on the platform', 'Fees on each sale'], us: 'Provider fees billed directly to you, no hidden markup' }, // CONFIRM
+      { label: 'Fees', cells: ['Platform fees and payment fees', 'Depends on the platform', 'Depends on the platform', 'Fees on each sale'], us: 'Provider fees billed directly to you, no hidden markup' },
       { label: 'Found on Google', cells: ['You do it yourself', 'Depends on the person', 'Usually offered, at extra cost', 'Mostly their search, not yours'], us: 'Product pages built to be found on their own' },
       { label: 'Cost', cells: ['Lowest upfront', 'Varies, and care is often extra', 'Highest', 'Low to start, fees on every sale'], us: `Store from ${money(PRICES.commerce.tiers[0].oneTime)}, plus ${perMonth(PRICES.commerce.care.monthly)} care` },
     ],
@@ -423,25 +423,25 @@ export const ECOMMERCE_PAGE: ServicePageData = {
         tab: 'Retail and e-commerce',
         title: 'Boutiques and local shops',
         text: 'Shops need to look as good online as they do in person. Photos and speed matter most.',
-        points: ['Product photography given room to do the work', 'Fast, simple pages on a phone', 'Local pickup or delivery options, if you offer them', 'Easy to add new arrivals'], // CONFIRM
+        points: ['Product photography given room to do the work', 'Fast, simple pages on a phone', 'Local pickup or delivery options, if you offer them', 'Easy to add new arrivals'],
       },
       {
         tab: 'Auto and motorsports',
         title: 'Repair shops and parts suppliers',
         text: 'Customers need the right part. Clear fit details and filters help them choose.',
-        points: ['Products organized by make and model', 'Clear fit and detail information', 'Photos from several angles', 'Stock levels tracked'], // CONFIRM
+        points: ['Products organized by make and model', 'Clear fit and detail information', 'Photos from several angles', 'Stock levels tracked'],
       },
       {
         tab: 'Trades and contractors',
         title: 'Supply and specialty products',
         text: 'Some trades sell materials or products alongside services. A store keeps that separate and simple.',
-        points: ['A shop page next to your services', 'Pickup or delivery for local orders', 'Quote requests for larger orders', 'Clear product and price details'], // CONFIRM
+        points: ['A shop page next to your services', 'Pickup or delivery for local orders', 'Quote requests for larger orders', 'Clear product and price details'],
       },
       {
         tab: 'Local services',
         title: 'Service businesses with products',
         text: 'Some service businesses also sell gift cards, kits or add-ons. A store makes that easy.',
-        points: ['Gift cards and packages', 'Simple checkout for add-ons', 'Order emails to you and the customer', 'Linked to your service pages'], // CONFIRM
+        points: ['Gift cards and packages', 'Simple checkout for add-ons', 'Order emails to you and the customer', 'Linked to your service pages'],
       },
     ],
   },
@@ -468,13 +468,13 @@ export const ECOMMERCE_PAGE: ServicePageData = {
     lede: "Can't find your question? Call and ask. You'll get a straight answer from the person who would build it.",
     items: [
       { q: 'How much does an online store cost?', a: `Store starts from ${money(PRICES.commerce.tiers[0].oneTime)} and Store Pro from ${money(PRICES.commerce.tiers[1].oneTime)}. The final number follows your catalog (products, options, shipping and tax), so it is quoted in writing after one call. Commerce care, ${perMonth(PRICES.commerce.care.monthly)}, is required with every store.`, read: { slug: 'how-much-does-a-contractor-website-cost', label: 'what a website really costs' } },
-      { q: 'Which platform do you use?', a: 'We choose the platform with you, based on how many products you have and how you sell. We explain the choice in plain English before you commit.' }, // CONFIRM
+      { q: 'Which platform do you use?', a: 'If you have a platform in mind, we build on it. If you leave it to us, we choose based on what you need, usually Medusa, and explain the choice in plain English before you commit.' },
       { q: 'Do I own the store?', a: 'Yes. The store, the domain and the payment accounts are in your name, and the content and products are yours.' },
       { q: 'Who gets the money from sales?', a: 'You do. Payments go straight to your own payment account.' },
       { q: 'How long does it take?', a: `A store takes ${LAUNCH.custom}. We aim to show you a working preview early, and your quote gives the dates.` },
-      { q: 'Can you move my products from another store?', a: 'Often, yes. We check what you have and tell you what can be moved before you start.' }, // CONFIRM
+      { q: 'Can you move my products from another store?', a: 'Often, yes. We check what you have and tell you what can be moved before you start.' },
       { q: 'Will my products show on Google?', a: 'Each product page is set up so Google can understand it. Rankings build over time, and nobody can promise a position.' },
-      { q: 'Do I have to write the product descriptions?', a: 'You send us what you know and we help turn it into clear descriptions. You review them before launch.' }, // CONFIRM
+      { q: 'Do I have to write the product descriptions?', a: 'You send us what you know and we help turn it into clear descriptions. You review them before launch.' },
       { q: 'Can I add products myself later?', a: 'Yes. We show you how, and we are a call away if you get stuck.' },
       { q: 'Are there ongoing costs?', a: `Commerce care is ${perMonth(PRICES.commerce.care.monthly)} and is required with every store. Hosting is part of the care plans. Payment processing fees are billed by the processor, and we list them in writing before you start.` },
       { q: 'Do you only work with MetroWest businesses?', a: "MetroWest Massachusetts is home, and where most clients are. If you're outside the area and the fit is right, call and we'll talk." },

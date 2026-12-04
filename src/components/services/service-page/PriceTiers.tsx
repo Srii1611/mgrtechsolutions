@@ -28,7 +28,7 @@ function groupNote(service: ServiceKey): string | null {
   }
   if (service === 'seo') return `Every plan starts with a one-time ${money(PRICES.seo.setup)} setup.`;
   if (service === 'ads')
-    return `Each platform starts with a one-time ${money(PRICES.ads.jumpstart)} Jumpstart. Ad spend is always paid to Google and Meta directly.`;
+    return `Ads start with one ${money(PRICES.ads.jumpstart)} Jumpstart, whether you run one platform or both. Ad spend is always paid to Google and Meta directly.`;
   return null;
 }
 

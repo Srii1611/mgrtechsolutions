@@ -8,10 +8,8 @@
  *  - Never add a crossed-out price or a "% off".
  *  - `from: true` means the number is a starting point, not a fixed price. Such
  *    tiers are shown as "from $X".
- *  - `includes` holds only facts stated by the owner for now. TODO(Srii): replace
- *    these short lists with the descriptions from his pricing proposal.
- *  - ASSUMPTION to confirm with Srii: Ads Jumpstart is per platform, so the
- *    "Both platforms" tier adds two Jumpstarts.
+ *  - `includes` holds only facts stated by the owner.
+ *  - The ads Jumpstart is charged once, whether one platform or both (Srii, 2026-12-04).
  *
  * A test (src/data/prices.test.ts) fails if a "$" followed by digits appears
  * anywhere in app/ or src/ outside this file.
@@ -37,7 +35,7 @@ export interface PriceTier {
   revisions?: string;
   /** How long it takes. */
   launch?: string;
-  /** Ad platforms covered, so the Jumpstart is charged once per platform. */
+  /** Ad platforms covered. */
   platforms?: number;
   /** Extra line shown with the price (deposit terms, who it is for). */
   note?: string;
@@ -100,7 +98,7 @@ export const PRICES = {
     label: 'Local SEO',
     billing: 'monthly',
     /** One-time setup, added once when any SEO plan is chosen. */
-    setup: 399,
+    setup: 199,
     tiers: [
       { id: 'map-pack', name: 'Map Pack', monthly: 249, includes: ['Billed monthly', 'One-time setup applies'] },
       { id: 'local-growth', name: 'Local Growth', monthly: 499, featured: true, includes: ['Billed monthly', 'One-time setup applies'] },
@@ -110,11 +108,11 @@ export const PRICES = {
   ads: {
     label: 'Ads management',
     billing: 'monthly',
-    /** One-time Jumpstart, per platform. Ad spend is always paid separately. */
-    jumpstart: 375,
+    /** One-time Jumpstart, once for one platform or both. Ad spend is always paid separately. */
+    jumpstart: 199,
     tiers: [
       { id: 'one-platform', name: 'One platform', monthly: 299, platforms: 1, includes: ['Ad spend is extra', 'Jumpstart (one-time) applies'] },
-      { id: 'both-platforms', name: 'Both platforms (Google + Meta)', monthly: 599, platforms: 2, includes: ['Ad spend is extra', 'Jumpstart (one-time) applies, per platform'] },
+      { id: 'both-platforms', name: 'Both platforms (Google + Meta)', monthly: 599, platforms: 2, includes: ['Ad spend is extra', 'One Jumpstart (one-time) covers both'] },
     ],
   },
   social: {
@@ -139,8 +137,8 @@ export const PRICES = {
     label: 'E-commerce',
     billing: 'one-time + monthly',
     tiers: [
-      { id: 'store', name: 'Store', oneTime: 1500, from: true, includes: ['Built on Medusa', `Takes ${LAUNCH.custom}`], launch: LAUNCH.custom },
-      { id: 'store-pro', name: 'Store Pro', oneTime: 4999, from: true, includes: ['Built on Medusa', `Takes ${LAUNCH.custom}`], launch: LAUNCH.custom },
+      { id: 'store', name: 'Store', oneTime: 1500, from: true, includes: ['Your platform, or Medusa if you leave it to us', `Takes ${LAUNCH.custom}`], launch: LAUNCH.custom },
+      { id: 'store-pro', name: 'Store Pro', oneTime: 4999, from: true, includes: ['Your platform, or Medusa if you leave it to us', `Takes ${LAUNCH.custom}`], launch: LAUNCH.custom },
     ],
     /** Required with every store. */
     care: { id: 'commerce-care', name: 'Commerce care', monthly: 149, includes: ['Required with a store'] },

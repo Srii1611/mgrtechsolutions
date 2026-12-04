@@ -4,15 +4,15 @@ import { STARTER, TRADE_PACKAGES } from '@/data/packages';
 import { INDUSTRIES } from '@/data/industries';
 
 describe('package totals', () => {
-  // Figures Srii approved on 2026-12-04 (current prices.ts).
+  // Approved packages at the Dec 4 2026 prices ($199 SEO setup, one $199 ads Jumpstart).
   const approved: Record<string, [number, number]> = {
-    plumbing: [1597, 407],
-    hvac: [1597, 407],
-    electricians: [1398, 328],
-    roofing: [1773, 877],
-    contractors: [1398, 578],
+    plumbing: [1397, 407],
+    hvac: [1397, 407],
+    electricians: [1198, 328],
+    roofing: [1397, 877],
+    contractors: [1198, 578],
     landscaping: [999, 578],
-    'auto-repair': [1597, 407],
+    'auto-repair': [1397, 407],
     retail: [0, 648],
   };
 
@@ -35,8 +35,9 @@ describe('package totals', () => {
     expect(t.quoted.map((l) => l.name)).toEqual(['Rebuild / Custom', 'Custom n8n workflows']);
   });
 
-  it('charges the ads Jumpstart once per platform', () => {
-    expect(totals({ ads: 'both-platforms' }).upfront).toBe(750);
+  it('charges one ads Jumpstart for one platform or both', () => {
+    expect(totals({ ads: 'one-platform' }).upfront).toBe(199);
+    expect(totals({ ads: 'both-platforms' }).upfront).toBe(199);
   });
 
   it('is empty with nothing picked', () => {

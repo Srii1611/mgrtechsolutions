@@ -13,9 +13,8 @@ import type { ServicePageData } from '@/data/service-pages/types';
  * OPEN for Srii before treating as final:
  *  - Every price comes from src/data/prices.ts. Social media is priced on its own,
  *    separate from SEO.
- *  - TODO(Srii): post counts and shoots per tier below come from the old package
- *    sheet; confirm they still match the new tiers.
- *  - Lines marked CONFIRM are not stated on the live site or in the repo.
+ *  - Post counts and shoots per tier confirmed by Srii, 2026-12-04.
+ *  - All claims on this page were confirmed by Srii on 2026-12-04.
  *  - The internal upsell notes in social-packages.ts are deliberately NOT on
  *    this page.
  *  - Tiers are for service trades. E-commerce and retail are scoped
@@ -140,7 +139,7 @@ export const SOCIAL_PAGE: ServicePageData = {
           'Captions written for every post',
           'Scheduling and publishing handled',
           'A content calendar planned ahead',
-          'You approve anything you want to see first', // CONFIRM
+          'You approve anything you want to see first',
         ],
       },
       {
@@ -231,7 +230,7 @@ export const SOCIAL_PAGE: ServicePageData = {
         items: [
           [1, 'Posts scheduled in advance'],
           [1, 'Published on the right platforms'],
-          [1, 'Timing chosen to fit when your customers are online'], // CONFIRM
+          [1, 'Timing chosen to fit when your customers are online'],
           [1, 'Page profile kept tidy'],
         ],
       },
@@ -255,7 +254,7 @@ export const SOCIAL_PAGE: ServicePageData = {
         items: [
           [1, 'Happy customers featured with their permission'],
           [1, 'Review requests built into your routine'],
-          [1, 'Review replies drafted for you'], // CONFIRM
+          [1, 'Review replies drafted for you'],
           [1, 'Reviews shared as posts'],
         ],
       },
@@ -336,7 +335,7 @@ export const SOCIAL_PAGE: ServicePageData = {
         items: [
           'Billed monthly, shown openly. No mystery subscriptions',
           `Anything outside the tier is quoted first, at ${HOURLY_LINE}, never folded in quietly`,
-          'Notice terms confirmed in writing before you start', // CONFIRM
+          'Notice terms confirmed in writing before you start',
         ],
       },
     ],
@@ -360,7 +359,7 @@ export const SOCIAL_PAGE: ServicePageData = {
     after: { days: 'Every month', title: 'The cycle repeats', text: 'Shoot, create, schedule, post and reply, with a short summary each month.', time: 'Month to month' },
     callout: {
       lead: 'The first month is the longest.',
-      text: 'Timing depends on when we can get on site and when we have access to your pages. The earlier we get photos and logins, the sooner posting starts.', // CONFIRM
+      text: 'Timing depends on when we can get on site and when we have access to your pages. The earlier we get photos and logins, the sooner posting starts.',
     },
   },
 
@@ -462,7 +461,7 @@ export const SOCIAL_PAGE: ServicePageData = {
         tab: 'Retail and e-commerce',
         title: 'Boutiques and local shops',
         text: 'Shops sell on how things look. Retail is scoped to your catalog size and posting volume.',
-        points: ['New arrivals and featured products', 'Behind the counter and in the shop', 'Seasonal displays', 'Customer favourites'], // CONFIRM
+        points: ['New arrivals and featured products', 'Behind the counter and in the shop', 'Seasonal displays', 'Customer favourites'],
       },
       {
         tab: 'Local services',
@@ -488,11 +487,11 @@ export const SOCIAL_PAGE: ServicePageData = {
       { q: 'Do I have to do anything?', a: 'Very little. We ask for one call, access to your pages, and a heads-up about when and where jobs are happening. We do the shooting, writing and posting.' },
       { q: 'Do you really come to my job sites?', a: 'Yes. On-site shoots are part of every tier, scheduled around your jobs. We ask permission before showing customers or homes.' },
       { q: 'How many posts will I get?', a: 'Basic is 12 posts a month, Standard 20 and Growth 28. Each tier shows how many are videos and how many are images.' },
-      { q: 'Which platforms do you post to?', a: 'We choose platforms with you based on where your customers look. Details are confirmed in your quote.' }, // CONFIRM
+      { q: 'Which platforms do you post to?', a: 'We choose platforms with you based on where your customers look. Details are confirmed in your quote.' },
       { q: 'Will you answer comments and messages?', a: 'Yes. Community management is included in every tier, and we pass on questions that need your answer.' },
       { q: 'Do you run paid ads?', a: 'Not as part of this service. Paid ads are handled by our Google Ads and Meta Ads service.' },
-      { q: 'Who owns the content?', a: 'You do. The photos, videos and pages belong to your business.' }, // CONFIRM
-      { q: 'Can I approve posts first?', a: 'Yes. You can look the plan over before anything goes out.' }, // CONFIRM
+      { q: 'Who owns the content?', a: 'You do. The photos, videos and pages belong to your business.' },
+      { q: 'Can I approve posts first?', a: 'Yes, if you want to. You can look the plan over before anything goes out, or leave it to us.' },
       { q: 'What if I am a shop or online store?', a: 'Retail and e-commerce are scoped to your catalog size and posting volume, so call and we will quote it properly.' },
       { q: 'Do you only work with MetroWest businesses?', a: "MetroWest Massachusetts is home, and where most clients are. If you're outside the area and the fit is right, call and we'll talk." },
     ],

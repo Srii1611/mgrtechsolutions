@@ -14,7 +14,7 @@ import type { ServicePageData } from '@/data/service-pages/types';
  * OPEN for Srii before treating as final:
  *  - There are no prices in the repo for this service. The page shows one
  *    "quoted on the call" card. Prices now come from src/data/prices.ts.
- *  - Lines marked CONFIRM go beyond the live site's list.
+ *  - All claims on this page were confirmed by Srii on 2026-12-04.
  *  - No recovery-rate or response-time statistics appear. Vendor claims such
  *    as "recovers 25 to 45 percent of missed calls" are unverified and left out.
  *    Statistics already sourced in src/data/home.ts are not repeated here
@@ -161,7 +161,7 @@ export const AI_AUTOMATION_PAGE: ServicePageData = {
         points: [
           'One log for calls and inquiries',
           'Plain-English lead summaries',
-          'Accounts set up in your name', // CONFIRM
+          'Accounts set up in your name',
           'No hidden recurring fees',
         ],
       },
@@ -254,7 +254,7 @@ export const AI_AUTOMATION_PAGE: ServicePageData = {
         items: [
           [1, 'A short summary of every new lead'],
           [1, 'Sent to you as a text or email'],
-          [1, 'Flags urgent or high-value requests'], // CONFIRM
+          [1, 'Flags urgent or high-value requests'],
           [1, 'A weekly view of what came in'],
         ],
       },
@@ -332,7 +332,7 @@ export const AI_AUTOMATION_PAGE: ServicePageData = {
         text: 'We keep these separate so you always know what you are paying for.',
         kind: 'x',
         items: [
-          'Phone, text and software fees billed by the provider', // CONFIRM
+          'Phone, text and software fees billed by the provider',
           'A website build, priced separately',
           'Ads and marketing to bring in more leads',
         ],
@@ -369,7 +369,7 @@ export const AI_AUTOMATION_PAGE: ServicePageData = {
     after: { days: 'Any time', title: 'Add or change', text: 'Add new automations or change messages whenever your business changes.', time: 'Quoted before work starts' },
     callout: {
       lead: 'Timing depends on your phone and forms.',
-      text: 'Setup is usually quick once we have access to your phone line and forms. The scope of the project and any software we connect to change how long it takes.', // CONFIRM
+      text: 'Setup is usually quick once we have access to your phone line and forms. The scope of the project and any software we connect to change how long it takes.',
     },
   },
 
@@ -465,13 +465,13 @@ export const AI_AUTOMATION_PAGE: ServicePageData = {
         tab: 'Auto and motorsports',
         title: 'Repair shops and parts suppliers',
         text: 'Customers call to ask about a job or a part. A fast reply keeps them from calling the next shop.',
-        points: ['Text back after missed calls', 'Instant reply to estimate requests', 'Questions about make, model and job collected up front', 'Pickup and drop-off reminders'], // CONFIRM
+        points: ['Text back after missed calls', 'Instant reply to estimate requests', 'Questions about make, model and job collected up front', 'Pickup and drop-off reminders'],
       },
       {
         tab: 'Retail and e-commerce',
         title: 'Boutiques and local shops',
         text: 'Shoppers ask about stock, hours and orders. Quick answers keep them from going elsewhere.',
-        points: ['Instant reply to product questions', 'Hours and location texted on request', 'Order updates', 'Back in stock messages'], // CONFIRM
+        points: ['Instant reply to product questions', 'Hours and location texted on request', 'Order updates', 'Back in stock messages'],
       },
       {
         tab: 'Local services',
@@ -499,9 +499,9 @@ export const AI_AUTOMATION_PAGE: ServicePageData = {
       { q: 'Is it a robot that talks to my customers?', a: 'It asks a few simple questions and passes the lead to you. It never promises prices or times you have not approved.' },
       { q: 'Can I change the messages?', a: 'Yes. You approve the wording first, and you can ask for changes any time.' },
       { q: 'Does it send too many follow-ups?', a: 'No. There is a limit on messages, and follow-up stops the moment the customer replies.' },
-      { q: 'Do I keep control of my phone number and accounts?', a: 'Yes. We set things up in your name wherever the provider allows.' }, // CONFIRM
+      { q: 'Do I keep control of my phone number and accounts?', a: 'Yes. We set things up in your name wherever the provider allows.' },
       { q: 'Do I need a new website?', a: 'Not always. Forms on your current site can often be connected. If your site blocks it, we tell you.' },
-      { q: 'Will it work with software I already use?', a: 'Often, yes. We check what you use and say what can be connected before you start.' }, // CONFIRM
+      { q: 'Will it work with software I already use?', a: 'Often, yes. We check what you use and say what can be connected before you start.' },
       { q: 'Can you guarantee more booked jobs?', a: 'No. We guarantee that leads get a quick reply and a follow-up. Whether they book depends on your price, your work and your callback.' },
       { q: 'Do you only work with MetroWest businesses?', a: "MetroWest Massachusetts is home, and where most clients are. If you're outside the area and the fit is right, call and we'll talk." },
     ],

@@ -4,10 +4,8 @@
  * Rebuild-Custom, plus Care plans. A standard build is 15 days.
  *
  * OPEN for Srii before treating as final:
- *  - TODO(Srii): the package details in the Included section come from the old
- *    Starter / Standard / Custom sheet; replace with his new descriptions.
- *  - Items marked CONFIRM are standard web-design deliverables that are not
- *    on the live site's own tier lists.
+ *  - Included-section package details confirmed by Srii, 2026-12-04.
+ *  - All claims on this page were confirmed by Srii on 2026-12-04.
  *  - The statistic in PROBLEMS[1] is Google/SOASTA (2017) via Think with Google.
  */
 
@@ -141,7 +139,7 @@ export const WD_COMMITMENTS = {
       points: [
         'A layout planned around getting the call',
         'Your logo, colors and real job photos',
-        'Hand-written code, with no page-builder add-ons slowing it down', // CONFIRM
+        'Hand-written code, with no page-builder add-ons slowing it down',
         'Pages written for your trade and towns',
       ],
     },
@@ -152,7 +150,7 @@ export const WD_COMMITMENTS = {
       points: [
         'One 60-minute call, then we take it from there',
         'No sales rep, project manager and developer chain',
-        'No ticket system for changes after launch', // CONFIRM
+        'No ticket system for changes after launch',
         'Direct phone and email access',
       ],
     },
@@ -259,12 +257,12 @@ export const WD_INCLUDED = {
       read: { slug: 'how-to-test-website-speed', label: 'Website speed in plain English' },
       icon: 'M12 21h24v19H12zM17 21v-6a7 7 0 0 1 14 0v6M24 29v5',
       items: [
-        [1, 'Lean, hand-written code with no heavy page-builder add-ons'], // CONFIRM
-        [1, 'Images compressed and sized for fast loading'], // CONFIRM
+        [1, 'Lean, hand-written code with no heavy page-builder add-ons'],
+        [1, 'Images compressed and sized for fast loading'],
         [1, 'SSL certificate (the padlock and https in the browser)'],
         [1, 'Hosting through any Care plan'],
         [1, 'Domain connected, in your name'],
-        [1, "Page speed checked against Google's Core Web Vitals (its page experience measures)"], // CONFIRM
+        [1, "Page speed checked against Google's Core Web Vitals (its page experience measures)"],
       ],
     },
     {
@@ -300,9 +298,9 @@ export const WD_INCLUDED = {
       read: { slug: 'how-to-audit-your-website', label: 'How to audit your website' },
       icon: 'M12 6h18l8 8v28H12zM30 6v8h8M18 24h14M18 31h14',
       items: [
-        [1, 'Full audit of your current site'], // CONFIRM
+        [1, 'Full audit of your current site'],
         [1, 'Keep and rewrite the content that works'],
-        [1, 'Old page addresses redirected to protect the search rankings you have earned'], // CONFIRM
+        [1, 'Old page addresses redirected to protect the search rankings you have earned'],
         [1, 'New build on the same standards as a new site'],
       ],
     },
@@ -524,7 +522,7 @@ export const WD_INDUSTRIES = {
       tab: 'Retail and e-commerce',
       title: 'Boutiques and local shops',
       text: 'Shops that need to look as good online as they do in person. Photos and speed matter most.',
-      points: ['Product photography given room to do the work', 'Fast, simple pages on a phone', 'Local pickup or delivery options, if you offer them'], // CONFIRM
+      points: ['Product photography given room to do the work', 'Fast, simple pages on a phone', 'Local pickup or delivery options, if you offer them'],
     },
     {
       tab: 'Local services',

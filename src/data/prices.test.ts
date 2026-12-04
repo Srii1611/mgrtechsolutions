@@ -53,9 +53,9 @@ describe('prices.ts', () => {
     expect(tierOf('website', 'custom')).toMatchObject({ oneTime: 1500, from: true });
     expect(PRICES.depositPercent).toBe(30);
     expect(TIERS.care.map((t) => t.monthly)).toEqual([79, 149, 299]);
-    expect(PRICES.seo.setup).toBe(399);
+    expect(PRICES.seo.setup).toBe(199);
     expect(TIERS.seo.map((t) => t.monthly)).toEqual([249, 499, 999]);
-    expect(PRICES.ads.jumpstart).toBe(375);
+    expect(PRICES.ads.jumpstart).toBe(199);
     expect(TIERS.ads.map((t) => t.monthly)).toEqual([299, 599]);
     expect(TIERS.social.map((t) => t.monthly)).toEqual([499, 899, 1499]);
     expect(TIERS.ai.map((t) => [t.oneTime, t.monthly])).toEqual([[199, 79], [599, 149], [1199, 149]]);

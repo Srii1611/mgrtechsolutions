@@ -12,7 +12,7 @@ import type { ServicePageData } from '@/data/service-pages/types';
  * OPEN for Srii before treating as final:
  *  - Every price comes from src/data/prices.ts. SEO is priced on its own, never bundled
  *    with social media or ads.
- *  - Lines marked CONFIRM are not stated on the live site's SEO section.
+ *  - All claims on this page were confirmed by Srii on 2026-12-04.
  *  - The timeline phases follow our own blog post "how long does SEO take"
  *    and are not a promise. No ranking or call numbers appear anywhere.
  *  - Two FAQ answers were left out of seo-packages.ts on purpose and are
@@ -34,7 +34,7 @@ export const SEO_PAGE: ServicePageData = {
     facts: [
       { title: 'Monthly service', text: 'Work happens every month, not once.' },
       { title: 'Plain-English report', text: 'You see what moved and what we did.' },
-      { title: 'Your accounts', text: 'Google listing and analytics stay in your name.' }, // CONFIRM
+      { title: 'Your accounts', text: 'Google listing and analytics stay in your name.' },
       { title: 'No rank promises', text: 'Nobody can honestly guarantee a position.' },
     ],
   },
@@ -144,8 +144,8 @@ export const SEO_PAGE: ServicePageData = {
         title: 'Your accounts stay yours',
         text: 'The listing, the analytics and the content belong to your business, so nothing is held back if you leave.',
         points: [
-          'Google Business Profile owned by you', // CONFIRM
-          'Analytics set up in your account', // CONFIRM
+          'Google Business Profile owned by you',
+          'Analytics set up in your account',
           'Articles and pages are yours to keep',
           'No lock-in to one of our tools',
         ],
@@ -259,7 +259,7 @@ export const SEO_PAGE: ServicePageData = {
           [1, 'Pages that say plainly what you do, where, and for whom'],
           [1, 'Questions and answers structured for AI to read'],
           [1, 'Consistent business details across the web'],
-          [1, 'Tracking of how AI tools describe you'], // CONFIRM
+          [1, 'Tracking of how AI tools describe you'],
         ],
       },
       {
@@ -350,7 +350,7 @@ export const SEO_PAGE: ServicePageData = {
           `A one-time ${money(PRICES.seo.setup)} setup, then billed monthly`,
           'No mystery subscriptions. Every monthly fee is shown here',
           `Work outside the plan is always quoted first, at ${HOURLY_LINE}`,
-          'Cancel with notice, no long contract', // CONFIRM
+          'Cancel with notice, no long contract',
         ],
       },
     ],
@@ -476,7 +476,7 @@ export const SEO_PAGE: ServicePageData = {
         tab: 'Retail and e-commerce',
         title: 'Boutiques and local shops',
         text: 'Shops need to be found nearby and online. Product detail and local signals both count.',
-        points: ['Product and category pages written for search', 'A local listing that shows opening hours and stock', 'Photos that match what people search for', 'Local pickup or delivery details, if you offer them'], // CONFIRM
+        points: ['Product and category pages written for search', 'A local listing that shows opening hours and stock', 'Photos that match what people search for', 'Local pickup or delivery details, if you offer them'],
       },
       {
         tab: 'Local services',
@@ -501,12 +501,12 @@ export const SEO_PAGE: ServicePageData = {
       { q: 'How much does SEO cost?', a: `There are three monthly plans, ${perMonth(PRICES.seo.tiers[0].monthly)}, ${perMonth(PRICES.seo.tiers[1].monthly)} and ${perMonth(PRICES.seo.tiers[2].monthly)}, plus a one-time ${money(PRICES.seo.setup)} setup. They are priced openly on this page, and SEO is separate from social media and ads.`, read: { slug: 'digital-marketing-budget', label: 'how to set a marketing budget' } },
       { q: 'How long until I see results?', a: 'Local SEO usually shows first signs in months three and four, with real movement later in the first year. Nobody can promise a date, and anyone who does is selling something.', read: { slug: 'how-long-does-seo-take', label: 'the honest SEO timeline' } },
       { q: 'What do you need from me?', a: 'One call about your business, logins to anything that already exists (your Google listing, your site, analytics), and photos of recent jobs. We handle the rest and send you drafts to approve.' },
-      { q: 'Do I own my Google listing and accounts?', a: 'Yes. Your listing, analytics and content belong to your business. If you ever leave, they go with you.' }, // CONFIRM
+      { q: 'Do I own my Google listing and accounts?', a: 'Yes. Your listing, analytics and content belong to your business. If you ever leave, they go with you.' },
       { q: 'Do I need a new website first?', a: 'Not always. We audit what you have. If the site blocks results, we tell you and quote the fix separately.' },
       { q: 'Will you guarantee a ranking?', a: 'No. Rankings depend on your market, your competitors and Google. We guarantee the work, and we report on it every month.' },
       { q: 'Is social media or ad management included?', a: 'No. Local SEO, ads management and social media are separate services with their own plans, and you can add any of them. Ad spend is always separate and goes directly to Google and Meta.' },
       { q: 'Do you write the articles?', a: 'Yes. We plan, write and publish them, and you review each one before it goes live.' },
-      { q: 'Is there a long contract?', a: 'Plans are billed monthly. Notice terms are confirmed in writing before you start.' }, // CONFIRM
+      { q: 'Is there a long contract?', a: 'Plans are billed monthly. Notice terms are confirmed in writing before you start.' },
       { q: 'Will AI tools like ChatGPT mention my business?', a: 'We cannot control what they say. We make your pages, listing and reviews clear so they have good information to use.', read: { slug: 'how-chatgpt-finds-businesses', label: 'how AI tools find businesses' } },
       { q: 'Do you only work with MetroWest businesses?', a: "MetroWest Massachusetts is home, and where most clients are. If you're outside the area and the fit is right, call and we'll talk." },
     ],

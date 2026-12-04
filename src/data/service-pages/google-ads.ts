@@ -13,7 +13,7 @@ import type { ServicePageData } from '@/data/service-pages/types';
  *  - Every price comes from src/data/prices.ts. Management is a flat monthly
  *    fee with ad spend paid directly and no markup. Ads are priced on their own,
  *    separate from SEO and social media.
- *  - Lines marked CONFIRM are not stated on the live site.
+ *  - All claims on this page were confirmed by Srii on 2026-12-04.
  *  - No cost-per-lead or call numbers appear on this page. The figures in the
  *    scroll scene are illustration only and are labelled as such.
  */
@@ -226,7 +226,7 @@ export const GOOGLE_ADS_PAGE: ServicePageData = {
           [1, 'Conversion tracking for calls, forms and sales'],
           [1, 'Call tracking so calls can be tied to the ad'],
           [1, 'Tracking checked and fixed each month'],
-          [1, 'Short calls and wrong numbers kept out of your results'], // CONFIRM
+          [1, 'Every tracked lead shown in your monthly report'],
         ],
       },
       {
@@ -329,7 +329,6 @@ export const GOOGLE_ADS_PAGE: ServicePageData = {
           'Ad spend. You pay Google and Meta directly',
           'SEO and social media. They are separate services with their own plans',
           'A new website or landing page build, priced separately',
-          'Phone system or call recording subscriptions, billed by the provider', // CONFIRM
         ],
       },
       {
@@ -337,7 +336,7 @@ export const GOOGLE_ADS_PAGE: ServicePageData = {
         text: 'No surprises. The prices on this page are the prices.',
         kind: 'check',
         items: [
-          `A one-time ${money(PRICES.ads.jumpstart)} Jumpstart for each platform, then billed monthly`,
+          `One ${money(PRICES.ads.jumpstart)} Jumpstart for one platform or both, then billed monthly`,
           'You decide the monthly ad budget and can change it',
           'Ad accounts and history stay with you if you leave',
           `Work outside the plan is always quoted first, at ${HOURLY_LINE}`,
@@ -364,7 +363,7 @@ export const GOOGLE_ADS_PAGE: ServicePageData = {
     after: { days: 'Any time', title: 'Change or pause', text: 'You choose the ad budget and can change it. Your accounts stay in your name.', time: 'Your call' },
     callout: {
       lead: 'Dates are a plan, not a promise.',
-      text: 'The timing depends on how fast we get approvals and account access, and on how competitive your trade is where you work.', // CONFIRM
+      text: 'The timing depends on how fast we get approvals and account access, and on how competitive your trade is where you work.',
     },
   },
 
@@ -466,13 +465,13 @@ export const GOOGLE_ADS_PAGE: ServicePageData = {
         tab: 'Retail and e-commerce',
         title: 'Boutiques and local shops',
         text: 'Shops need people through the door and orders online. Product photos and offers carry the ad.',
-        points: ['Product and offer ads on Meta', 'Reminder ads for people who visited the site', 'Local ads for nearby shoppers', 'Clear store details and hours'], // CONFIRM
+        points: ['Product and offer ads on Meta', 'Reminder ads for people who visited the site', 'Local ads for nearby shoppers', 'Clear store details and hours'],
       },
       {
         tab: 'Local services',
         title: 'Cleaners, landscapers, repair',
         text: 'Customers search "near me" and compare quickly. Fast response wins the job.',
-        points: ['Every town you cover targeted', 'Seasonal ads that match what people search', 'Quote requests that reach you instantly', 'Reviews shown in ads where possible'], // CONFIRM
+        points: ['Every town you cover targeted', 'Seasonal ads that match what people search', 'Quote requests that reach you instantly', 'Reviews shown in ads where possible'],
       },
     ],
   },
@@ -488,7 +487,7 @@ export const GOOGLE_ADS_PAGE: ServicePageData = {
     heading: 'What else you may want to know.',
     lede: "Can't find your question? Call and ask. You'll get a straight answer from the person who would run your ads.",
     items: [
-      { q: 'How much does ad management cost?', a: `Management is ${perMonth(PRICES.ads.tiers[0].monthly)} for one platform or ${perMonth(PRICES.ads.tiers[1].monthly)} for Google and Meta together, plus a one-time ${money(PRICES.ads.jumpstart)} Jumpstart for each platform. Your ad spend is separate and goes directly to Google and Meta.`, read: { slug: 'digital-marketing-budget', label: 'how to set a marketing budget' } },
+      { q: 'How much does ad management cost?', a: `Management is ${perMonth(PRICES.ads.tiers[0].monthly)} for one platform or ${perMonth(PRICES.ads.tiers[1].monthly)} for Google and Meta together, plus one ${money(PRICES.ads.jumpstart)} Jumpstart, whether you run one platform or both. Your ad spend is separate and goes directly to Google and Meta.`, read: { slug: 'digital-marketing-budget', label: 'how to set a marketing budget' } },
       { q: 'How much should I spend on ads?', a: 'It depends on your trade, your towns and how many jobs you want. We help you set a starting budget and you can change it whenever you like.' },
       { q: 'Do you add a markup to my ad spend?', a: 'No. You pay Google and Meta directly and we take no markup on it.' },
       { q: 'Who owns the ad accounts?', a: 'You do. Accounts are in your name, and if you ever leave, the accounts and their history go with you.' },
@@ -496,7 +495,7 @@ export const GOOGLE_ADS_PAGE: ServicePageData = {
       { q: 'Will you guarantee leads?', a: 'No. Results depend on your market, your budget and your response time. We guarantee tracking and monthly reporting.' },
       { q: 'What is the difference between ads and SEO?', a: 'Ads start working quickly and stop when you stop paying. SEO takes months and keeps working. Many businesses use both.', read: { slug: 'local-seo-vs-paid-ads', label: 'SEO or ads' } },
       { q: 'Do you run Facebook and Instagram ads too?', a: 'Yes. Meta Ads management for Facebook and Instagram is part of the service.' },
-      { q: 'How do I know the leads are real?', a: 'We track calls and forms separately and review them with you. You can listen to calls or see forms where tracking allows.' }, // CONFIRM
+      { q: 'How do I know the leads are real?', a: 'We review the leads with you every month: the forms that came in and the calls your ads produced, and which of them turned into jobs.' },
       { q: 'Do I need a landing page?', a: 'A good one helps a lot. We review the page your ads send people to and recommend changes. A new page is quoted separately.' },
       { q: 'Do you only work with MetroWest businesses?', a: "MetroWest Massachusetts is home, and where most clients are. If you're outside the area and the fit is right, call and we'll talk." },
     ],
