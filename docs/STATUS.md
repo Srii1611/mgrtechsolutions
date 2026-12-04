@@ -38,6 +38,17 @@ clean, 146 static/SSG pages.
 
 ---
 
+## Changed on 2026-12-04 (one header colour)
+
+The header bar is forest-950 on every page. The home-only black override
+(`data-header-tone="ink"` + its `body:has()` rule in globals.css) is gone, and
+the home hero background moved from black (`ink-950`) to `forest-950` so the
+bar blends into it like every other dark hero. Only the link pill is black.
+`/blog` is the one page whose hero is cream, so its bar reads as a dark strip
+there (unchanged by this; decide separately if it matters).
+
+---
+
 ## Changed on 2026-12-04 (FAQ rebuilt)
 
 **FAQ (`/faq`):** rebuilt from the approved prototype

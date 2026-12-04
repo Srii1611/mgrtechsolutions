@@ -5,11 +5,11 @@ import { SITE } from '@/data/site';
 import WireframeBall from '@/components/motion/WireframeBall';
 import StrokeText from '@/components/motion/StrokeText';
 
-/** SECTION 01 — Hero (dark). Full-bleed on true black: wireframe-ball canvas,
+/** SECTION 01 — Hero (dark). Full-bleed on forest-950 (the header colour on every page): wireframe-ball canvas,
  *  radial accent glow, in that paint order. */
 export default function Hero() {
   return (
-    <section data-header-tone="ink" className="on-dark relative flex min-h-[calc(100dvh-5rem)] items-center overflow-hidden bg-ink-950">
+    <section className="on-dark relative flex min-h-[calc(100dvh-5rem)] items-center overflow-hidden bg-forest-950">
       <WireframeBall />
 
       <div
