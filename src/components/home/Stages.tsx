@@ -23,7 +23,7 @@ export default function Stages() {
   return (
     <section
       id="services"
-      className="scroll-mt-24 bg-cream-50 py-20 md:py-28"
+      className="scroll-mt-24 bg-cream-50 py-14 md:py-20"
       aria-labelledby="stages-heading"
     >
       <div className="container-page">
@@ -60,7 +60,7 @@ function StageBeamGroup() {
   const [site, seo, ads, followUp, social] = STAGES.stages;
 
   return (
-    <div className="mt-20">
+    <div className="mt-12">
       {/*
         `container-page` is applied to the stage groups rather than to the
         whole beam, so the hinge band is full-bleed simply by being outside a
@@ -109,7 +109,7 @@ function Stage({
   const Icon = ICONS[stage.icon];
 
   return (
-    <article className="relative grid gap-6 pb-24 lg:grid-cols-[88px_1fr] lg:gap-10">
+    <article className="relative grid gap-6 pb-16 lg:grid-cols-[88px_1fr] lg:gap-10">
       {/*
         Left rail — the node marker and the ghosted numeral.
 
@@ -202,7 +202,7 @@ function Stage({
  */
 function Hinge() {
   return (
-    <div className="hinge-rise relative z-10 mb-24 bg-accent py-20 md:py-24">
+    <div className="hinge-rise relative z-10 mb-16 bg-accent py-14 md:py-16">
       <p className="container-page text-center text-[clamp(1.75rem,4.2vw,3rem)] font-medium leading-[1.15] text-forest-950">
         {STAGES.hinge.line1}
         <br />

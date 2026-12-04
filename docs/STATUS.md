@@ -612,3 +612,7 @@ Approved from the prototype https://claude.ai/artifact/HUz4SDPhS16hF3C8P5g9Jm (C
 
 ## Process page removed (2026-12-03)
 Srii asked to delete it. Removed `app/process`, `src/components/process/*`, `src/data/process.ts`, its nav/footer/`NAV`/sitemap entries and its related-guides entry. `/process` now 308s to `/services/website-design#how` (the same timeline lives there). Sitemap is 12 static routes.
+
+## Home: pricing removed, tighter spacing, shorter close (2026-12-04)
+
+PricingPreview and the home PRICING data are gone (service pages still show their own prices). Section padding is py-14 md:py-20 (was py-20 md:py-28); stage and hinge gaps reduced. The close drops its eyebrow, uses smaller headings and the compact review form (website, email, name). Home is about 8,800px at 1440 (was 17,400 this morning).

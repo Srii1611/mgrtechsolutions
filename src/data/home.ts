@@ -87,7 +87,7 @@ export const STAGES = {
       headline: "A website that's an asset, not a brochure.",
       body: [
         "Someone finds you sitting next to two competitors, and the comparison happens fast — people form an impression of a website in well under a second, and most of that impression is design and load speed before they've read a word. That's why every site is hand-coded: no templates, no page builders, no rented themes.",
-        'But looking good is only half of it. 97% of consumers read reviews for local businesses. 68% won’t use one rated under four stars. 47% won’t use one with fewer than 20 reviews. For a homeowner about to let a stranger into their house, your site and your reviews are the background check.',
+        'Looking good is only half of it. 97% of consumers read reviews for local businesses. 68% won’t use one rated under four stars. 47% won’t use one with fewer than 20 reviews. For a homeowner about to let a stranger into their house, your site and your reviews are the background check.',
       ],
       buildLabel: 'What we build',
       build: [
@@ -276,35 +276,8 @@ export const PROCESS_STRIP = {
   link: { href: '/services/website-design#how', label: 'See the full timeline' },
 } as const;
 
-/**
- * S11 — Pricing preview. The prices themselves come from src/data/prices.ts
- * (PricingPreview reads the website tiers by id); only the copy lives here.
- */
-export const PRICING = {
-  eyebrow: '— PRICING, ON THE TABLE',
-  lede:
-    `Prices, published. The Site and The System are one-time prices and launch in ${LAUNCH.standard}. Work outside what we agree is always quoted first: no hourly meters, no surprise invoices.`,
-  cta: 'Build your plan and see the total',
-  /**
-   * Published pricing is a differentiator, so the number that justifies it
-   * sits here rather than in the STAGES website stage, where it previously appeared in a
-   * misstated form ("two thirds more likely to hire a contractor who has a
-   * real website"). The survey measures pricing on the site, not the site.
-   */
-  proof:
-    'Roughly four in five homeowners say they’re more likely to call a contractor whose pricing is on the website. That’s why ours is.',
-  proofSource: 'Roofing Contractor: 2025 Homeowner Survey (roofing-specific)',
-  /** One card per website tier. `id` is a tier id in prices.ts. */
-  plans: [
-    { id: 'site', tagline: 'A hand-coded website built to be found and chosen.' },
-    { id: 'system', tagline: 'The site plus the content and follow-up that make it ring.' },
-    { id: 'custom', tagline: 'Your existing site, taken apart and rebuilt properly, or a custom build.' },
-  ],
-} as const;
-
 /** S13 — Dual close */
 export const DUAL_CLOSE = {
-  eyebrow: '— TWO WAYS TO START',
   callHeading: 'Call and ask anything.',
   callBody:
     "You reach the person who'd build your site. No sales script, no switchboard, no pressure. If I'm not the right fit, I'll say so.",

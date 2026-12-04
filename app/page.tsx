@@ -4,7 +4,6 @@ import Band from '@/components/home/Band';
 import Stages from '@/components/home/Stages';
 import WorkSection from '@/components/home/WorkSection';
 import ProcessStrip from '@/components/home/ProcessStrip';
-import PricingPreview from '@/components/home/PricingPreview';
 import DualClose from '@/components/home/DualClose';
 
 export const metadata: Metadata = {
@@ -18,7 +17,6 @@ export default function Home() {
       <Band><Stages /></Band>
       <Band dark><WorkSection /></Band>
       <Band dark><ProcessStrip /></Band>
-      <Band dark><PricingPreview /></Band>
       <Band dark><DualClose /></Band>
     </>
   );
