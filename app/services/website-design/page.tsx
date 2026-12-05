@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import '@/components/services/website-design/website-design.css';
 import JsonLd from '@/components/JsonLd';
-import { buildFaqPage } from '@/lib/schema';
+import { buildBreadcrumbs, buildFaqPage, buildService } from '@/lib/schema';
 import WdApproach from '@/components/services/website-design/WdApproach';
 import WdHero from '@/components/services/website-design/WdHero';
 import WdProblems from '@/components/services/website-design/WdProblems';
@@ -40,6 +40,13 @@ export const metadata: Metadata = {
 export default function WebsiteDesignPage() {
   return (
     <div className="wd wd-nav-list">
+      <JsonLd data={buildService({ slug: 'website-design', name: WD_META.title, description: WD_META.description })} />
+      <JsonLd
+        data={buildBreadcrumbs([
+          { name: 'Home', url: '/' },
+          { name: WD_META.title, url: '/services/website-design' },
+        ])}
+      />
       <JsonLd data={buildFaqPage(WD_FAQ.items.map((f) => ({ q: f.q, a: f.a })))} />
       <PageNav />
       <WdHero />

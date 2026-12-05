@@ -5,6 +5,7 @@ import {
   buildArticle,
   buildBreadcrumbs,
   buildFaqPage,
+  buildService,
 } from './schema';
 import { SITE, SOCIAL } from '@/data/site';
 
@@ -50,6 +51,19 @@ describe('buildLocalBusiness', () => {
   it('does not fabricate ratings or reviews', () => {
     expect(s).not.toHaveProperty('aggregateRating');
     expect(s).not.toHaveProperty('review');
+  });
+
+  it('has a stable @id other records can point at', () => {
+    expect(s['@id']).toBe(`${SITE.url}/#business`);
+  });
+
+  it('publishes the weekday hours shown on the site', () => {
+    expect(s.openingHoursSpecification).toEqual({
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '09:00',
+      closes: '19:00',
+    });
   });
 
   it('does not emit placeholder pricing', () => {
@@ -143,5 +157,23 @@ describe('buildWebSite', () => {
     const w = buildWebSite() as Record<string, string>;
     expect(w['@type']).toBe('WebSite');
     expect(w.url).toBe(SITE.url);
+  });
+});
+
+describe('buildService', () => {
+  const s = buildService({ slug: 'seo', name: 'SEO for Local Businesses', description: 'Local SEO.' }) as Record<string, unknown>;
+
+  it('describes the service at its own page', () => {
+    expect(s['@type']).toBe('Service');
+    expect(s.name).toBe('SEO for Local Businesses');
+    expect(s.url).toBe(`${SITE.url}/services/seo`);
+  });
+
+  it('points provider at the one business record', () => {
+    expect(s.provider).toEqual({ '@id': `${SITE.url}/#business` });
+  });
+
+  it('covers the same towns as the business', () => {
+    expect(s.areaServed).toEqual((buildLocalBusiness() as Record<string, unknown>).areaServed);
   });
 });

@@ -1,7 +1,7 @@
 import '@/components/services/website-design/website-design.css';
 import '@/components/services/service-page/service-page.css';
 import JsonLd from '@/components/JsonLd';
-import { buildFaqPage } from '@/lib/schema';
+import { buildBreadcrumbs, buildFaqPage, buildService } from '@/lib/schema';
 import type { ServicePageData } from '@/data/service-pages/types';
 import { Band, SectionHead } from '@/components/services/website-design/WdBits';
 import SpApproach from '@/components/services/service-page/SpApproach';
@@ -32,6 +32,13 @@ import {
 export default function ServicePage({ data }: { data: ServicePageData }) {
   return (
     <div className="wd wd-nav-list">
+      <JsonLd data={buildService({ slug: data.slug, name: data.meta.title, description: data.meta.description })} />
+      <JsonLd
+        data={buildBreadcrumbs([
+          { name: 'Home', url: '/' },
+          { name: data.meta.title, url: `/services/${data.slug}` },
+        ])}
+      />
       <JsonLd data={buildFaqPage(data.faq.items.map((f) => ({ q: f.q, a: f.a })))} />
       <PageNav />
       <SpHero data={data.hero} serviceName={data.meta.title} slug={data.slug} />

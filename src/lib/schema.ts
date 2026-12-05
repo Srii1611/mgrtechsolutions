@@ -14,10 +14,16 @@ const METROWEST_TOWNS = [
 
 const HEADLINE_MAX = 110;
 
+/** One ID for the business, so other records can point at it instead of repeating it. */
+const BUSINESS_ID = `${SITE.url}/#business`;
+
+const areaServed = () => METROWEST_TOWNS.map((name) => ({ '@type': 'City', name }));
+
 export function buildLocalBusiness(): object {
   return {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
+    '@id': BUSINESS_ID,
     name: SITE.legalName,
     url: SITE.url,
     telephone: SITE.phone,
@@ -31,11 +37,28 @@ export function buildLocalBusiness(): object {
       addressRegion: 'MA',
       addressCountry: 'US',
     },
-    areaServed: METROWEST_TOWNS.map((name) => ({
-      '@type': 'City',
-      name,
-    })),
+    areaServed: areaServed(),
+    // Mirrors SITE.hours.
+    openingHoursSpecification: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '09:00',
+      closes: '19:00',
+    },
     sameAs: SOCIAL.map((profile) => profile.href),
+  };
+}
+
+export function buildService(service: { slug: string; name: string; description: string }): object {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: service.name,
+    serviceType: service.name,
+    description: service.description,
+    url: `${SITE.url}/services/${service.slug}`,
+    provider: { '@id': BUSINESS_ID },
+    areaServed: areaServed(),
   };
 }
 
