@@ -144,7 +144,7 @@ export const PRICES = {
     care: { id: 'commerce-care', name: 'Commerce care', monthly: 149, includes: ['Required with a store'] },
   },
   /** Work outside the agreed scope is always quoted first. */
-  hourly: 50,
+  hourly: 40,
   /** Deposit on Rebuild / Custom, as a percent. */
   depositPercent: 30,
 } as const satisfies {
@@ -226,7 +226,7 @@ export const BUDGET_OPTIONS = [
   'Not sure yet',
 ] as const;
 
-/** Out-of-scope work, as a sentence fragment: "$50/hr". */
+/** Out-of-scope work, as a sentence fragment: "$40/hr". */
 export const HOURLY_LINE = `${money(PRICES.hourly)}/hr`;
 
 /** How a tier's price is laid out on a card: a small lead word, a big number, and a line under it. */

@@ -62,7 +62,7 @@ describe('prices.ts', () => {
     expect(tierOf('ai', 'custom')).toMatchObject({ from: true, monthlyTo: 199 });
     expect(TIERS.commerce.map((t) => t.oneTime)).toEqual([1500, 4999]);
     expect(PRICES.commerce.care.monthly).toBe(149);
-    expect(PRICES.hourly).toBe(50);
+    expect(PRICES.hourly).toBe(40);
   });
 
   it('features at most one tier per service, and the owner-picked ones', () => {
@@ -93,7 +93,7 @@ describe('prices.ts', () => {
     expect(money(599)).toBe('$599');
     expect(money(1500)).toBe('$1,500');
     expect(perMonth(79)).toBe('$79/mo');
-    expect(HOURLY_LINE).toBe('$50/hr');
+    expect(HOURLY_LINE).toBe('$40/hr');
     expect(priceLine(tierOf('website', 'custom'))).toBe('from $1,500');
     expect(priceLine(tierOf('ai', 'missed-call'))).toBe('$199 setup + $79/mo');
     expect(priceLine(tierOf('ai', 'custom'))).toBe('from $1,199 setup + $149–$199/mo');
