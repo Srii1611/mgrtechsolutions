@@ -2,6 +2,7 @@ import { SITE } from '@/data/site';
 import { CATEGORIES } from '@/data/blog-categories';
 import { getAllPosts } from '@/lib/blog';
 import { INDUSTRIES } from '@/data/industries';
+import { TOWNS } from '@/data/towns';
 
 export type SitemapRoute = {
   url: string;
@@ -52,6 +53,14 @@ export function buildSitemapRoutes(): SitemapRoute[] {
   for (const industry of INDUSTRIES) {
     routes.push({
       url: `${SITE.url}/industries/${industry.slug}`,
+      priority: 0.7,
+      changeFrequency: 'monthly',
+    });
+  }
+
+  for (const town of TOWNS) {
+    routes.push({
+      url: `${SITE.url}/areas/${town.slug}`,
       priority: 0.7,
       changeFrequency: 'monthly',
     });

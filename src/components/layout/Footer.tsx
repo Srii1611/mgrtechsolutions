@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { SITE, FOOTER_CATEGORIES } from '@/data/site';
+import { TOWNS } from '@/data/towns';
 import FooterCall from '@/components/layout/FooterCall';
 import SocialLinks from '@/components/layout/SocialLinks';
 import { INDUSTRIES } from '@/data/industries';
@@ -98,6 +99,17 @@ export default function Footer() {
             </Link>
           </p>
           <p>{SITE.location}</p>
+          <p>
+            Web design in{' '}
+            {TOWNS.map((t, i) => (
+              <span key={t.slug}>
+                {i > 0 && ' · '}
+                <Link href={`/areas/${t.slug}`} className="underline underline-offset-4 transition-colors hover:text-accent">
+                  {t.name}
+                </Link>
+              </span>
+            ))}
+          </p>
         </div>
       </div>
     </footer>

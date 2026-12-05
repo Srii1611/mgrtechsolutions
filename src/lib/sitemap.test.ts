@@ -6,8 +6,8 @@ const routes = buildSitemapRoutes();
 
 describe('buildSitemapRoutes', () => {
   // 12 static since /process was removed (2026-12-03); 8 industry pages and /pricing added 2026-12-04.
-  it('covers every route: 14 static + 8 industries + 53 posts + 6 categories', () => {
-    expect(routes).toHaveLength(81);
+  it('covers every route: 14 static + 8 industries + 3 towns + 53 posts + 6 categories', () => {
+    expect(routes).toHaveLength(84);
   });
 
   it('makes every url absolute and on the site domain', () => {

@@ -49,16 +49,25 @@ export function buildLocalBusiness(): object {
   };
 }
 
-export function buildService(service: { slug: string; name: string; description: string }): object {
+/** A Service at /services/<slug>, or at `path` for other pages (e.g. a town page). */
+export function buildService(service: {
+  name: string;
+  description: string;
+  slug?: string;
+  path?: string;
+  /** Towns this page targets. Defaults to every MetroWest town we serve. */
+  areas?: readonly string[];
+}): object {
+  const path = service.path ?? `/services/${service.slug}`;
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
     name: service.name,
     serviceType: service.name,
     description: service.description,
-    url: `${SITE.url}/services/${service.slug}`,
+    url: `${SITE.url}${path}`,
     provider: { '@id': BUSINESS_ID },
-    areaServed: areaServed(),
+    areaServed: service.areas ? service.areas.map((name) => ({ '@type': 'City', name })) : areaServed(),
   };
 }
 

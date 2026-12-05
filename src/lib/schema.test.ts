@@ -173,6 +173,12 @@ describe('buildService', () => {
     expect(s.provider).toEqual({ '@id': `${SITE.url}/#business` });
   });
 
+  it('can describe a town page with only that town', () => {
+    const town = buildService({ name: 'Web design', description: 'x', path: '/areas/natick-ma', areas: ['Natick'] }) as Record<string, unknown>;
+    expect(town.url).toBe(`${SITE.url}/areas/natick-ma`);
+    expect(town.areaServed).toEqual([{ '@type': 'City', name: 'Natick' }]);
+  });
+
   it('covers the same towns as the business', () => {
     expect(s.areaServed).toEqual((buildLocalBusiness() as Record<string, unknown>).areaServed);
   });
