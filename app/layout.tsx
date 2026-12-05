@@ -5,6 +5,7 @@ import Header from '@/components/ui/navbar-mgrtech';
 import Footer from '@/components/layout/Footer';
 import SmoothScroll from '@/components/motion/SmoothScroll';
 import JsonLd from '@/components/JsonLd';
+import Analytics from '@/components/Analytics';
 import { buildLocalBusiness, buildWebSite } from '@/lib/schema';
 import { SITE } from '@/data/site';
 import './globals.css';
@@ -51,6 +52,7 @@ export default function RootLayout({
           <main id="main">{children}</main>
           <Footer />
         </MotionConfig>
+        <Analytics />
       </body>
     </html>
   );

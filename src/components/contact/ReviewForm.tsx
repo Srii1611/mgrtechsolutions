@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } fro
 import { leadSchema, LEAD_FIELDS, mapLeadIssues, type RenderableKey } from '@/lib/lead';
 import { parseLeadResponse } from '@/lib/lead-response';
 import { CTA, SITE } from '@/data/site';
+import { trackEvent } from '@/lib/analytics';
 
 type Errors = Partial<Record<RenderableKey | 'form', string>>;
 type Status = 'idle' | 'sending' | 'sent';
@@ -77,6 +78,7 @@ export default function ReviewForm({
       }
 
       setStatus('sent');
+      trackEvent('generate_lead', { form: 'review' });
     } catch {
       setErrors({
         form: `We couldn't send that. Please call ${SITE.phone} and I'll pick it up directly.`,

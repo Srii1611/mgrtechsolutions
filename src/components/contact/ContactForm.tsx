@@ -10,6 +10,7 @@ import {
   type ContactFieldKey,
 } from '@/lib/contact';
 import { SITE } from '@/data/site';
+import { trackEvent } from '@/lib/analytics';
 
 type TextKey = 'name' | 'business' | 'email' | 'phone' | 'website' | 'message';
 type Errors = Partial<Record<ContactFieldKey | 'form', string>>;
@@ -118,6 +119,7 @@ export default function ContactForm({ initialMessage = '' }: { initialMessage?: 
         return;
       }
       setStatus('sent');
+      trackEvent('generate_lead', { form: 'contact' });
     } catch {
       setErrors({ form: `We couldn’t send that. Please call ${SITE.phone} and I’ll pick it up directly.` });
       setStatus('idle');

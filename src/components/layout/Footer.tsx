@@ -92,6 +92,11 @@ export default function Footer() {
           <p>
             © {new Date().getFullYear()} {SITE.legalName} All rights reserved.
           </p>
+          <p>
+            <Link href="/privacy" className="underline underline-offset-4 transition-colors hover:text-accent">
+              Privacy Policy
+            </Link>
+          </p>
           <p>{SITE.location}</p>
         </div>
       </div>
