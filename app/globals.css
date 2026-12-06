@@ -449,18 +449,14 @@ html.lenis, html.lenis body { height: auto; }
   }
 }
 
-/* Touch path: IntersectionObserver adds this once, then the tile holds at
-   the bottom. Same transform, same transition — no second code path. */
-.work-frame__img[data-played='true'] {
-  transform: translateY(calc(-100% + var(--work-frame-h)));
-}
+/* Touch path: WorkShowcaseCard runs a pause-and-pan Web Animation instead
+   (one continuous pan was too fast to read on a phone, 2026-12-05). */
 
 @media (prefers-reduced-motion: reduce) {
   /* The global reset above already forces `transform: none`, which zeroes the
      travel. Stated explicitly so this section can never depend on that side
      effect, and so the image cannot creep even if the reset changes. */
-  .work-frame__img,
-  .work-frame__img[data-played='true'] {
+  .work-frame__img {
     transform: none !important;
     transition: none !important;
     will-change: auto !important;

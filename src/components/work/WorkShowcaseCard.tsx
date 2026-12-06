@@ -6,6 +6,7 @@ import {
   WORK_STATUS_LABEL,
   type WorkShowcaseItem,
 } from '@/data/work-showcase';
+import { pauseAndPan } from '@/lib/pause-and-pan';
 
 /**
  * Badge styling per status. Accent for a real client's live site, sand for a
@@ -28,8 +29,9 @@ const STATUS_STYLE = {
  *
  * The only JavaScript here is the touch path. Devices without hover never
  * fire the interaction at all, so an IntersectionObserver plays the scroll
- * once when the tile enters the viewport and then holds it at the bottom.
- * It writes a data attribute, not state, so nothing re-renders.
+ * once when the tile enters the viewport, as pause-and-pan steps (see
+ * pauseAndPan), and then holds it at the bottom. It runs a Web Animation on
+ * the element, not state, so nothing re-renders.
  */
 export default function WorkShowcaseCard({ item }: { item: WorkShowcaseItem }) {
   const imgRef = useRef<HTMLImageElement>(null);
@@ -44,8 +46,17 @@ export default function WorkShowcaseCard({ item }: { item: WorkShowcaseItem }) {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     let cancelled = false;
+    let anim: Animation | undefined;
     const play = () => {
-      if (!cancelled) img.dataset.played = 'true';
+      if (cancelled) return;
+      const frame = img.parentElement;
+      if (!frame) return;
+      const keyframes = pauseAndPan(img.offsetHeight - frame.clientHeight, frame.clientHeight);
+      if (!keyframes) return;
+      // Pause-and-pan (feedback 2026-12-05: one continuous pan was too fast
+      // to read on a phone). Move about one screenful, hold so it can be
+      // read, move on; then stay on the footer of the client's page.
+      anim = img.animate(keyframes.frames, { duration: keyframes.ms, fill: 'forwards' });
     };
 
     const observer = new IntersectionObserver(
@@ -72,6 +83,7 @@ export default function WorkShowcaseCard({ item }: { item: WorkShowcaseItem }) {
     return () => {
       cancelled = true;
       observer.disconnect();
+      anim?.cancel();
     };
   }, []);
 
