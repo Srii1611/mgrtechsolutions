@@ -3,21 +3,13 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { CTA, SITE, NAV } from '@/data/site';
+import { CTA, SITE } from '@/data/site';
+import MobileMenuLinks, { useNavClick } from '@/components/ui/MobileMenu';
 import { GROUPS, KEY_IDS, SECTIONS, useSectionNav } from './useSectionNav';
 
 /** Page position (0-based) and label of a section id. */
 const INDEX = new Map<string, number>(SECTIONS.map((s, i) => [s.id, i]));
 const LABEL = new Map<string, string>(SECTIONS.map((s) => [s.id, s.label]));
-
-const SERVICES = [
-  { href: '/services/website-design', label: 'Website Design' },
-  { href: '/services/seo', label: 'SEO' },
-  { href: '/services/google-ads', label: 'Google Ads' },
-  { href: '/services/social-media', label: 'Social Media' },
-  { href: '/services/ecommerce', label: 'E-commerce' },
-  { href: '/services/ai-automation', label: 'AI Automation' },
-] as const;
 
 /** Close a popup on Escape or a press outside it, and put focus back on its button. */
 function usePopup(open: boolean, close: () => void, boxRef: React.RefObject<HTMLElement | null>, btnRef: React.RefObject<HTMLElement | null>) {
@@ -82,7 +74,7 @@ function SectionsSheet({
  *    to a strip of numbers); the site navbar behaves as everywhere else.
  *  - Under 1100px: ONE slim bar instead of a navbar plus a section bar. Past the
  *    top of the page it shows the logo, the current section (tap to open the list
- *    of all sections), a Call button and a Menu button holding the site links.
+ *    of all sections), a Call button and a Menu button that opens the site's own phone menu.
  * Both read from a single scroll-spy.
  */
 export default function PageNav() {
@@ -94,6 +86,7 @@ export default function PageNav() {
   const secBox = useRef<HTMLElement>(null);
   const menuBox = useRef<HTMLElement>(null);
   const close = () => setOpen(null);
+  const navClick = useNavClick(close);
   usePopup(open === 'sections', close, secBox, secBtn);
   usePopup(open === 'menu', close, menuBox, menuBtn);
 
@@ -155,18 +148,9 @@ export default function PageNav() {
         </div>
       </div>
       <SectionsSheet id="sn-sections" open={open === 'sections'} current={current} onJump={(id) => jump(id, close)} boxRef={secBox} />
-      <nav id="sn-menu" ref={menuBox} aria-label="Site" className="sn-sheet sn-site" hidden={open !== 'menu'}>
-        <ul>
-          {NAV.filter((n) => n.href !== '/services').map((n) => (
-            <li key={n.href}><Link href={n.href} onClick={close}>{n.label}</Link></li>
-          ))}
-        </ul>
-        <p className="sn-sub">Services</p>
-        <ul>
-          {SERVICES.map((s) => (
-            <li key={s.href}><Link href={s.href} onClick={close}>{s.label}</Link></li>
-          ))}
-        </ul>
+      {/* The same menu as the site header's phone drawer (feedback 2026-12-05: the two did not match). */}
+      <nav id="sn-menu" ref={menuBox} aria-label="Primary" className="sn-drawer" hidden={open !== 'menu'}>
+        <MobileMenuLinks onNavigate={navClick} onClose={close} />
       </nav>
     </div>
 

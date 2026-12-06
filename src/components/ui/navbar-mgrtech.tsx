@@ -13,10 +13,10 @@ import {
   useSpring,
   useTransform,
 } from 'motion/react';
-import { getLenisInstance } from '@/lib/lenis-instance';
 import MegaMenu from '@/components/ui/MegaMenu';
-import { INDUSTRY_MENU, SERVICE_MENU } from '@/data/nav-menu';
 import { SITE } from '@/data/site';
+import { NAV_ITEMS } from '@/components/ui/nav-items';
+import MobileMenuLinks, { useNavClick } from '@/components/ui/MobileMenu';
 
 /**
  * MGRTECH resizable / scroll-aware navbar.
@@ -40,30 +40,6 @@ import { SITE } from '@/data/site';
  *     background fade in over the same scroll range rather than appearing at
  *     a threshold.
  */
-
-type NavItem = {
-  name: string;
-  link: string;
-  /**
-   * The label has no page of its own: clicking it only opens the menu.
-   * `link` is still used as the key and to mark the item active on any page
-   * under that path.
-   */
-  menuOnly?: boolean;
-  /** Mega-menu shown under this label (content in src/data/nav-menu.ts). */
-  menu?: 'services' | 'industries';
-};
-
-const NAV_ITEMS: NavItem[] = [
-  { name: 'Home', link: '/' },
-  { name: 'Services', link: '/services', menuOnly: true, menu: 'services' },
-  { name: 'Industries', link: '/industries', menu: 'industries' },
-  { name: 'Pricing', link: '/pricing' },
-  { name: 'Blog', link: '/blog' },
-  { name: 'About', link: '/about' },
-  { name: 'FAQ', link: '/faq' },
-  { name: 'Contact', link: '/contact' },
-];
 
 /** Grace period before a hover-opened menu closes, so a pointer that
  *  slips off the edge for a moment does not snap it shut. */
@@ -92,8 +68,6 @@ export default function NavbarMgrtech() {
   const [menuOpen, setMenuOpenState] = useState<string | null>(null);
   /** Keyboard opened the menu: focus its first item. */
   const [menuFocus, setMenuFocus] = useState(false);
-  /** Which phone-drawer group is expanded. */
-  const [drawerGroup, setDrawerGroup] = useState<string | null>(null);
   /** Hover opened the menu and no click has landed since. The first click
    *  after a hover-open keeps it open (the pointer reached the label first,
    *  so that click should not undo the hover); the next one closes it. */
@@ -145,28 +119,10 @@ export default function NavbarMgrtech() {
    * pathname-change effect lands it in the right place once the new page
    * mounts.
    */
-  const handleNavClick = (e: React.MouseEvent, href: string) => {
+  const handleNavClick = useNavClick(() => {
     setOpen(false);
     setMenuOpen(null);
-
-    const [path, hash] = href.split('#');
-    const targetPath = path === '' ? '/' : path;
-    if (targetPath !== pathname) return;
-
-    e.preventDefault();
-    const lenis = getLenisInstance();
-    const target = hash ? document.getElementById(hash) : null;
-
-    if (target) {
-      if (lenis) lenis.scrollTo(target, { immediate: Boolean(reduce) });
-      else target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-    } else {
-      if (lenis) lenis.scrollTo(0, { immediate: Boolean(reduce) });
-      else window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
-    }
-
-    window.history.replaceState(null, '', href);
-  };
+  });
 
   // ── Scroll-linked geometry ────────────────────────────────────────────
   // Each of these maps scrollY continuously. `useSpring` then eases the
@@ -505,97 +461,7 @@ export default function NavbarMgrtech() {
             }
             className="absolute inset-x-0 top-full overflow-hidden border-t border-white/12 bg-ink-950/95 backdrop-blur-md min-[1100px]:hidden"
           >
-            <div className="flex max-h-[calc(100dvh-5rem)] flex-col gap-1 overflow-y-auto px-6 py-6">
-              {NAV_ITEMS.map((item) => {
-                const isActive = pathname === item.link || pathname.startsWith(`${item.link}/`);
-
-                if (item.menu) {
-                  // Collapsible group: each item with its one-line description
-                  // (no previews on a phone).
-                  const expanded = drawerGroup === item.link;
-                  const subs =
-                    item.menu === 'services'
-                      ? SERVICE_MENU.flatMap((g) => g.items.map((x) => ({ name: x.name, link: x.link, line: `${x.head} ${x.accent}`, group: g.heading })))
-                      : INDUSTRY_MENU.map((x) => ({ name: x.name, link: x.link, line: x.card, group: '' }));
-                  return (
-                    <div key={item.link} className="border-b border-white/10">
-                      <button
-                        type="button"
-                        aria-expanded={expanded}
-                        aria-controls={`drawer-${item.menu}`}
-                        onClick={() => setDrawerGroup(expanded ? null : item.link)}
-                        className={`flex w-full items-center justify-between py-3 text-lg ${isActive ? 'text-accent' : 'text-cream-50/85'}`}
-                      >
-                        {item.name}
-                        <ChevronDown aria-hidden="true" className={`h-4 w-4 transition-transform ${expanded ? 'rotate-180' : ''}`} />
-                      </button>
-                      <ul id={`drawer-${item.menu}`} hidden={!expanded} className="pb-3">
-                        {subs.map((sub, i) => {
-                          const subActive = pathname === sub.link;
-                          const newGroup = sub.group && sub.group !== subs[i - 1]?.group;
-                          return (
-                            <li key={sub.link}>
-                              {newGroup && <p className="eyebrow px-3 pb-1 pt-2 text-mist">{sub.group}</p>}
-                              <Link
-                                href={sub.link}
-                                onClick={(e) => handleNavClick(e, sub.link)}
-                                aria-current={subActive ? 'page' : undefined}
-                                className="flex flex-col gap-0.5 rounded-xl px-3 py-2.5 active:bg-forest-800"
-                              >
-                                <span className={`text-base ${subActive ? 'text-accent' : 'text-cream-50'}`}>{sub.name}</span>
-                                <span className="text-[0.8125rem] leading-snug text-mist">{sub.line}</span>
-                              </Link>
-                            </li>
-                          );
-                        })}
-                        {item.menu === 'industries' && (
-                          <li>
-                            <Link
-                              href="/industries"
-                              onClick={(e) => handleNavClick(e, '/industries')}
-                              className="block px-3 py-2.5 text-base text-accent"
-                            >
-                              All industries &rarr;
-                            </Link>
-                          </li>
-                        )}
-                      </ul>
-                    </div>
-                  );
-                }
-
-                return (
-                  <Link
-                    key={item.link}
-                    href={item.link}
-                    onClick={(e) => handleNavClick(e, item.link)}
-                    aria-current={isActive ? 'page' : undefined}
-                    className={`block border-b border-white/10 py-3 text-lg transition-colors ${
-                      isActive ? 'text-accent' : 'text-cream-50/85 hover:text-accent'
-                    }`}
-                  >
-                    {item.name}
-                  </Link>
-                );
-              })}
-
-              <a
-                href={SITE.calUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setOpen(false)}
-                className="mt-4 rounded-full bg-accent px-5 py-3 text-center font-semibold text-forest-950"
-              >
-                Book a call &rarr;
-              </a>
-              <a
-                href={SITE.phoneHref}
-                onClick={() => setOpen(false)}
-                className="rounded-full border border-white/20 px-5 py-3 text-center font-semibold text-cream-50"
-              >
-                Call {SITE.phone}
-              </a>
-            </div>
+            <MobileMenuLinks onNavigate={handleNavClick} onClose={() => setOpen(false)} />
           </motion.nav>
         )}
       </AnimatePresence>
