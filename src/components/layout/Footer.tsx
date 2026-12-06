@@ -83,7 +83,7 @@ export default function Footer() {
               href={`mailto:${SITE.email}?subject=${encodeURIComponent('Referral')}`}
               className="text-[0.9375rem] text-cream-50 underline underline-offset-4 transition-colors hover:text-accent"
             >
-              or email {SITE.email}
+              or email us a referral
             </a>
           </div>
         </aside>
@@ -99,6 +99,12 @@ export default function Footer() {
             </Link>
           </p>
           <p>{SITE.location}</p>
+          {/* The plain email on every page, so the referral link above is never the only way to write in. */}
+          <p>
+            <a href={`mailto:${SITE.email}`} className="underline underline-offset-4 transition-colors hover:text-accent">
+              {SITE.email}
+            </a>
+          </p>
           <p>
             Web design in{' '}
             {TOWNS.map((t, i) => (

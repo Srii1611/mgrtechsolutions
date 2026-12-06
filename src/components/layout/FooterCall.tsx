@@ -33,7 +33,7 @@ export default function FooterCall({ socials }: { socials: ReactNode }) {
       <FooterPhone phone={SITE.phone} href={SITE.phoneHref} label={`Call ${SITE.name} at ${SITE.phone}`} />
       <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3 text-[1rem]">
         <span className="text-cream-50">Call {SITE.hours}</span>
-        <a href={`mailto:${SITE.email}`} className="transition-colors hover:text-accent">
+        <a href={`mailto:${SITE.email}`} className="text-cream-50 underline underline-offset-4 transition-colors hover:text-accent">
           {SITE.email}
         </a>
         <Link
