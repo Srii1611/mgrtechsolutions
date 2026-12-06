@@ -162,7 +162,10 @@
 .wd-dnav button:focus-visible{outline-color:var(--accent)}
 @media(max-width:960px){
   .wd-deck{grid-template-columns:minmax(0,1fr);gap:16px}
-  .wd-dtabs{flex-direction:row;overflow-x:auto;gap:8px;padding-bottom:4px;scroll-snap-type:x proximity}
+  .wd-dtabs{flex-direction:row;overflow-x:auto;gap:8px;padding-bottom:4px;scroll-snap-type:x proximity;scrollbar-width:none}
+  .wd-dtabs::-webkit-scrollbar{display:none}
+  /* Sideways swipes on the card go to useSwipe; up and down still scroll the page. */
+  .wd-dstage{touch-action:pan-y}
   .wd-dt{flex:none;grid-template-columns:24px auto;padding:10px 14px;scroll-snap-align:start;border-color:var(--line);background:var(--sheet)}
   .wd-dt small{display:none}
   .wd-dcard{padding:26px 22px 24px}

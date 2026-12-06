@@ -146,7 +146,7 @@ export const ECOMMERCE_PAGE: ServicePageData = {
   included: {
     eyebrow: "WHAT'S INCLUDED",
     heading: 'Everything a small store needs to take orders.',
-    lede: 'Eight areas of work in one place. Flip through them with the list, the arrows, or your keyboard. What you get is scoped to your catalog on the call.',
+    lede: 'Eight areas of work in one place. Flip through them with the list or the arrows, or swipe the card on a phone. What you get is scoped to your catalog on the call.',
     noteLead: 'Scoped to your catalog.',
     note: 'A small shop and a large inventory need different amounts of work, so the quote follows the size of your catalog.',
     categories: [

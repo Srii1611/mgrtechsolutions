@@ -186,7 +186,7 @@ export type Tier = 1 | 2 | 3;
 export const WD_INCLUDED = {
   eyebrow: "WHAT'S INCLUDED",
   heading: 'Everything a local business needs on day one.',
-  lede: 'Eight areas of work in one place. Flip through them with the list, the arrows, or your keyboard. Everything is in every package unless a line says otherwise.',
+  lede: 'Eight areas of work in one place. Flip through them with the list or the arrows, or swipe the card on a phone. Everything is in every package unless a line says otherwise.',
   note: 'The System includes everything in The Site, and Custom includes everything in The System. Rebuilds are scoped on the call.',
   noteLead: 'Packages build on each other.',
   categories: [

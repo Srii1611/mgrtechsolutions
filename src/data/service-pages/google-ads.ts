@@ -166,7 +166,7 @@ export const GOOGLE_ADS_PAGE: ServicePageData = {
   included: {
     eyebrow: "WHAT'S INCLUDED",
     heading: 'Everything it takes to run ads that pay for themselves.',
-    lede: 'Eight areas of work in one place. Flip through them with the list, the arrows, or your keyboard.',
+    lede: 'Eight areas of work in one place. Flip through them with the list or the arrows, or swipe the card on a phone.',
     noteLead: 'Ad spend is separate.',
     note: 'The management fee covers our work. You pay Google and Meta directly for the ads themselves, and we never add a markup.',
     categories: [

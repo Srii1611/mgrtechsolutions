@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } f
 import { useReducedMotion } from 'framer-motion';
 import type { ServicePageData } from '@/data/service-pages/types';
 import { ReadLink } from '@/components/services/website-design/WdBits';
+import { useSwipe } from '@/components/services/service-page/useSwipe';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
@@ -45,6 +46,17 @@ export default function SpIncluded({ data }: { data: ServicePageData['included']
     if (user) setStopped(true);
   };
   const stop = Boolean(reduce) || stopped;
+  const swipe = useSwipe(() => go(active + 1), () => go(active - 1));
+
+  // On phones the tab list is a sideways strip: keep the active tab in view
+  // there, scrolling only the strip, never the page.
+  useEffect(() => {
+    const tab = tabs.current[active];
+    const strip = tab?.parentElement;
+    if (!tab || !strip || strip.scrollWidth <= strip.clientWidth) return;
+    const left = strip.scrollLeft + tab.getBoundingClientRect().left - strip.getBoundingClientRect().left - 16;
+    strip.scrollTo({ left, behavior: reduce ? 'auto' : 'smooth' });
+  }, [active, reduce]);
 
   const onKey = (e: KeyboardEvent) => {
     const next = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
@@ -93,7 +105,7 @@ export default function SpIncluded({ data }: { data: ServicePageData['included']
         ))}
       </div>
 
-      <div className="wd-dstage">
+      <div className="wd-dstage" {...swipe}>
         {cats.map((c, i) => {
           const on = i === active;
           return (

@@ -171,7 +171,7 @@ export const AI_AUTOMATION_PAGE: ServicePageData = {
   included: {
     eyebrow: "WHAT'S INCLUDED",
     heading: 'Everything it takes to answer every lead.',
-    lede: 'Eight areas of work in one place. Flip through them with the list, the arrows, or your keyboard. What you get is scoped to your business on the call.',
+    lede: 'Eight areas of work in one place. Flip through them with the list or the arrows, or swipe the card on a phone. What you get is scoped to your business on the call.',
     noteLead: 'Scoped to your business.',
     note: 'Not every business needs every piece. We set up what fits how you work, and quote it in writing.',
     categories: [

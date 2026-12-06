@@ -167,7 +167,7 @@ export const SEO_PAGE: ServicePageData = {
   included: {
     eyebrow: "WHAT'S INCLUDED",
     heading: 'Everything it takes to be found nearby.',
-    lede: 'Eight areas of work in one place. Flip through them with the list, the arrows, or your keyboard. This is the work behind local SEO.',
+    lede: 'Eight areas of work in one place. Flip through them with the list or the arrows, or swipe the card on a phone. This is the work behind local SEO.',
     noteLead: 'SEO is priced on its own.',
     note: 'Ads management and social media are separate services with their own plans. Ad spend is paid directly to Google and Meta and is never part of our fee.',
     categories: [

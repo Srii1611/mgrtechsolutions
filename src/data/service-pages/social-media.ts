@@ -170,7 +170,7 @@ export const SOCIAL_PAGE: ServicePageData = {
   included: {
     eyebrow: "WHAT'S INCLUDED",
     heading: 'Everything it takes to keep your feed active.',
-    lede: 'Eight areas of work in one place. Flip through them with the list, the arrows, or your keyboard. Everything is in every tier unless a line says otherwise.',
+    lede: 'Eight areas of work in one place. Flip through them with the list or the arrows, or swipe the card on a phone. Everything is in every tier unless a line says otherwise.',
     noteLead: 'Tiers build on each other.',
     note: 'Standard includes everything in Basic, and Growth includes everything in Standard. Paid ads are not part of this service.',
     tierLabels: { 2: 'Standard and Growth', 3: 'Growth only' },
