@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import NumberFlow from '@number-flow/react';
 import './package-builder.css';
 import { CTA, SITE } from '@/data/site';
 import { money } from '@/data/prices';
@@ -10,6 +11,35 @@ import { STARTER, TRADE_PACKAGES } from '@/data/packages';
 import { GROUPS, optionPrice, toQuery, totals, type GroupKey, type Selection } from '@/lib/package';
 
 const TRADES = INDUSTRIES.map((x) => ({ slug: x.slug, label: x.short }));
+
+const USD = { style: 'currency', currency: 'USD', maximumFractionDigits: 0 } as const;
+
+/**
+ * A total that rolls to its new value, with a +/- amount chip that flashes on
+ * each change (feedback 2026-12-05: the math did not feel instant). The chip
+ * is keyed per change so its CSS animation replays; screen readers get the
+ * total from the live region, so the chip is hidden from them.
+ */
+function Figure({ value }: { value: number }) {
+  const [prev, setPrev] = useState(value);
+  const [chip, setChip] = useState<{ d: number; n: number } | null>(null);
+  if (value !== prev) {
+    // Adjusting state during render, React's pattern for reacting to a prop change.
+    setPrev(value);
+    setChip((c) => ({ d: value - prev, n: (c?.n ?? 0) + 1 }));
+  }
+  return (
+    <b>
+      <NumberFlow value={value} locales="en-US" format={USD} />
+      {chip && (
+        <span key={chip.n} className="pb-delta" data-dir={chip.d > 0 ? 'up' : 'down'} aria-hidden="true">
+          {chip.d > 0 ? '+' : '−'}
+          {money(Math.abs(chip.d))}
+        </span>
+      )}
+    </b>
+  );
+}
 
 function same(a: Selection, b: Selection): boolean {
   return GROUPS.every((g) => (a[g.key] ?? '') === (b[g.key] ?? ''));
@@ -122,12 +152,12 @@ export default function PackageBuilder({
           <div className="pb-totals" aria-live="polite">
             <div className="pb-tot">
               <span className="pb-eyebrow">Up front</span>
-              <b>{money(t.upfront)}</b>
+              <Figure value={t.upfront} />
               <small>one-time</small>
             </div>
             <div className="pb-tot pb-mo">
               <span className="pb-eyebrow">Per month</span>
-              <b>{money(t.monthly)}</b>
+              <Figure value={t.monthly} />
               <small>billed monthly</small>
             </div>
           </div>
@@ -138,7 +168,8 @@ export default function PackageBuilder({
               <>
                 Year one:{' '}
                 <b>
-                  {money(t.upfront)} + 12 × {money(t.monthly)} = {money(t.yearOne)}
+                  {money(t.upfront)} + 12 × {money(t.monthly)} ={' '}
+                  <NumberFlow value={t.yearOne} locales="en-US" format={USD} />
                 </b>
                 . After that, just the monthly.
               </>

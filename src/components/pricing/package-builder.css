@@ -170,6 +170,31 @@
   .pb-tot b { font-size: 1.85rem; }
 }
 .pb-tot small { color: var(--color-mist); font-size: 0.78rem; }
+.pb-tot { position: relative; }
+
+/* Amount chip: flashes up from the total on each change, then fades. */
+.pb-delta {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.625rem;
+  padding: 0.125rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  opacity: 0;
+  animation: pb-delta 1.6s ease-out forwards;
+}
+.pb-delta[data-dir='up'] { background: var(--color-accent); color: var(--color-forest-950); }
+.pb-delta[data-dir='down'] { background: var(--color-forest-700); color: var(--color-cream-50); }
+@keyframes pb-delta {
+  0% { opacity: 0; transform: translateY(6px); }
+  12% { opacity: 1; transform: translateY(0); }
+  75% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-4px); }
+}
 .pb-mo b { color: var(--color-accent); }
 .pb-year { margin: 0; font-size: 0.875rem; color: var(--color-cream-200); }
 .pb-year b { color: var(--color-cream-50); font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -238,4 +263,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .pb-preset, .pb-opt > span, .pb-cta { transition: none; }
+  /* Still show what changed, just without the motion. */
+  .pb-delta { animation: pb-delta-still 1.6s step-end forwards; opacity: 1; }
+  @keyframes pb-delta-still { to { opacity: 0; } }
 }
