@@ -2,24 +2,30 @@ import { PhoneCall } from 'lucide-react';
 import Reveal from '@/components/motion/Reveal';
 import { HERO } from '@/data/home';
 import { CTA, SITE } from '@/data/site';
-import WireframeBall from '@/components/motion/WireframeBall';
+import MetroWestMap from '@/components/motion/MetroWestMap';
 import StrokeText from '@/components/motion/StrokeText';
 import WhoFor from '@/components/home/WhoFor';
 
 /** SECTION 01 — Hero (dark). Full-bleed on forest-950 (the header colour on every page): wireframe-ball canvas,
  *  radial accent glow, then a left-to-right scrim, in that paint order.
  *
- *  Dimmed on 2026-12-07 (Srii: "the background should be dim, and the text
- *  should be highlighted"): the ball runs at 45% opacity and the scrim darkens
- *  the side the copy sits on, so the headline reads first and the ball reads
- *  as texture.
+ *  Background (Srii, 2026-12-07): a dot map of MetroWest from Census town
+ *  boundaries, with the eight towns we serve lit and a line arcing into
+ *  Ashland every few seconds. It replaces the wireframe ball, says "local"
+ *  where the ball said nothing, and runs near full strength on the right
+ *  while the scrim keeps the copy side dark.
  *
  *  Trimmed the same day: no longer a full screen tall, and the trade strip
  *  (WhoFor) sits inside the hero's bottom edge instead of in its own band. */
 export default function Hero() {
   return (
     <section className="on-dark relative overflow-hidden bg-forest-950">
-      <WireframeBall className="opacity-45" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-[38%] top-[40%] h-[50%] w-[100%] opacity-60 sm:-right-[12%] sm:top-0 sm:h-[78%] sm:w-[80%] sm:opacity-70 lg:-bottom-[70px] lg:-right-[7%] lg:top-[85px] lg:h-auto lg:w-[56%] lg:opacity-100"
+      >
+        <MetroWestMap />
+      </div>
 
       <div
         aria-hidden="true"
@@ -35,7 +41,7 @@ export default function Hero() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'linear-gradient(90deg, color-mix(in srgb, var(--color-forest-950) 85%, transparent) 0%, color-mix(in srgb, var(--color-forest-950) 55%, transparent) 55%, transparent 100%)',
+            'linear-gradient(90deg, color-mix(in srgb, var(--color-forest-950) 80%, transparent) 0%, color-mix(in srgb, var(--color-forest-950) 35%, transparent) 45%, transparent 65%)',
         }}
       />
 
