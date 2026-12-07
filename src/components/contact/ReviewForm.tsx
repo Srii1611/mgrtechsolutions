@@ -81,7 +81,7 @@ export default function ReviewForm({
       trackEvent('generate_lead', { form: 'review' });
     } catch {
       setErrors({
-        form: `We couldn't send that. Please call ${SITE.phone} and I'll pick it up directly.`,
+        form: `We couldn't send that. Please call ${SITE.phone} and we'll pick it up directly.`,
       });
       setStatus('idle');
     }
@@ -116,7 +116,7 @@ export default function ReviewForm({
             Send your URL. Get the 3 things costing you calls.
           </h2>
           <p className="mt-5 max-w-md text-[1.0625rem] leading-[1.7] text-ink-soft">
-            I&rsquo;ll personally look at your website and send back a short, honest review: the
+            We&rsquo;ll look at your website ourselves and send back a short, honest review: the
             three things most likely costing you phone calls, in plain English. Free. One email.
             No follow-up sequence.
           </p>
@@ -129,7 +129,7 @@ export default function ReviewForm({
           <a href={SITE.phoneHref} className="font-medium text-accent-ink underline">
             {SITE.phone}
           </a>{' '}
-          instead, I answer.
+          instead, we answer.
         </p>
       </noscript>
 
@@ -165,7 +165,7 @@ export default function ReviewForm({
         {!compact && (
         <div>
           <label htmlFor="lead-notes" className="eyebrow text-ink-soft">
-            ANYTHING I SHOULD KNOW?
+            ANYTHING WE SHOULD KNOW?
           </label>
           <textarea
             id="lead-notes"

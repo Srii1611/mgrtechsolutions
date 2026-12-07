@@ -113,11 +113,11 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
         </ol>
       </section>
 
-      {/* What I build */}
+      {/* What we build */}
       <section className="container-page ind-sec" aria-labelledby="ind-build-heading">
         <Reveal>
           <h2 id="ind-build-heading" className="ind-h2 ind-grad">
-            What I build
+            What we build
             <br />
             for {ind.buildFor}.
           </h2>
@@ -245,7 +245,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
         <Reveal>
           <h2 id="ind-others-heading" className="ind-h2 ind-grad">
             Other industries
-            <br />I build for.
+            <br />we build for.
           </h2>
         </Reveal>
         <ul className="ind-olinks">

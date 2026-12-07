@@ -142,10 +142,10 @@ export default function BlogIndexPage() {
           >
             <div>
               <h2 id="blog-review-h" className="text-[1.375rem] font-semibold leading-tight text-forest-950 md:text-[1.625rem]">
-                Rather I look at your site?
+                Rather we look at your site?
               </h2>
               <p className="mt-2 max-w-[46ch] text-[0.9375rem] leading-[1.6] text-ink-soft">
-                Send your website. I&rsquo;ll look at it myself and email back the 3 things most likely costing you
+                Send your website. We&rsquo;ll look at it ourselves and email back the 3 things most likely costing you
                 calls, in plain English. Free, one email, no follow-up sequence.
               </p>
             </div>
@@ -171,7 +171,7 @@ export default function BlogIndexPage() {
             <div className="my-5 h-[3px] w-[52px] rounded-sm bg-accent" aria-hidden="true" />
             <p className="max-w-[48ch] text-[1.0625rem] leading-[1.65] text-ink-soft">
               Every guide here explains how to do it yourself. If you&rsquo;d rather spend your time on jobs,
-              this is the work I do for local businesses, with one point of contact from the first call to
+              this is the work we do for local businesses, with one point of contact from the first call to
               launch.
             </p>
             <a

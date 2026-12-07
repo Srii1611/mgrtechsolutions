@@ -12,7 +12,7 @@ export type ParsedLeadResponse = {
   formError?: string;
 };
 
-const GENERIC_FALLBACK = `We couldn't send that. Please call ${SITE.phone} and I'll pick it up directly.`;
+const GENERIC_FALLBACK = `We couldn't send that. Please call ${SITE.phone} and we'll pick it up directly.`;
 
 /**
  * Turns a raw fetch response (status + parsed/unparsed body) from

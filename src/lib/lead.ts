@@ -104,7 +104,7 @@ export const LEAD_FIELDS = [
     type: 'text',
     inputMode: 'text',
     autoComplete: 'name',
-    placeholder: "So I know who I'm writing to",
+    placeholder: "So we know who we're writing to",
   },
   {
     key: 'phone',

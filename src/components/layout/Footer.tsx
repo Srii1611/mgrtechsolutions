@@ -68,7 +68,7 @@ export default function Footer() {
               Know a business that needs this? <span className="whitespace-nowrap text-accent">Earn 10%.</span>
             </h2>
             <p className="mt-3 text-[1rem] leading-relaxed text-mist md:text-[1.0625rem]">
-              Introduce me to a business that needs a website, SEO or ads. If they hire us, you get 10% of their first
+              Introduce us to a business that needs a website, SEO or ads. If they hire us, you get 10% of their first
               project, paid once they have paid.
             </p>
           </div>

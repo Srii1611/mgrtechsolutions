@@ -13,7 +13,7 @@
  *  - Real client work lives in WORK, labeled LIVE / BUILT / DEMO, and is not
  *    tied to any one industry.
  *  - Positioning (spec §4): sell one point of contact and no handoffs, never
- *    company size. "I" is fine where Srii speaks to the reader.
+ *    company size. The company speaks as "we".
  */
 import { LAUNCH, money, perMonth, priceLine, tierOf } from '@/data/prices';
 import type { GuidePage } from '@/data/related-guides';
@@ -36,7 +36,7 @@ export const PRICE_ANSWER = `${SITE_TIER.name} is ${SITE_PRICE} and ${SYSTEM_TIE
 
 const MISSED_CALL_LINE = `Missed-Call Rescue (${priceLine(MISSED_CALL)}) texts back anyone whose call you miss, so they wait for you instead of calling the next name on the list.`;
 
-const SEO_PRICE_LINE = `Local SEO plans start at ${priceLine(MAP_PACK)} plus a one-time setup, and work on the site you have or one I build.`;
+const SEO_PRICE_LINE = `Local SEO plans start at ${priceLine(MAP_PACK)} plus a one-time setup, and work on the site you have or one we build.`;
 
 export type IndustryStat = { value: number; prefix?: string; label: string };
 export type Pair = readonly [heading: string, text: string];
@@ -47,7 +47,7 @@ export type Industry = {
   short: string;
   /** Card title and pill. */
   name: string;
-  /** "What I build for {buildFor}." */
+  /** "What we build for {buildFor}." */
   buildFor: string;
   metaTitle: string;
   metaDescription: string;
@@ -427,12 +427,12 @@ export const INDUSTRIES_HUB = {
   whySmall:
     'Knowing the industry means skipping the basics and building what works: the pages, the proof and the calls to action your customers actually respond to. No explaining why reviews matter, or why the phone number belongs at the top.',
   closeHeading: ['Don’t see', 'your industry?'],
-  closeText: 'If a phone call or a visit is the goal, the site gets built around how your customers decide. Tell me what you do, and I’ll tell you straight how I’d build it.',
+  closeText: 'If a phone call or a visit is the goal, the site gets built around how your customers decide. Tell us what you do, and we’ll tell you straight how we’d build it.',
 } as const;
 
 export const INDUSTRY_CLOSE = {
   heading: ['Ready for a website that', 'brings the calls in?'],
-  text: 'Book a free 15-minute call. Tell me the work you want more of, and I’ll tell you what your site needs to win it.',
+  text: 'Book a free 15-minute call. Tell us the work you want more of, and we’ll tell you what your site needs to win it.',
 } as const;
 
 export type WorkStatus = 'LIVE' | 'BUILT' | 'DEMO';

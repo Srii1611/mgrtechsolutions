@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { parseLeadResponse } from '@/lib/lead-response';
 import { SITE } from '@/data/site';
 
-const GENERIC = `We couldn't send that. Please call ${SITE.phone} and I'll pick it up directly.`;
+const GENERIC = `We couldn't send that. Please call ${SITE.phone} and we'll pick it up directly.`;
 
 describe('parseLeadResponse', () => {
   it('200 -> no errors at all', () => {

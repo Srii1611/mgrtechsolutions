@@ -27,11 +27,11 @@ const FIELDS: {
   inputMode?: 'email' | 'tel' | 'url';
   autoComplete?: string;
 }[] = [
-  { key: 'name', label: 'Your name', hint: 'So I know who I’m writing to.', required: true, autoComplete: 'name' },
-  { key: 'business', label: 'Business name (optional)', hint: 'Helps me look you up before I reply.', autoComplete: 'organization' },
+  { key: 'name', label: 'Your name', hint: 'So we know who we’re writing to.', required: true, autoComplete: 'name' },
+  { key: 'business', label: 'Business name (optional)', hint: 'Helps us look you up before we reply.', autoComplete: 'organization' },
   { key: 'email', label: 'Email', hint: 'Used only to reply. No newsletter, no sequence.', required: true, type: 'email', inputMode: 'email', autoComplete: 'email' },
   { key: 'phone', label: 'Phone (optional)', hint: 'If you’d rather talk than read an email.', type: 'tel', inputMode: 'tel', autoComplete: 'tel' },
-  { key: 'website', label: 'Website (optional)', hint: 'Have one? I’ll look at it before I reply.', inputMode: 'url', autoComplete: 'url' },
+  { key: 'website', label: 'Website (optional)', hint: 'Have one? We’ll look at it before we reply.', inputMode: 'url', autoComplete: 'url' },
   { key: 'message', label: 'Message (optional)', hint: 'A sentence is plenty. What’s going on, and what would help?' },
 ];
 
@@ -112,7 +112,7 @@ export default function ContactForm({ initialMessage = '' }: { initialMessage?: 
         for (const [k, v] of Object.entries(body?.errors ?? {})) if (isContactFieldKey(k)) fieldErrors[k] = v;
         const formError = Object.keys(fieldErrors).length
           ? undefined
-          : body?.message ?? `We couldn’t send that. Please call ${SITE.phone} and I’ll pick it up directly.`;
+          : body?.message ?? `We couldn’t send that. Please call ${SITE.phone} and we’ll pick it up directly.`;
         setErrors({ ...fieldErrors, form: formError });
         focusFirst(fieldErrors);
         setStatus('idle');
@@ -121,7 +121,7 @@ export default function ContactForm({ initialMessage = '' }: { initialMessage?: 
       setStatus('sent');
       trackEvent('generate_lead', { form: 'contact' });
     } catch {
-      setErrors({ form: `We couldn’t send that. Please call ${SITE.phone} and I’ll pick it up directly.` });
+      setErrors({ form: `We couldn’t send that. Please call ${SITE.phone} and we’ll pick it up directly.` });
       setStatus('idle');
     }
   };
@@ -270,7 +270,7 @@ export default function ContactForm({ initialMessage = '' }: { initialMessage?: 
           </span>
         </button>
         <p className="max-w-[40ch] text-[0.9375rem] text-mist">
-          {SITE.replyTime} If it&rsquo;s urgent, call: miss me during business hours and I call back the same day.
+          {SITE.replyTime} If it&rsquo;s urgent, call: if we miss you during business hours, we call back the same day.
         </p>
       </div>
     </form>

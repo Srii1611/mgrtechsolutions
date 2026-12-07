@@ -13,9 +13,9 @@ export const SITE = {
   /** When calls are answered. Shown on the contact and about pages. */
   hours: 'Mon–Fri, 9am–7pm',
   /** What happens if a call is missed. */
-  callbackLine: 'IF I MISS YOUR CALL, I CALL BACK SAME DAY',
+  callbackLine: 'IF WE MISS YOUR CALL, WE CALL BACK SAME DAY',
   /** How fast a form or email gets an answer. */
-  replyTime: 'I reply by the next business day.',
+  replyTime: 'We reply by the next business day.',
   /** Free 15-minute call booking (Cal.com). */
   calLink: 'mgrtechsolutions/15min',
   calUrl: 'https://cal.com/mgrtechsolutions/15min',

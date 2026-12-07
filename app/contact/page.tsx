@@ -7,12 +7,12 @@ import { packageMessage, parseSelection } from '@/lib/package';
 export const metadata: Metadata = {
   title: 'Contact',
   description:
-    'Tell me what you need: a new website, a rebuild, local SEO, ads, social or AI automation. Call and talk to the person who would build it, or book a free 15-minute call.',
+    'Tell us what you need: a new website, a rebuild, local SEO, ads, social or AI automation. Call and talk to the person who would build it, or book a free 15-minute call.',
   alternates: { canonical: '/contact' },
 };
 
 const LINES: { text: string; accent?: boolean }[] = [
-  { text: 'Tell me what’s' },
+  { text: 'Tell us what’s' },
   { text: 'going on with' },
   { text: 'your business.', accent: true },
 ];
@@ -27,7 +27,7 @@ export default async function ContactPage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  // From the package builder's "Send me this package": the picks start the message.
+  // From the package builder's "Send us this package": the picks start the message.
   const params = await searchParams;
   // From the footer's "Refer a business" button: start the message as a referral.
   const initialMessage =

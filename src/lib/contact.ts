@@ -29,11 +29,11 @@ const WEBSITE_RE = /^(https?:\/\/)?([\w-]+\.)+[a-z]{2,}(\/\S*)?$/i;
 const optionalText = (max: number) => z.string().trim().max(max).optional();
 
 export const contactSchema = z.object({
-  name: z.string().trim().min(1, 'Your name, so I know who I’m writing to.').max(120),
+  name: z.string().trim().min(1, 'Your name, so we know who we’re writing to.').max(120),
   email: z
     .string()
     .trim()
-    .min(1, 'Your email, so I can reply.')
+    .min(1, 'Your email, so we can reply.')
     .max(320)
     .pipe(z.email('That doesn’t look like an email address.')),
   business: optionalText(160),

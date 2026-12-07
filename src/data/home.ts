@@ -3,7 +3,7 @@
  * never require touching markup (spec §3).
  *
  * Positioning rule (spec §4): nothing here may claim the company is one
- * person. First person singular is fine where Srii speaks to the reader.
+ * person. The company speaks as "we"; "I/my" only in the customer's voice.
  */
 
 /** S1 — Hero */
@@ -24,7 +24,7 @@ export const HERO = {
   headline: "You've paid for a website before.",
   headlineAccent: 'It looked fine. It never rang.',
   lede:
-    'I build hand-coded websites for MetroWest businesses that are engineered to do one thing: turn nearby searches into phone calls.',
+    'We build hand-coded websites for MetroWest businesses that are engineered to do one thing: turn nearby searches into phone calls.',
 } as const;
 
 /**
@@ -262,7 +262,7 @@ export const WORK = {
 export const PROCESS = {
   eyebrow: '— YOUR PART: 90 MINUTES',
   lede:
-    'You run your business; I build the site. Your total time investment is about 90 minutes: one conversation at the start, then two short reviews. Everything else — writing, coding, setup, launch — is on me.',
+    'You run your business; we build the site. Your total time investment is about 90 minutes: one conversation at the start, then two short reviews. Everything else — writing, coding, setup, launch — is on us.',
   primaryCta: 'Start with a call',
   swipeHint: 'SWIPE →',
   steps: [
@@ -378,8 +378,8 @@ export const DUAL_CLOSE = {
   eyebrow: '— TWO WAYS TO START',
   callHeading: 'Call and ask anything.',
   callBody:
-    "You reach the person who'd build your site — no sales script, no switchboard, no pressure. If I'm not the right fit, I'll say so.",
+    "You reach the person who'd build your site — no sales script, no switchboard, no pressure. If we're not the right fit, we'll say so.",
   reviewHeading: 'Get a free site review.',
   reviewBody:
-    "Send me your website's address. I'll send back a short, honest look at the 3 things most likely costing you calls — free, no strings, no follow-up spam.",
+    "Send us your website's address. We'll send back a short, honest look at the 3 things most likely costing you calls — free, no strings, no follow-up spam.",
 } as const;

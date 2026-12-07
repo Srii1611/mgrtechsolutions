@@ -78,7 +78,7 @@ export const PILLAR_WEB_DESIGN = {
   headline: 'A website that brings you customers,',
   headlineAccent: 'not just a page that exists.',
   body:
-    'I build every site from scratch for your business, with no ready-made templates. It loads quickly on a phone, it is easy for Google to read, and you own all of it.',
+    'We build every site from scratch for your business, with no ready-made templates. It loads quickly on a phone, it is easy for Google to read, and you own all of it.',
   checklist: [
     'Custom design, built for your business, not a theme with your logo on it',
     'Hand-coded with Next.js-style modern tooling, fast on any phone',
@@ -176,7 +176,7 @@ export const PILLAR_SEO = {
   headline: 'Be the business people find',
   headlineAccent: 'when they search on Google.',
   body:
-    'Customers search long before they call. SEO (search engine optimization) means the pages and articles on your site answer their questions, so Google shows you and not your competitor. I plan and write them with you.',
+    'Customers search long before they call. SEO (search engine optimization) means the pages and articles on your site answer their questions, so Google shows you and not your competitor. We plan and write them with you.',
   checklist: [
     'A content plan built from the questions your customers actually ask',
     'Service pages written in plain English, not keyword soup',
@@ -236,7 +236,7 @@ export const PILLAR_ECOMMERCE = {
   headline: 'An online store',
   headlineAccent: 'that takes orders any hour.',
   body:
-    'Selling products online is different from a regular website. I build the whole store: your products, a safe checkout, and shipping and tax. I also set it up so each product can show up on its own in Google.',
+    'Selling products online is different from a regular website. We build the whole store: your products, a safe checkout, and shipping and tax. We also set it up so each product can show up on its own in Google.',
   checklist: [
     'Product catalog built to scale, from a dozen items to a full inventory',
     'Secure checkout and payment processing, set up in your name',
@@ -288,7 +288,7 @@ export const PILLAR_GOOGLE_ADS = {
   headline: 'Paid ads that bring in calls',
   headlineAccent: 'you can count.',
   body:
-    'SEO takes months to build. Google Ads put you at the top of the search results starting this week, and you pay only when someone clicks. The search, the ad and the page they land on all need to say the same thing, and I make sure they do.',
+    'SEO takes months to build. Google Ads put you at the top of the search results starting this week, and you pay only when someone clicks. The search, the ad and the page they land on all need to say the same thing, and we make sure they do.',
   checklist: [
     'Campaign audit, keyword and competitor research to start',
     'Campaign structure built so keyword, ad, and landing page all match',
@@ -344,7 +344,7 @@ export const PILLAR_SOCIAL_MEDIA = {
   headline: 'Social media that shows',
   headlineAccent: 'you are active and trusted.',
   body:
-    'A homeowner comparing two contractors looks both up online. The one with recent photos and videos of real jobs usually gets the call. I take care of the posting so you can stay on the job.',
+    'A homeowner comparing two contractors looks both up online. The one with recent photos and videos of real jobs usually gets the call. We take care of the posting so you can stay on the job.',
   checklist: [
     'On-site shoots turned into videos and images every month',
     'Captions written for every post',
@@ -468,7 +468,7 @@ export const SERVICES_CLOSE = {
   eyebrow: '— FREE 10-MINUTE SITE REVIEW',
   headline: "Not sure which part you're missing?",
   body:
-    "Send me your URL. I'll tell you the 3 things most likely costing you calls. Free, honest, one email.",
+    "Send us your URL. We'll tell you the 3 things most likely costing you calls. Free, honest, one email.",
   callLabel: 'Call',
   secondaryCta: 'Free site review',
   secondaryHref: '/contact',

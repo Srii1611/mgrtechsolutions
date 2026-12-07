@@ -50,7 +50,7 @@ function same(a: Selection, b: Selection): boolean {
  * https://claude.ai/artifact/A2Tv4sPkb1DQmfQApTG42L). Used on /pricing (with the
  * trade row) and on every industry page (opened on that trade's package).
  * Up front and per month are the big numbers; year one is a smaller line.
- * "Send me this package" opens the contact form with the picks filled in.
+ * "Send us this package" opens the contact form with the picks filled in.
  */
 export default function PackageBuilder({
   initial,
@@ -201,7 +201,7 @@ export default function PackageBuilder({
             </button>
           )}
           <Link className="pb-cta" href={query ? `/contact?${query}` : '/contact'}>
-            Send me this package
+            Send us this package
           </Link>
           <a className="pb-call" href={SITE.phoneHref}>
             or call {SITE.phone}

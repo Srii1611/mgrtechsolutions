@@ -33,9 +33,9 @@ skim the site on a phone. Copy and UI should read fast and plainly.
 1. The string `508-306-1802` (the retired phone number) must never appear
    anywhere in `app/` or `src/`.
 2. Never claim the company is one person. Sell one accountable point of
-   contact and no handoffs — never company size. First-person singular is
-   fine where Srii speaks directly to the reader; claims about company size
-   are not.
+   contact and no handoffs — never company size. The company speaks as
+   "we" everywhere (Srii, 2026-12-07); "I/my" is only for the customer's own
+   voice (their questions, searches, form text and buttons).
 3. Never publish the street address.
 4. No hex color values outside `@theme` in `app/globals.css` — add a token,
    don't inline a color.

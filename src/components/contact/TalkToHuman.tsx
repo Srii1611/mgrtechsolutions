@@ -93,7 +93,7 @@ export default function TalkToHuman() {
             </a>
             <CopyButton done={copied === 'phone'} onClick={() => copy('phone', SITE.phone)} label="Copy phone number" />
           </div>
-          <p className="text-[0.875rem] text-mist">{SITE.hours}. Miss me during those hours and I call back the same day; otherwise, the next business day.</p>
+          <p className="text-[0.875rem] text-mist">{SITE.hours}. If we miss your call during those hours, we call back the same day; otherwise, the next business day.</p>
         </div>
       </div>
 
