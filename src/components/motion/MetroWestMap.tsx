@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { MAP_PINS, MAP_ROWS } from '@/data/metrowest-map';
+import { MAP_FOCUS, MAP_PINS, MAP_ROWS } from '@/data/metrowest-map';
 
 /** Reads a design token off :root as [r,g,b]. Canvas needs literal numbers,
  *  so tokens are resolved at runtime and colours stay in @theme (rule 4). */
@@ -29,10 +29,20 @@ type Arc = { from: number; born: number };
  * slow pulse, and every couple of seconds a line arcs from one town into
  * Ashland, home: a nearby search turning into a call.
  *
+ * Fills its box edge to edge (cover), with the served towns placed at
+ * `focusX`, so it works as a full-bleed background.
+ *
  * Canvas 2D, one draw per frame, paused when off screen or in a background
  * tab. Reduced motion draws one still frame: no pulses, no arcs (rule 5).
  */
-export default function MetroWestMap({ className = '' }: { className?: string }) {
+export default function MetroWestMap({
+  className = '',
+  /** Where the served towns' centre should land, as a fraction of the width. */
+  focusX = 0.72,
+}: {
+  className?: string;
+  focusX?: number;
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -50,8 +60,8 @@ export default function MetroWestMap({ className = '' }: { className?: string })
 
     const rows = MAP_ROWS.length;
     const cols = MAP_ROWS[0].length;
-    const centre = { x: (cols - 1) / 2, y: (rows - 1) / 2 };
-    const maxR = Math.min(cols, rows) / 2;
+    /** Dots within this many columns/rows of an edge fade out. */
+    const EDGE = 7;
     const homeIndex = Math.max(0, MAP_PINS.findIndex((p) => p.home));
     const home = MAP_PINS[homeIndex];
 
@@ -62,8 +72,8 @@ export default function MetroWestMap({ className = '' }: { className?: string })
       for (let x = 0; x < line.length; x++) {
         const ch = line[x];
         if (ch === ' ') continue;
-        const d = Math.hypot(x - centre.x, y - centre.y) / maxR;
-        dots.push({ x, y, lit: ch === '2', fade: Math.max(0, Math.min(1, (1 - d) / 0.35)), phase: Math.random() * Math.PI * 2 });
+        const edge = Math.min(x, y, cols - 1 - x, rows - 1 - y);
+        dots.push({ x, y, lit: ch === '2', fade: Math.min(1, (edge + 1) / EDGE), phase: Math.random() * Math.PI * 2 });
       }
     });
 
@@ -80,9 +90,12 @@ export default function MetroWestMap({ className = '' }: { className?: string })
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      unit = Math.min(w / cols, h / rows);
-      ox = (w - unit * cols) / 2 + unit / 2;
-      oy = (h - unit * rows) / 2 + unit / 2;
+      // COVER the box (like background-size: cover), then slide the grid so
+      // the served towns land at focusX, without ever exposing an edge.
+      unit = Math.max(w / cols, h / rows);
+      const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+      ox = clamp(focusX * w - MAP_FOCUS.x * (cols - 1) * unit, w - unit * (cols - 1) - unit / 2, unit / 2);
+      oy = clamp(0.5 * h - MAP_FOCUS.y * (rows - 1) * unit, h - unit * (rows - 1) - unit / 2, unit / 2);
     };
     const px = (x: number) => ox + x * unit;
     const py = (y: number) => oy + y * unit;
@@ -156,7 +169,7 @@ export default function MetroWestMap({ className = '' }: { className?: string })
       }
 
       // Pins, with a pulse ring each, staggered so they never beat together.
-      const showLabels = unit * cols > 420;
+      const showLabels = w >= 640;
       const fontPx = Math.max(10, Math.min(11.5, unit * 0.9));
       ctx.font = `500 ${fontPx}px ${MONO}`;
       ctx.textBaseline = 'middle';
@@ -235,7 +248,7 @@ export default function MetroWestMap({ className = '' }: { className?: string })
       ro.disconnect();
       document.removeEventListener('visibilitychange', play);
     };
-  }, []);
+  }, [focusX]);
 
   return <canvas ref={canvasRef} aria-hidden="true" className={`pointer-events-none h-full w-full ${className}`} />;
 }

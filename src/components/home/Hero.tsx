@@ -22,9 +22,9 @@ export default function Hero() {
     <section className="on-dark relative overflow-hidden bg-forest-950">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-[38%] top-[40%] h-[50%] w-[100%] opacity-60 sm:-right-[12%] sm:top-0 sm:h-[78%] sm:w-[80%] sm:opacity-70 lg:-bottom-[70px] lg:-right-[7%] lg:top-[85px] lg:h-auto lg:w-[56%] lg:opacity-100"
+        className="pointer-events-none absolute inset-x-0 bottom-0 top-[50%] opacity-75 [mask-image:linear-gradient(to_bottom,transparent,black_30%)] md:top-0 md:opacity-80 md:[mask-image:none] lg:opacity-100"
       >
-        <MetroWestMap />
+        <MetroWestMap focusX={0.8} />
       </div>
 
       <div
@@ -41,7 +41,7 @@ export default function Hero() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'linear-gradient(90deg, color-mix(in srgb, var(--color-forest-950) 80%, transparent) 0%, color-mix(in srgb, var(--color-forest-950) 35%, transparent) 45%, transparent 65%)',
+            'linear-gradient(90deg, color-mix(in srgb, var(--color-forest-950) 88%, transparent) 0%, color-mix(in srgb, var(--color-forest-950) 70%, transparent) 45%, color-mix(in srgb, var(--color-forest-950) 25%, transparent) 62%, transparent 72%)',
         }}
       />
 
