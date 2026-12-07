@@ -422,9 +422,6 @@ export const DUAL_CLOSE = {
  * page); the icons are mapped by slug in components/home/trade-icons.ts.
  */
 export const AUDIENCE = {
-  eyebrow: '— WHO WE BUILD FOR',
-  headline: 'Built for local trades and shops.',
-  intro: 'Pick your trade to see what we build for it.',
-  otherLead: 'Don’t see your trade?',
-  otherLink: 'Tell us what you do, and we’ll tell you straight if we’re a fit.',
+  eyebrow: 'WE BUILD FOR',
+  otherLead: 'Don’t see your trade? Ask us',
 } as const;

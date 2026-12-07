@@ -1,79 +1,79 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
-import Reveal from '@/components/motion/Reveal';
 import { TRADE_ICONS } from '@/components/home/trade-icons';
 import { AUDIENCE } from '@/data/home';
 import { INDUSTRIES } from '@/data/industries';
 
 /**
- * SECTION 01b — Who we build for (light). The home page's second section: a
- * visitor finds their trade before any sales copy, one tap from its page.
+ * Who we build for: a strip of trade cards along the bottom edge of the hero
+ * (Srii, 2026-12-07: "a small strip animation", replacing an eight-card grid
+ * that took most of a screen). The cards drift sideways in a marquee; each is
+ * a link to its industry page and carries the old grid's icon tile and arrow,
+ * so it reads as clickable.
  *
- * Server Component; only Reveal is client code. Two columns at 375px, four
- * from `md`. The hover lift is `motion-safe:` only, so reduced motion gets no
- * transform at all (CLAUDE.md rule 5).
+ * Pure CSS (`.trade-marquee` in globals.css), so this stays a Server
+ * Component. The list renders twice so the loop is seamless; the copy is
+ * aria-hidden and its links leave the tab order, so screen readers and
+ * keyboard users meet each trade once. Hover or focus pauses the drift;
+ * reduced motion stops it and the strip scrolls by hand instead.
  */
 export default function WhoFor() {
   return (
-    <section
+    <div
       id="who-we-build-for"
-      className="scroll-mt-24 border-b border-cream-300 bg-cream-100 py-14 md:py-20"
+      role="region"
       aria-labelledby="who-for-heading"
+      className="relative scroll-mt-24 border-t border-forest-800 py-4 md:py-5"
     >
-      <div className="container-page">
-        <Reveal>
-          <p className="eyebrow text-accent-ink">{AUDIENCE.eyebrow}</p>
-        </Reveal>
-        <Reveal delay={0.05}>
-          <h2 id="who-for-heading" className="h2-section mt-6 max-w-4xl text-forest-950">
-            {AUDIENCE.headline}
-          </h2>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <p className="mt-5 max-w-3xl text-[1.0625rem] leading-[1.7] text-ink-soft">{AUDIENCE.intro}</p>
-        </Reveal>
+      <h2 id="who-for-heading" className="eyebrow container-page mb-3 text-mist">
+        {AUDIENCE.eyebrow}
+      </h2>
 
-        <ul className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
-          {INDUSTRIES.map((ind, i) => {
-            const Icon = TRADE_ICONS[ind.slug];
-            return (
-              <Reveal as="li" key={ind.slug} delay={(i % 4) * 0.05}>
-                <Link
-                  href={`/industries/${ind.slug}`}
-                  className="group flex h-full min-h-[8.5rem] flex-col justify-between gap-4 rounded-2xl border border-cream-300 bg-cream-50 p-4 hover:border-accent-ink motion-safe:transition motion-safe:duration-200 motion-safe:hover:-translate-y-0.5 md:p-5"
-                >
-                  <span className="flex items-start justify-between">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-mint-100 text-accent-ink">
-                      {Icon ? <Icon className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" /> : null}
-                    </span>
-                    <ArrowUpRight
-                      className="h-5 w-5 text-ink-soft group-hover:text-accent-ink"
-                      strokeWidth={1.75}
-                      aria-hidden="true"
-                    />
-                  </span>
-                  <span className="text-[1rem] font-semibold leading-snug text-forest-950 md:text-[1.0625rem]">
-                    {ind.name}
-                  </span>
-                </Link>
-              </Reveal>
-            );
-          })}
-        </ul>
-
-        <Reveal delay={0.1}>
-          <p className="mt-8 text-[1rem] leading-[1.6] text-ink-soft">
-            {AUDIENCE.otherLead}{' '}
-            <Link
-              href="/contact"
-              className="font-medium text-accent-ink underline underline-offset-4"
+      <div className="trade-marquee">
+        <div className="trade-marquee__track">
+          {[0, 1].map((copy) => (
+            <ul
+              key={copy}
+              className="flex shrink-0 items-stretch gap-3 pr-3"
+              aria-hidden={copy === 1 ? true : undefined}
+              aria-label={copy === 0 ? 'Trades we build for' : undefined}
             >
-              {AUDIENCE.otherLink}
-              <ArrowRight className="ml-1 inline h-4 w-4 align-[-0.15em]" aria-hidden="true" />
-            </Link>
-          </p>
-        </Reveal>
+              {INDUSTRIES.map((ind) => {
+                const Icon = TRADE_ICONS[ind.slug];
+                return (
+                  <li key={ind.slug}>
+                    <Link
+                      href={`/industries/${ind.slug}`}
+                      tabIndex={copy === 1 ? -1 : undefined}
+                      className="group flex h-full items-center gap-3 whitespace-nowrap rounded-2xl border border-forest-700 bg-forest-900 py-2.5 pl-2.5 pr-4 text-[1rem] font-semibold text-cream-50 transition-colors hover:border-accent focus-visible:border-accent md:py-3 md:pl-3 md:pr-5 md:text-[1.0625rem]"
+                    >
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-mint-100 text-accent-ink md:h-11 md:w-11">
+                        {Icon ? <Icon className="h-5 w-5 md:h-6 md:w-6" strokeWidth={1.75} aria-hidden="true" /> : null}
+                      </span>
+                      {ind.name}
+                      <ArrowUpRight
+                        className="h-4 w-4 text-mist transition-colors group-hover:text-accent"
+                        strokeWidth={2}
+                        aria-hidden="true"
+                      />
+                    </Link>
+                  </li>
+                );
+              })}
+              <li>
+                <Link
+                  href="/contact"
+                  tabIndex={copy === 1 ? -1 : undefined}
+                  className="flex h-full items-center gap-2 whitespace-nowrap rounded-2xl border border-dashed border-forest-700 px-5 text-[1rem] font-semibold text-accent transition-colors hover:border-accent md:text-[1.0625rem]"
+                >
+                  {AUDIENCE.otherLead}
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </li>
+            </ul>
+          ))}
+        </div>
       </div>
-    </section>
+    </div>
   );
 }

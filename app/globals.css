@@ -573,3 +573,38 @@ html[data-nav='hidden'] [data-site-header] {
 .on-dark .contact-field:focus-visible {
   outline: none;
 }
+
+/* ─── Trade marquee (home, "Who we build for" strip) ───────────── */
+/* Two identical lists side by side; sliding the track by -50% lands the
+   second exactly where the first began, so the loop has no seam. Edges fade
+   through a mask so chips never hard-clip against the container. */
+.trade-marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, black 4%, black 96%, transparent);
+}
+
+.trade-marquee__track {
+  display: flex;
+  width: max-content;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .trade-marquee__track {
+    animation: trade-marquee 60s linear infinite;
+  }
+  .trade-marquee:hover .trade-marquee__track,
+  .trade-marquee:focus-within .trade-marquee__track {
+    animation-play-state: paused;
+  }
+}
+
+/* Reduced motion: no drift, and the strip scrolls by hand instead. */
+@media (prefers-reduced-motion: reduce) {
+  .trade-marquee {
+    overflow-x: auto;
+  }
+}
+
+@keyframes trade-marquee {
+  to { transform: translateX(-50%); }
+}
