@@ -449,7 +449,7 @@ export const ECOMMERCE_PAGE: ServicePageData = {
   guides: {
     eyebrow: 'GUIDES FROM OUR BLOG',
     heading: 'Read up before you decide.',
-    lede: 'Short, plain-English guides on the questions people ask us most about selling online. No sign-up needed.',
+    lede: 'Short guides on the questions people ask us most about selling online. No sign-up needed.',
     featured: {
       slug: 'mobile-first-website-design',
       kicker: 'Start here: phones',
@@ -468,7 +468,7 @@ export const ECOMMERCE_PAGE: ServicePageData = {
     lede: "Can't find your question? Call and ask. You'll get a straight answer from the person who would build it.",
     items: [
       { q: 'How much does an online store cost?', a: `Store starts from ${money(PRICES.commerce.tiers[0].oneTime)} and Store Pro from ${money(PRICES.commerce.tiers[1].oneTime)}. The final number follows your catalog (products, options, shipping and tax), so it is quoted in writing after one call. Commerce care, ${perMonth(PRICES.commerce.care.monthly)}, is required with every store.`, read: { slug: 'how-much-does-a-contractor-website-cost', label: 'what a website really costs' } },
-      { q: 'Which platform do you use?', a: 'If you have a platform in mind, we build on it. If you leave it to us, we choose based on what you need, usually Medusa, and explain the choice in plain English before you commit.' },
+      { q: 'Which platform do you use?', a: 'If you have a platform in mind, we build on it. If you leave it to us, we choose based on what you need, usually Medusa, and explain the choice before you commit.' },
       { q: 'Do I own the store?', a: 'Yes. The store, the domain and the payment accounts are in your name, and the content and products are yours.' },
       { q: 'Who gets the money from sales?', a: 'You do. Payments go straight to your own payment account.' },
       { q: 'How long does it take?', a: `A store takes ${LAUNCH.custom}. We aim to show you a working preview early, and your quote gives the dates.` },

@@ -1,5 +1,5 @@
 ---
-title: "Where Did That Job Come From? A Plain-English Guide to Tracking Your Leads"
+title: "Where Did That Job Come From? A Simple Guide to Tracking Your Leads"
 category: "Lead Generation"
 categorySlug: "lead-generation"
 ---

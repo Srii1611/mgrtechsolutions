@@ -214,11 +214,11 @@ export const SOCIAL_PAGE: ServicePageData = {
       },
       {
         title: 'Captions',
-        desc: 'Words written to sound like you, in plain English.',
+        desc: 'Words written to sound like you.',
         icon: ICON.doc,
         items: [
           [1, 'A caption written for every post'],
-          [1, 'Plain English, no jargon'],
+          [1, 'Written the way you talk to customers'],
           [1, 'Town and service mentioned where it fits'],
           [1, 'A clear next step, such as calling'],
         ],
@@ -475,7 +475,7 @@ export const SOCIAL_PAGE: ServicePageData = {
   guides: {
     eyebrow: 'GUIDES FROM OUR BLOG',
     heading: 'Read up before you decide.',
-    lede: 'Short, plain-English guides on the questions people ask us most about posting online. No sign-up needed.',
+    lede: 'Short guides on the questions people ask us most about posting online. No sign-up needed.',
   },
 
   faq: {

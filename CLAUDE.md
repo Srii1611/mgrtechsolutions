@@ -58,6 +58,10 @@ skim the site on a phone. Copy and UI should read fast and plainly.
 10. Never link a placeholder Calendly URL — either a real scheduling link or
     no link.
 11. No custom cursor.
+12. Never tell the reader the copy is "plain English", "simple" or "no jargon".
+    It can read as assuming they struggle with English (Srii, 2026-12-07; the
+    site is going multilingual). Write clearly instead and say what a thing is:
+    "a short monthly report", "a clear plan".
 
 ## Enforcement
 - `npm run verify:copy` mechanically enforces rules 1 and 2 (the phone

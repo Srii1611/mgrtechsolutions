@@ -12,7 +12,7 @@ import { SITE } from '@/data/site';
 export const metadata: Metadata = {
   title: 'Blog',
   description:
-    'Plain-English guides on getting found on Google, getting more calls, and running a website that books jobs, for local service businesses.',
+    'Practical guides on getting found on Google, getting more calls, and running a website that books jobs, for local service businesses.',
   alternates: { canonical: '/blog' },
 };
 
@@ -84,7 +84,7 @@ export default function BlogIndexPage() {
               calls, and building a website that books jobs
             </h1>
             <p className="mt-5 max-w-xl text-[1.0625rem] leading-[1.65] text-ink-soft">
-              {posts.length} plain-English guides for plumbers, contractors, cleaners, landscapers and other
+              {posts.length} practical guides for plumbers, contractors, cleaners, landscapers and other
               local service businesses.
             </p>
             <nav aria-labelledby="browse-topics" className="mt-10">
@@ -146,7 +146,7 @@ export default function BlogIndexPage() {
               </h2>
               <p className="mt-2 max-w-[46ch] text-[0.9375rem] leading-[1.6] text-ink-soft">
                 Send your website. We&rsquo;ll look at it ourselves and email back the 3 things most likely costing you
-                calls, in plain English. Free, one email, no follow-up sequence.
+                calls. Free, one email, no follow-up sequence.
               </p>
             </div>
             <ReviewForm showHeader={false} compact />

@@ -81,7 +81,7 @@ export const STICKERS: {
   below: [
     { lines: ['Real footage.', 'Never stock.'], tone: 'mint', tilt: 3 },
     { lines: ['Hello · Olá · Hola'], tone: 'outline', tilt: -4 },
-    { lines: ['Plain English.', 'No jargon.'], tone: 'paper', tilt: 5 },
+    { lines: ['Straight answers.', 'No pressure.'], tone: 'paper', tilt: 5 },
   ],
 };
 

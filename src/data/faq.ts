@@ -34,7 +34,7 @@ export const FAQ_META = {
 export const FAQ_HERO = {
   pill: 'FAQ',
   headline: 'Ask us anything. We answer straight.',
-  lede: "The things contractors ask us before they trust anyone with their website, answered in plain English. If yours isn't here, ask it.",
+  lede: "The things contractors ask us before they trust anyone with their website, with straight answers. If yours isn't here, ask it.",
 } as const;
 
 /** The hero chat window. `them` is the contractor, `us` is MGRTECH. */

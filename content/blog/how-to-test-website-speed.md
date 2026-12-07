@@ -1,5 +1,5 @@
 ---
-title: "Is Your Website Fast Enough? A Plain-English Guide to Testing Speed and Understanding the Numbers"
+title: "Is Your Website Fast Enough? How to Test Speed and Read the Numbers"
 category: "Website Performance"
 categorySlug: "website-performance"
 ---
@@ -40,16 +40,16 @@ A rough summary grade. Don't obsess over it, but use it as a guide:
 - **Below 50:** Actively hurting you. Prioritize fixes.
 
 ### Largest Contentful Paint (LCP)
-Plain English: *how long until the main content of the page appears.* This is the single most important speed number. Under 2.5 seconds is good; over 4 seconds is poor. If your LCP is bad, visitors are staring at a blank or half-built page.
+What it means: *how long until the main content of the page appears.* This is the single most important speed number. Under 2.5 seconds is good; over 4 seconds is poor. If your LCP is bad, visitors are staring at a blank or half-built page.
 
 ### Interaction to Next Paint (INP)
-Plain English: *how fast the page reacts when someone taps something.* If a customer taps your phone number or menu and nothing happens for a moment, that's poor INP. Under 200 milliseconds is good.
+What it means: *how fast the page reacts when someone taps something.* If a customer taps your phone number or menu and nothing happens for a moment, that's poor INP. Under 200 milliseconds is good.
 
 ### Cumulative Layout Shift (CLS)
-Plain English: *does the page jump around while loading?* You know the frustration of going to tap a button and having it leap away because an ad or image loaded above it. That's CLS. Under 0.1 is good. Layout jumps cause mis-taps and instant exits.
+What it means: *does the page jump around while loading?* You know the frustration of going to tap a button and having it leap away because an ad or image loaded above it. That's CLS. Under 0.1 is good. Layout jumps cause mis-taps and instant exits.
 
 ### Time to First Byte (TTFB)
-Plain English: *how fast your web hosting responds.* Before anything can display, your server has to answer. Under about 0.8 seconds is good. A slow TTFB usually means cheap, overloaded hosting — and no amount of page tuning fully fixes a slow server.
+What it means: *how fast your web hosting responds.* Before anything can display, your server has to answer. Under about 0.8 seconds is good. A slow TTFB usually means cheap, overloaded hosting — and no amount of page tuning fully fixes a slow server.
 
 ### Total page size and requests
 Often buried in the report details: how many megabytes your page is and how many separate files it loads. A lean local business page is typically under 2 MB. If your homepage is 8 MB, the cause is almost always huge, unoptimized photos.

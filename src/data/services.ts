@@ -179,7 +179,7 @@ export const PILLAR_SEO = {
     'Customers search long before they call. SEO (search engine optimization) means the pages and articles on your site answer their questions, so Google shows you and not your competitor. We plan and write them with you.',
   checklist: [
     'A content plan built from the questions your customers actually ask',
-    'Service pages written in plain English, not keyword soup',
+    'Service pages written for customers, not keyword soup',
     'Articles that build trust and keep bringing in search traffic',
     'On-page SEO done properly: titles, structure, internal links',
     'Technical SEO audit and fixes, plus Google Business Profile management',
@@ -196,7 +196,7 @@ export const PILLAR_SEO = {
     "A page for each service and town",
     "Articles that answer customer questions",
     "Your Google Maps listing kept current",
-    "A monthly report in plain English",
+    "A short monthly report",
   ],
   fanCards: [
     {
@@ -417,11 +417,11 @@ export const PILLAR_AUTOMATION = {
   headline: 'Every inquiry gets a reply,',
   headlineAccent: 'even at 11 at night.',
   body:
-    'When someone contacts you, they hear back within seconds, even while you are on a job or asleep. Quotes that went quiet get a friendly follow-up, and you get a short plain-English summary of every lead.',
+    'When someone contacts you, they hear back within seconds, even while you are on a job or asleep. Quotes that went quiet get a friendly follow-up, and you get a short summary of every lead.',
   checklist: [
     'Contact forms that actually reach you, and confirm instantly to the customer',
     'Automatic first replies, so every inquiry feels answered',
-    'Lead summaries delivered to you in plain English',
+    'A short summary of every lead, sent to you',
     "Follow-up sequences for quotes and estimates that haven't heard back",
     'Built on your site, under your control, no mystery subscriptions',
   ],
@@ -429,14 +429,14 @@ export const PILLAR_AUTOMATION = {
   timeline: [
     { time: '11:04 PM', event: 'NEW INQUIRY', detail: '"Need an estimate for a bathroom retile"' },
     { time: '11:04 PM', event: 'AUTO-REPLY SENT', detail: '"Thanks! You\'ll hear from us by morning."' },
-    { time: '11:04 PM', event: 'NOTIFICATION TO YOU', detail: 'summary in plain English' },
+    { time: '11:04 PM', event: 'NOTIFICATION TO YOU', detail: 'short lead summary' },
     { time: 'NEXT AM', event: 'YOU CALL BACK', detail: 'lead is warm, not gone' },
   ],
   sceneChecks: [
     "The customer gets an instant confirmation",
     "An automatic first reply, any hour",
     "Follow-up on quotes that went quiet",
-    "A plain-English summary sent to you",
+    "A short summary sent to you",
   ],
   fanCards: [
     {

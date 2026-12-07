@@ -5,7 +5,7 @@ categorySlug: "business-growth"
 ---
 Ask five web companies what a contractor website costs and you'll get five wildly different answers — anywhere from "free, build it tonight" to $25,000. Both extremes can be the wrong answer for the same business. The truth is that "a website" isn't one product; it's a range of options that suit different stages of a business, and knowing what each tier actually buys you is the only way to avoid overpaying or underbuying.
 
-Here's a plain-English breakdown of the real price ranges in 2026, what's included at each level, the ongoing costs nobody mentions upfront, and how to decide what's right for where your business is now.
+Here's a clear breakdown of the real price ranges in 2026, what's included at each level, the ongoing costs nobody mentions upfront, and how to decide what's right for where your business is now.
 
 ## The Four Realistic Tiers
 

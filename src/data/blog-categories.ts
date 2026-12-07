@@ -13,7 +13,7 @@ export const CATEGORIES: BlogCategory[] = [
     slug: 'ai-search',
     tagline: 'Getting recommended by AI assistants, not just found on Google.',
     description:
-      'Plain-English guidance on getting your business found and recommended by AI assistants and modern search engines.',
+      'Practical guidance on getting your business found and recommended by AI assistants and modern search engines.',
     icon: '/blog/cat-ai-search.svg',
   },
   {

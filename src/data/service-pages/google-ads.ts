@@ -34,7 +34,7 @@ export const GOOGLE_ADS_PAGE: ServicePageData = {
       { title: 'Calls and forms tracked', text: 'We count real leads, not just clicks.' },
       { title: 'Your ad accounts', text: 'Google and Meta accounts stay in your name.' },
       { title: 'No markup on spend', text: 'You pay Google and Meta directly.' },
-      { title: 'Monthly report', text: 'Leads and cost per lead, in plain English.' },
+      { title: 'Monthly report', text: 'What came in, and what each lead cost.' },
     ],
   },
 
@@ -86,9 +86,9 @@ export const GOOGLE_ADS_PAGE: ServicePageData = {
         tag: 'Ownership',
         title: 'Your ad account belongs to someone else',
         peek: 'You cannot see or take your own history.',
-        body: 'Some agencies run ads from their own accounts and add a markup to the spend. You cannot see everything, and you cannot take it with you.',
+        body: 'When the ad account is in someone else’s name and a markup sits on the spend, you cannot see everything, and you cannot take it with you.',
         points: [
-          'The ad account is in the agency’s name',
+          'The ad account is in someone else’s name',
           'A markup is added to what you pay Google',
           'Reports are summaries you cannot check',
           'Leaving means starting from zero',
@@ -278,7 +278,7 @@ export const GOOGLE_ADS_PAGE: ServicePageData = {
         text: 'We look at what you already run, what your competitors run, and what you want more of.',
         we: ['Audit any existing ad accounts', 'Research keywords and competitors', 'Choose services and towns to start with', 'Set a monthly ad budget with you'],
         you: ['One phone call about your business', 'Tell us your best jobs', 'Decide your monthly ad budget'],
-        get: ['A clear plan, in plain English', 'A written quote'],
+        get: ['A clear plan', 'A written quote'],
       },
       {
         title: 'Build and track',
@@ -297,7 +297,7 @@ export const GOOGLE_ADS_PAGE: ServicePageData = {
       {
         title: 'Report and improve',
         text: 'Every month we show what happened and improve what is working.',
-        we: ['Send a plain-English report', 'Hold a call to go through it', 'Test new ads and pages', 'Move budget to what works'],
+        we: ['Send a short monthly report', 'Hold a call to go through it', 'Test new ads and pages', 'Move budget to what works'],
         you: ['Read the report and join the call', 'Tell us about new services or slow weeks'],
         get: ['A report on leads and cost per lead', 'A plan for next month'],
       },
@@ -409,7 +409,7 @@ export const GOOGLE_ADS_PAGE: ServicePageData = {
       { label: 'Your time', cells: ['Hours every week', 'Depends on the person', 'More meetings and more people to brief', 'Hiring and managing someone'], us: 'About an hour to start, then a monthly call' },
       { label: 'Tracking', cells: ['Whatever you set up', 'Depends on the person', 'Usually offered, sometimes extra', 'Depends on the hire'], us: 'Calls and forms tracked before launch' },
       { label: 'Ad account', cells: ['Yours', 'Ask before you hire', 'Ask before you sign', 'Yours'], us: 'In your name, no markup on spend' },
-      { label: 'Reporting', cells: ['Whatever the platform shows', 'Depends on the person', 'Often long reports full of jargon', 'Depends on the hire'], us: 'Leads and cost per lead, in plain English' },
+      { label: 'Reporting', cells: ['Whatever the platform shows', 'Depends on the person', 'Detailed reports, usually with a dashboard', 'Depends on the hire'], us: 'Leads and cost per lead, with a call to go through it' },
       { label: 'Cost', cells: ['Lowest fee, most of your time', 'Varies, and reporting is often extra', 'Highest', 'Salary, tools and management time'], us: `${perMonth(PRICES.ads.tiers[0].monthly)} for one platform, ${perMonth(PRICES.ads.tiers[1].monthly)} for both. Ad spend is extra` },
     ],
     note: 'If one of the others fits you better, we will tell you. More reading:',
@@ -479,7 +479,7 @@ export const GOOGLE_ADS_PAGE: ServicePageData = {
   guides: {
     eyebrow: 'GUIDES FROM OUR BLOG',
     heading: 'Read up before you decide.',
-    lede: 'Short, plain-English guides on the questions people ask us most about paid ads. No sign-up needed.',
+    lede: 'Short guides on the questions people ask us most about paid ads. No sign-up needed.',
   },
 
   faq: {

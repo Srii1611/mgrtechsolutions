@@ -5,7 +5,7 @@ categorySlug: "website-performance"
 ---
 You've probably been told your website needs to be "mobile-first" — maybe by a web designer, maybe by a marketing email, maybe by a nagging feeling every time you pull up your own site on your phone. But what does the phrase actually mean? It's not just jargon, and it's not the same as "my site works on phones." Once you understand the difference, a lot of website advice suddenly makes sense.
 
-Here's the concept in plain language, why it came about, and how to tell whether your own website passes the test.
+Here's what the concept means, why it came about, and how to tell whether your own website passes the test.
 
 ## What Mobile-First Actually Means
 

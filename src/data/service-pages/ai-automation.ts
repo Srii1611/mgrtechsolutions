@@ -112,7 +112,7 @@ export const AI_AUTOMATION_PAGE: ServicePageData = {
       'The customer gets an instant confirmation',
       'An automatic first reply, any hour',
       'Follow-up on quotes that went quiet',
-      'A plain-English summary sent to you',
+      'A short summary sent to you',
     ],
     scene: 'auto',
   },
@@ -160,7 +160,7 @@ export const AI_AUTOMATION_PAGE: ServicePageData = {
         text: 'You see what came in, what was answered and what is waiting, with no mystery subscriptions.',
         points: [
           'One log for calls and inquiries',
-          'Plain-English lead summaries',
+          'Short lead summaries',
           'Accounts set up in your name',
           'No hidden recurring fees',
         ],
@@ -208,7 +208,7 @@ export const AI_AUTOMATION_PAGE: ServicePageData = {
           [1, 'Automatic first reply to new inquiries'],
           [1, 'Replies by text or email, as fits the lead'],
           [1, 'Quiet hours so you are never woken needlessly'],
-          [1, 'Messages written in plain English'],
+          [1, 'Messages in wording you approve'],
         ],
       },
       {
@@ -248,7 +248,7 @@ export const AI_AUTOMATION_PAGE: ServicePageData = {
         ],
       },
       {
-        title: 'Plain-English summaries',
+        title: 'Short summaries',
         desc: 'Short summaries of each lead, so you know what to do next.',
         icon: ICON.doc,
         items: [
@@ -284,7 +284,7 @@ export const AI_AUTOMATION_PAGE: ServicePageData = {
         text: 'We start by finding out how calls and requests come in today, and where they slip.',
         we: ['Map how calls, forms and messages arrive', 'Find where leads get lost', 'Choose what to automate first', 'Plan your messages'],
         you: ['One phone call about your business', 'Tell us how you like to talk to customers', 'Share your phone and form details'],
-        get: ['A clear plan, in plain English', 'A written quote'],
+        get: ['A clear plan', 'A written quote'],
       },
       {
         title: 'Write and connect',
@@ -485,7 +485,7 @@ export const AI_AUTOMATION_PAGE: ServicePageData = {
   guides: {
     eyebrow: 'GUIDES FROM OUR BLOG',
     heading: 'Read up before you decide.',
-    lede: 'Short, plain-English guides on the questions people ask us most about answering leads. No sign-up needed.',
+    lede: 'Short guides on the questions people ask us most about answering leads. No sign-up needed.',
   },
 
   faq: {

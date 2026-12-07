@@ -23,7 +23,7 @@ export const SEO_PAGE: ServicePageData = {
   meta: {
     title: 'SEO for Local Businesses',
     description:
-      'Local SEO for contractors and service businesses in MetroWest Massachusetts: Google Business Profile, a page for every town and service, and a plain-English monthly report.',
+      'Local SEO for contractors and service businesses in MetroWest Massachusetts: Google Business Profile, a page for every town and service, and a short monthly report.',
   },
 
   hero: {
@@ -33,7 +33,7 @@ export const SEO_PAGE: ServicePageData = {
     lede: 'We set up your Google listing, your town and service pages, and your articles so Google knows what you do and where. It is a monthly service with a report you can read.',
     facts: [
       { title: 'Monthly service', text: 'Work happens every month, not once.' },
-      { title: 'Plain-English report', text: 'You see what moved and what we did.' },
+      { title: 'Monthly report', text: 'You see what moved and what we did.' },
       { title: 'Your accounts', text: 'Google listing and analytics stay in your name.' },
       { title: 'No rank promises', text: 'Nobody can honestly guarantee a position.' },
     ],
@@ -108,7 +108,7 @@ export const SEO_PAGE: ServicePageData = {
       'A page for each service and town',
       'Articles that answer customer questions',
       'Your Google Maps listing kept current',
-      'A monthly report in plain English',
+      'A short monthly report',
     ],
     scene: 'seo',
   },
@@ -129,7 +129,7 @@ export const SEO_PAGE: ServicePageData = {
         ],
       },
       {
-        tag: 'Plain English',
+        tag: 'Clear reporting',
         title: 'You always know what we did',
         text: 'Every month you get a short report and a call to talk through it. No dashboards you have to learn.',
         points: [
@@ -207,7 +207,7 @@ export const SEO_PAGE: ServicePageData = {
           [1, 'Website content development for new and existing pages'],
           [1, 'A separate page for each service you offer'],
           [1, 'A separate page for each town you work in'],
-          [1, 'Plain-English writing, not keyword stuffing'],
+          [1, 'Written for customers, not keyword stuffing'],
           [1, 'Questions and answers written into the pages'],
           [1, 'Links between related pages'],
         ],
@@ -268,7 +268,7 @@ export const SEO_PAGE: ServicePageData = {
         icon: ICON.chart,
         read: { slug: 'local-seo-vs-paid-ads', label: 'Local SEO vs paid ads' },
         items: [
-          [1, 'Monthly SEO report in plain English'],
+          [1, 'Monthly SEO report'],
           [1, 'A monthly consulting call'],
           [1, 'Keyword tracking dashboard and Google Analytics'],
           [1, 'A plan for next month, every month'],
@@ -289,7 +289,7 @@ export const SEO_PAGE: ServicePageData = {
         text: 'We start by finding out where you stand today and which searches matter most.',
         we: ['Review your Google listing, site and directory listings', 'Research the searches in your trade and towns', 'See who outranks you and why', 'Choose priority services and towns with you'],
         you: ['One phone call about your business', 'Share logins you already have', 'Tell us which jobs you want more of'],
-        get: ['A clear plan, in plain English', 'A written quote'],
+        get: ['A clear plan', 'A written quote'],
       },
       {
         title: 'Fix the foundation',
@@ -308,7 +308,7 @@ export const SEO_PAGE: ServicePageData = {
       {
         title: 'Report and improve',
         text: 'Every month we show what moved, then adjust the plan.',
-        we: ['Send a plain-English report', 'Hold a consulting call', 'Update keywords, pages and your listing', 'Plan the next month'],
+        we: ['Send a short monthly report', 'Hold a consulting call', 'Update keywords, pages and your listing', 'Plan the next month'],
         you: ['Read the report and join the call', 'Tell us about new jobs, towns or services'],
         get: ['A report you can read', 'A plan for next month'],
       },
@@ -420,7 +420,7 @@ export const SEO_PAGE: ServicePageData = {
       { label: 'Your time', cells: ['Hours every week', 'Depends on the person', 'More meetings and more people to brief', 'Hiring and managing someone'], us: 'About one hour to start, then a monthly call' },
       { label: 'Website and listing', cells: ['You do it all', 'Depends on the person', 'Often a separate team', 'Depends on the hire'], us: 'We do the pages, listing and articles together' },
       { label: 'Ownership', cells: ['Yours', 'Ask before you hire', 'Ask before you sign', 'Yours'], us: 'Listing, analytics and content in your name' },
-      { label: 'Reporting', cells: ['Whatever you build', 'Depends on the person', 'Often long reports full of jargon', 'Depends on the hire'], us: 'A short monthly report in plain English' },
+      { label: 'Reporting', cells: ['Whatever you build', 'Depends on the person', 'Detailed reports, usually with a dashboard', 'Depends on the hire'], us: 'A short monthly report, with a call to go through it' },
       { label: 'Cost', cells: ['Lowest upfront, most of your time', 'Varies, and reporting is often extra', 'Highest', 'Salary, tools and management time'], us: `${perMonth(PRICES.seo.tiers[0].monthly)} to ${perMonth(PRICES.seo.tiers[2].monthly)}, shown openly` },
     ],
     note: 'If one of the others fits you better, we will tell you. More reading:',
@@ -490,7 +490,7 @@ export const SEO_PAGE: ServicePageData = {
   guides: {
     eyebrow: 'GUIDES FROM OUR BLOG',
     heading: 'Read up before you decide.',
-    lede: 'Short, plain-English guides on the questions people ask us most about being found on Google. No sign-up needed.',
+    lede: 'Short guides on the questions people ask us most about being found on Google. No sign-up needed.',
   },
 
   faq: {

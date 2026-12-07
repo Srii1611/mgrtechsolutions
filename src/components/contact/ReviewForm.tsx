@@ -117,7 +117,7 @@ export default function ReviewForm({
           </h2>
           <p className="mt-5 max-w-md text-[1.0625rem] leading-[1.7] text-ink-soft">
             We&rsquo;ll look at your website ourselves and send back a short, honest review: the
-            three things most likely costing you phone calls, in plain English. Free. One email.
+            three things most likely costing you phone calls. Free. One email.
             No follow-up sequence.
           </p>
         </>

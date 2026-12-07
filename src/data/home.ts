@@ -68,7 +68,7 @@ export const STAGES = {
   intro:
     "A website people trust. SEO and ads that put it in front of people searching today. Follow-up fast enough that they don't call someone else. Content that proves you're busy and real. Skip one and the rest leak — a site nobody finds is a brochure, a site people find but don't trust is a bounce, and a site that gets you calls you never answer is just an expensive way to feed your competitors.",
   introSecondary:
-    "Here's what each service is in plain English, why it matters, and exactly what we build for it.",
+    "Here's what each service does, why it matters, and exactly what we build for it.",
 
   /** The hinge. Full-bleed accent band, sits between stages 03 and 04. */
   hinge: {
@@ -203,7 +203,7 @@ export const STAGES = {
 
   closer: [
     'The website makes people pick you. SEO and ads bring them to you. AI automation makes sure you’re the one who actually gets back to them. Content keeps you looking like the busy, trusted business you are.',
-    'Most agencies sell you one of these and leave you to stitch the rest together from four other vendors — which is exactly why so many businesses have a website they paid good money for and a phone that doesn’t ring. We plan all five together, with one point of contact, because each one only pays off when the others are doing their job.',
+    'Bought one at a time from different vendors, these five rarely line up — which is why a business can have a website it paid good money for and a phone that doesn’t ring. We plan all five together, with one point of contact, because each one only pays off when the others are doing their job.',
   ],
   cta: 'See where you stand right now: a free 10-minute audit of your map ranking, your website, and how long you actually take to respond.',
 } as const;
@@ -293,7 +293,7 @@ export const PROCESS = {
       yourTime: "15 min",
       track: "client",
       body:
-        "Most agencies send a drawing in week four. You get a real website on day three — your name, your services, your area, a way to call, and it looks right on a phone. Not a template with your logo stuck on.",
+        "You get a real website on day three, not a drawing — your name, your services, your area, a way to call, and it looks right on a phone. Not a template with your logo stuck on.",
       bullets: [
         "\"The phone number should be bigger\"",
         "\"We don't do that service any more\"",

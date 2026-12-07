@@ -254,7 +254,7 @@ export const WD_INCLUDED = {
     {
       title: 'Speed and security',
       desc: 'A fast, safe site keeps visitors on the page and keeps Google happy.',
-      read: { slug: 'how-to-test-website-speed', label: 'Website speed in plain English' },
+      read: { slug: 'how-to-test-website-speed', label: 'How to test your website speed' },
       icon: 'M12 21h24v19H12zM17 21v-6a7 7 0 0 1 14 0v6M24 29v5',
       items: [
         [1, 'Lean, hand-written code with no heavy page-builder add-ons'],
@@ -537,7 +537,7 @@ export const WD_INDUSTRIES = {
 export const WD_GUIDES = {
   eyebrow: 'GUIDES FROM OUR BLOG',
   heading: 'Read up before you decide.',
-  lede: 'Short, plain-English guides on the questions people ask us most about websites. No sign-up needed.',
+  lede: 'Short guides on the questions people ask us most about websites. No sign-up needed.',
 } as const;
 
 /* ── 12 FAQ ─────────────────────────────────────────────────────── */
