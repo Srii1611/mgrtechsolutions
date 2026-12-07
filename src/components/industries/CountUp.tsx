@@ -7,7 +7,15 @@ import { animate, useInView, useReducedMotion } from 'framer-motion';
  * A number that counts up from 0 once it scrolls into view. Server render and
  * reduced motion show the final value, so the number is never missing.
  */
-export default function CountUp({ value, prefix = '' }: { value: number; prefix?: string }) {
+export default function CountUp({
+  value,
+  prefix = '',
+  suffix = '',
+}: {
+  value: number;
+  prefix?: string;
+  suffix?: string;
+}) {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: '0px 0px -10% 0px' });
@@ -27,6 +35,7 @@ export default function CountUp({ value, prefix = '' }: { value: number; prefix?
     <span ref={ref}>
       {prefix}
       {n.toLocaleString('en-US')}
+      {suffix}
     </span>
   );
 }

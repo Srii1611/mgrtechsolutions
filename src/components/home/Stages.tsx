@@ -2,6 +2,7 @@ import { MonitorSmartphone, MapPin, Megaphone, PhoneCall, Camera } from 'lucide-
 import Link from 'next/link';
 import Reveal from '@/components/motion/Reveal';
 import StageBeam from '@/components/motion/StageBeam';
+import StatRow from '@/components/home/StatRow';
 import StageSegment, { StagePhone, type StageScreen } from '@/components/home/StageSegment';
 import { STAGES } from '@/data/home';
 
@@ -158,15 +159,11 @@ function Stage({
           </h3>
         </Reveal>
 
-        {/* Home keeps one paragraph: the one carrying the sourced figures
-            when the stage cites any, so the source line below still matches.
-            The build list and cost line live on each service page
-            (home trim, 2026-12-04). */}
-        <Reveal delay={0.1}>
-          <p className="mt-5 max-w-2xl text-[1.0625rem] leading-[1.7] text-ink-soft">
-            {(stage.sources.length > 0 && stage.body.find((p) => /\d/.test(p))) || stage.body[0]}
-          </p>
-        </Reveal>
+        {/* Numbers first (Srii, 2026-12-07): each stage shows its figures as
+            a counted stat row and one closing line, in place of the paragraph
+            that carried them. The body paragraphs, build list and cost line
+            stay in the data for the service pages' wording. */}
+        <StatRow stats={stage.stats} takeaway={stage.takeaway} />
 
         <Reveal delay={0.15}>
           <Link

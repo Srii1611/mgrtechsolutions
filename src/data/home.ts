@@ -88,6 +88,13 @@ export const STAGES = {
         "Someone finds you sitting next to two competitors, and the comparison happens fast — people form an impression of a website in well under a second, and most of that impression is design and load speed before they've read a word. That's why every site is hand-coded: no templates, no page builders, no rented themes.",
         'Looking good is only half of it. 97% of consumers read reviews for local businesses. 68% won’t use one rated under four stars. 47% won’t use one with fewer than 20 reviews. For a homeowner about to let a stranger into their house, your site and your reviews are the background check.',
       ],
+      stats: [
+        { value: 97, suffix: '%', label: 'of consumers read reviews for local businesses' },
+        { value: 68, suffix: '%', label: 'won’t use a business rated under four stars' },
+        { value: 47, suffix: '%', label: 'won’t use one with fewer than 20 reviews' },
+      ],
+      takeaway:
+        'For a homeowner about to let a stranger into their house, your site and your reviews are the background check.',
       buildLabel: 'What we build',
       build: [
         'Custom design, hand-coded — no templates, no page builders, and under two seconds to load on a phone',
@@ -112,6 +119,12 @@ export const STAGES = {
         'When someone two towns over pulls out their phone and searches "drywall contractor near me," Google doesn\'t show them ten blue links. It shows a map with three businesses pinned to the top. That box is where the decision starts, and for most people it\'s where it ends.',
         'Nearly half of all Google searches are looking for something local, and the map box takes about 44% of the clicks on them — more than the organic results and the paid ads combined. Businesses inside it get 126% more traffic and 93% more calls, clicks and direction requests than the businesses ranked just below at positions four through ten. Being on page one isn’t the goal. Being in the box is.',
       ],
+      stats: [
+        { value: 44, suffix: '%', label: 'of clicks on local searches go to the map box' },
+        { value: 126, suffix: '%', label: 'more traffic for businesses in the box than those ranked 4–10' },
+        { value: 93, suffix: '%', label: 'more calls, clicks and direction requests' },
+      ],
+      takeaway: 'Being on page one isn’t the goal. Being in the box is.',
       buildLabel: 'What we build',
       build: [
         'Google Business Profile set up correctly — legal name, right primary and secondary categories, verified address, service areas mapped to the towns you actually work in',
@@ -138,6 +151,13 @@ export const STAGES = {
         "SEO and content compound — most businesses see real movement in rankings and traffic over three to six months, not weeks. Ads can generate leads within days of launching, because you're paying for placement rather than waiting to earn it. The two work together, not as a replacement for each other.",
         "What makes ads pay is alignment. The keyword someone searches, the ad they see, and the page they land on all have to say the same thing. Misalignment between those three is where most wasted ad spend comes from, and it's the first thing we fix.",
       ],
+      stats: [
+        { text: 'Days', label: 'for ads to start bringing leads once they launch' },
+        { text: '3–6', label: 'months for SEO to show real movement' },
+        { value: 0, suffix: '%', label: 'markup on your ad spend — you pay Google and Meta directly' },
+      ],
+      takeaway:
+        'The search, the ad and the page it lands on have to say the same thing. That’s the first thing we fix.',
       buildLabel: 'What we build',
       build: [
         'Keyword and competitor research, and a campaign structure where your keyword, ad, and landing page all match',
@@ -161,6 +181,12 @@ export const STAGES = {
         'Small businesses answer only about 38% of the calls that come in. The other six in ten go to voicemail or nowhere at all. Voicemail doesn’t save you either — more than 80% of callers hang up without leaving one, and roughly 85% of people whose call goes unanswered never call back. They call the next business on the list. Your marketing worked perfectly and you still lost the job.',
         'Web forms are worse, because the clock is faster than anyone expects. Getting back to a new lead within five minutes makes you 100 times more likely to reach that person and 21 times more likely to qualify them than waiting thirty. The first business to respond usually wins — not the cheapest one, not the best one. The first one.',
       ],
+      stats: [
+        { value: 38, suffix: '%', label: 'of calls to small businesses get answered' },
+        { value: 80, suffix: '%+', label: 'of callers hang up without leaving a voicemail' },
+        { value: 85, suffix: '%', label: 'of unanswered callers never call back' },
+      ],
+      takeaway: 'They call the next business on the list. Your marketing worked, and you still lost the job.',
       buildLabel: 'What we build',
       build: [
         "Forms that arrive on your phone as a text message, not an email you'll open at nine at night",
@@ -188,6 +214,12 @@ export const STAGES = {
         "For a trades business, social is where trust gets built before anyone picks up the phone. A homeowner comparing two roofers will look both up — and one of them has job-site reels, before-and-afters, and a post from this week, while the other hasn't posted since last spring. That gap decides more calls than most owners realize.",
         "The hard part isn't knowing that — it's finding time to shoot and post while running crews all week. That's the part we take over: we show up to the site, capture the work, and handle everything from there.",
       ],
+      stats: [
+        { value: 1, label: 'on-site shoot at your real jobs every month' },
+        { text: '12–28', label: 'posts a month depending on plan, captioned and scheduled' },
+        { value: 0, label: 'stock photos — every post is your own work' },
+      ],
+      takeaway: 'You run the crews. We shoot, post and answer the comments.',
       buildLabel: 'What we build',
       build: [
         'On-site shoots at your real jobs, turned into videos and images every month',
