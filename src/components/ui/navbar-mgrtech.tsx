@@ -128,8 +128,8 @@ export default function NavbarMgrtech() {
   // Each of these maps scrollY continuously. `useSpring` then eases the
   // result in both directions, so scrolling back up unwinds as smoothly as
   // scrolling down.
-  const paddingInlineRaw = useTransform(scrollY, [0, RANGE], ['2rem', '1rem']);
-  const paddingBlockRaw = useTransform(scrollY, [0, RANGE], ['1.5rem', '0.75rem']);
+  const paddingInlineRaw = useTransform(scrollY, [0, RANGE], ['1.25rem', '0.75rem']);
+  const paddingBlockRaw = useTransform(scrollY, [0, RANGE], ['1rem', '0.625rem']);
 
   /*
     The bar stays FULL WIDTH and square-cornered at every scroll position.
@@ -162,7 +162,15 @@ export default function NavbarMgrtech() {
     The outline — hairline plus shadow — is what actually fades in from
     nothing, because that belongs to the floating-pill state alone.
   */
-  const bgOpacityRaw = useTransform(scrollY, [0, RANGE], [1, 0.8]);
+  /*
+    Floating pill (Srii, 2026-12-07: "clean, not amateur"). Everything —
+    logo, links, CTA — now sits in ONE rounded bar with its own dark glass
+    fill, so its text never depends on what is behind it. That retires the
+    cream-gutter problem described above: the band behind the pill is
+    forest-950 at the top of the page (seamless with every dark hero) and
+    fades out as you scroll, leaving the pill floating over the content.
+  */
+  const bgOpacityRaw = useTransform(scrollY, [0, RANGE], [1, 0]);
   const outlineRaw = useTransform(scrollY, [0, RANGE], [0, 1]);
 
   // Springs only apply to the numeric channel. The string-valued transforms
@@ -190,7 +198,7 @@ export default function NavbarMgrtech() {
         style={motionStyle}
         className={
           reduce
-            ? 'relative w-full px-4 py-3 transition-colors duration-200'
+            ? 'relative w-full px-3 py-2.5 transition-colors duration-200'
             : 'relative w-full'
         }
       >
@@ -204,8 +212,8 @@ export default function NavbarMgrtech() {
         */}
         <motion.div
           aria-hidden="true"
-          style={reduce ? undefined : { opacity: bgOpacity }}
-          className="site-header-bg absolute inset-0 backdrop-blur-md"
+          style={reduce ? { opacity: 0 } : { opacity: bgOpacity }}
+          className="site-header-bg absolute inset-0"
         />
 
         {/*
@@ -214,14 +222,22 @@ export default function NavbarMgrtech() {
           each viewport edge. Still deliberately NOT the Aceternity shadow:
           no `rgba(255,255,255,0.1)` inset anywhere.
         */}
-        <motion.div
-          aria-hidden="true"
-          style={reduce ? undefined : { opacity: outlineOpacity }}
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-white/10 shadow-lg shadow-black/40"
-        />
-
-        {/* Three columns: logo left, links centred, CTA right. */}
-        <div className="relative flex items-center justify-between gap-4">
+        {/* The pill: logo left, links centred, CTA right, one glass bar. */}
+        <div className="relative isolate mx-auto flex max-w-[84rem] items-center justify-between gap-4 py-2 pl-5 pr-2 md:pl-6">
+          {/* The glass is its own layer, NOT the pill's background: a
+              backdrop-filter on an ancestor stops the mega-menu's own
+              backdrop blur from seeing the page, leaving it see-through. */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 rounded-full border border-white/10 bg-forest-900/90 backdrop-blur-md"
+          />
+          {/* The drop shadow grows in as the band behind fades out, so the
+              pill only reads as floating once it actually floats. */}
+          <motion.span
+            aria-hidden="true"
+            style={reduce ? undefined : { opacity: outlineOpacity }}
+            className="pointer-events-none absolute inset-0 -z-20 rounded-full shadow-xl shadow-black/35"
+          />
           <Link
             href="/"
             className="flex shrink-0 items-center gap-3"
@@ -238,9 +254,9 @@ export default function NavbarMgrtech() {
                 height={36}
                 priority
                 unoptimized
-                className="h-9 w-auto md:h-11"
+                className="h-8 w-auto md:h-9"
               />
-              <span className="ml-[20.1%] mt-0.5 text-[0.8125rem] font-medium leading-none tracking-[0.01em] text-mist md:text-[0.875rem]">
+              <span className="ml-[20.1%] mt-0.5 text-[0.75rem] font-medium leading-none tracking-[0.01em] text-mist md:text-[0.8125rem]">
                 Found. Booked. Paid.
               </span>
             </span>
@@ -249,7 +265,7 @@ export default function NavbarMgrtech() {
           {/* Desktop nav: every link inside one glass pill. */}
           <nav
             aria-label="Primary"
-            className="relative hidden items-center gap-0.5 rounded-full border border-white/12 bg-ink-950/85 p-1.5 shadow-lg shadow-black/40 backdrop-blur-md min-[1100px]:flex"
+            className="relative hidden items-center gap-0.5 min-[1100px]:flex"
             onMouseEnter={cancelClose}
             onMouseLeave={scheduleClose}
           >
@@ -420,7 +436,7 @@ export default function NavbarMgrtech() {
               href={SITE.calUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden items-center gap-2 rounded-full bg-accent px-5 py-3 text-[0.9375rem] font-semibold text-forest-950 transition-transform hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 min-[1100px]:inline-flex"
+              className="hidden items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-[0.9375rem] font-semibold text-forest-950 transition-transform hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 min-[1100px]:inline-flex"
             >
               <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-forest-950" />
               Book a call <span aria-hidden="true">&rarr;</span>
@@ -432,7 +448,7 @@ export default function NavbarMgrtech() {
               aria-expanded={open}
               aria-controls="mobile-nav"
               aria-label={open ? 'Close menu' : 'Open menu'}
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/12 bg-ink-950/85 text-cream-50 min-[1100px]:hidden"
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-cream-50/10 text-cream-50 min-[1100px]:hidden"
             >
               {open ? (
                 <X className="h-5 w-5" aria-hidden="true" />
@@ -459,7 +475,7 @@ export default function NavbarMgrtech() {
             transition={
               reduce ? { duration: 0 } : { duration: 0.28, ease: [0.22, 1, 0.36, 1] }
             }
-            className="absolute inset-x-0 top-full overflow-hidden border-t border-white/12 bg-ink-950/95 backdrop-blur-md min-[1100px]:hidden"
+            className="absolute inset-x-3 top-full overflow-hidden rounded-3xl border border-white/10 bg-forest-950/95 shadow-xl shadow-black/40 backdrop-blur-md min-[1100px]:hidden"
           >
             <MobileMenuLinks onNavigate={handleNavClick} onClose={() => setOpen(false)} />
           </motion.nav>

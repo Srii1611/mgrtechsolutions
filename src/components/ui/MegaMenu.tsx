@@ -107,7 +107,7 @@ export default function MegaMenu({
     // pointer from the label down into the panel never leaves the menu.
     <div
       onKeyDown={onKeyDown}
-      className="absolute left-1/2 top-full z-50 mt-3 grid w-[min(47rem,calc(100vw-2rem))] -translate-x-1/2 grid-cols-[minmax(0,15.5rem)_minmax(0,1fr)] gap-2 rounded-[1.375rem] border border-white/12 bg-ink-950/95 p-2 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)] before:absolute before:inset-x-0 before:-top-3 before:h-3 before:content-['']"
+      className="absolute left-1/2 top-full z-50 mt-3 grid w-[min(47rem,calc(100vw-2rem))] -translate-x-1/2 grid-cols-[minmax(0,15.5rem)_minmax(0,1fr)] gap-2 rounded-[1.375rem] border border-white/12 bg-ink-950 p-2 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)] before:absolute before:inset-x-0 before:-top-3 before:h-3 before:content-['']"
     >
       <div ref={listRef} className="flex flex-col gap-3.5 px-1.5 py-2.5">
         {kind === 'services' ? (
